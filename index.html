@@ -315,6 +315,27 @@ section{display:grid;gap:12px}
 .moti span{font-size:.78rem;color:var(--muted);font-weight:600}
 .moti p{margin:0;font-weight:600;font-size:1.02rem}
 .hello{font-size:1.5rem;margin:0 0 -8px}
+/* mind map: root node on the start side, branches hang off one gold rail; stacks vertically on phones */
+.mm{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(140px,210px) minmax(0,1fr);column-gap:28px;row-gap:16px;align-items:center}
+.mm-root{position:relative;background:var(--night);color:var(--on-navy);border-radius:14px;padding:16px 14px;text-align:center;border-bottom:4px solid var(--lamp);display:grid;gap:4px}
+.mm-root b{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.25}
+.mm-root span{font-family:var(--ar);font-size:.85rem;opacity:.8;text-align:center}
+.mm-root::after{content:"";position:absolute;right:-28px;top:50%;width:28px;border-top:2px solid var(--lamp)}
+.mm-br{display:grid;gap:12px;border-left:2px solid var(--lamp);padding-left:18px;min-width:0}
+.mm-b{position:relative;display:grid;gap:6px}
+.mm-b::before{content:"";position:absolute;left:-18px;top:13px;width:14px;border-top:2px solid var(--lamp)}
+.mm-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.mm-t b{font-family:var(--display);font-weight:600;font-size:1.02rem;color:var(--accent)}
+.mm-t span{font-family:var(--ar);font-size:.82rem;color:var(--muted)}
+.mm-cs{display:flex;flex-wrap:wrap;gap:6px}
+.mm-c{font-size:.84rem;line-height:1.45;padding:3px 10px;border-radius:12px;background:var(--accent-soft);color:var(--ink)}
+.mm-hint{margin:0}
+@media (max-width:640px){
+  .mm{grid-template-columns:minmax(0,1fr);padding:14px}
+  .mm-root::after{right:auto;left:24px;top:100%;width:0;height:16px;border-top:0;border-left:2px solid var(--lamp)}
+  .mm-br{margin-left:24px;padding-left:16px}
+  .mm-b::before{left:-16px;width:12px}
+}
 /* bottom sheet */
 .sheet{position:fixed;inset:auto 0 0 0;display:flex;justify-content:center;padding:0 12px 12px;pointer-events:none;z-index:10}
 .sheet[hidden]{display:none}
@@ -757,6 +778,41 @@ const EXPLAIN_GENERAL = [
 LECTURES.forEach((l,i) => l.questions.forEach((q,j) => { if (EXPLAIN[i] && EXPLAIN[i][j]) q.ex = EXPLAIN[i][j]; }));
 GENERAL.forEach((q,j) => { if (EXPLAIN_GENERAL[j]) q.ex = EXPLAIN_GENERAL[j]; });
 
+/* ===== Mind maps (one per lecture, same order as LECTURES). b = branches, c = sub-points ===== */
+const MINDMAPS = [
+ {root:"Administration & Management", ar:"الإدارة العليا والتنفيذية", b:[
+  {t:"Administration", ar:"الإدارة العليا", c:["Determinative function","Sets purpose, policies & major objectives","Frames general plans & broad programs","Approves major projects"]},
+  {t:"Management", ar:"الإدارة التنفيذية", c:["Executive function","A science, an art & a profession","Day-to-day operation","Staff, budgets, patient care, quality"]},
+  {t:"7 functions of management", ar:"وظائف الإدارة السبعة", c:["Planning","Organizing","Staffing (HRM)","Directing / Leading","Controlling","Communication","Decision-Making"]},
+  {t:"Staffing process", ar:"خطوات التوظيف", c:["Organizational structure","Manpower required & available","Qualifications & skills","Appraisal","Development programs"]},
+  {t:"Directing: 3 elements", ar:"عناصر التوجيه", c:["Motivation","Communication","Leadership"]},
+  {t:"Controlling: 3 steps", ar:"خطوات الرقابة", c:["Establish standards","Measure performance","Correct deviations"]}
+ ]},
+ {root:"Mental Health Policy in Sudan", ar:"سياسة الصحة النفسية في السودان", b:[
+  {t:"Policy (last published 2008)", ar:"السياسة", c:["Mental health in primary healthcare","Scale up human resources","Involve patients & families","Advocacy & human rights","Equity & access","Quality, financing & monitoring"]},
+  {t:"Mental Health Act", ar:"القانون", c:["Drafted 1998","Approved June 2018","Least restrictive care","Rights of patients & families","Capacity & guardianship","Voluntary & involuntary treatment","Appeal & review","Law enforcement & judicial issues"]},
+  {t:"Service provision", ar:"تقديم الخدمات", c:["Uneven: mostly near the capital","Severe shortage of trained staff","Many use traditional & religious healers"]},
+  {t:"Traditional healers", ar:"المعالجون الشعبيون", c:["Accessible & available","Part of the cultural belief system","Dialogue with professionals","Centres with trained medical assistants"]},
+  {t:"Governance: decentralized, 3 levels", ar:"الحوكمة: 3 مستويات", c:["Federal (FMOH): policy, strategic planning, international relations, support & M&E","State: state planning, secondary & tertiary care, support to localities","Localities: PHC, environmental health, community health"]}
+ ]},
+ {root:"Policies & Procedures", ar:"السياسات والإجراءات", b:[
+  {t:"Policy vs procedure", ar:"الفرق", c:["Policy: clear guidelines, rules & expectations","Procedure: step-by-step, consistency","Purpose: communicate desired outcomes"]},
+  {t:"Why they matter", ar:"أهميتها", c:["Clarify expected standards","Define acceptable vs unacceptable","Help manage staff effectively"]},
+  {t:"Office Manager does", ar:"مهام مدير المكتب", c:["Phones & messages","Appointments & reminder cards","Confidential files","Emergency on-call schedule","Mail","Screening / intake procedures","ACA Code of Ethics"]},
+  {t:"Office Manager does NOT", ar:"ممنوع عليه", c:["Counsel or supervise","Assign clients to counselors","Handle client incidents","Give out any information","View sessions or review files"]},
+  {t:"Clinic policies: Policy → Purpose → Procedure", ar:"سياسات العيادة", c:["Hours of work","Childcare for clients","Cell phone use","Aggressive or violent behavior"]}
+ ]},
+ {root:"Ethics in Health Services", ar:"الأخلاقيات في الخدمات الصحية", b:[
+  {t:"Why ethics", ar:"ليه الأخلاقيات", c:["Backbone of counseling","Builds client trust","Best interest & confidentiality"]},
+  {t:"General principles", ar:"المبادئ العامة", c:["Respect for rights & dignity","Beneficence & nonmaleficence","Fidelity & responsibility","Integrity","Justice","Competence"]},
+  {t:"Competence", ar:"الكفاءة", c:["Within education, training & experience","Refer when needed","Emergency exception","Continuing education"]},
+  {t:"M&E data collection: 7 principles", ar:"مبادئ جمع البيانات", c:["Do No Harm","Privacy","Confidentiality","Informed Consent","Voluntary Participation","Act Professionally","Right to Service"]},
+  {t:"Third-party requests", ar:"طلبات الطرف الثالث", c:["Your role","How information is used","Limits of confidentiality","Keep good records"]},
+  {t:"Delegation & supervision", ar:"التفويض والإشراف", c:["Make sure they are competent"]}
+ ]}
+];
+LECTURES.forEach((l,i) => { if (MINDMAPS[i]) l.map = MINDMAPS[i]; });
+
 /* ===== Motivational messages (edit freely) ===== */
 const MSG_CORRECT = [
   "أحسنتِ! إجابة صحيحة 👏",
@@ -992,7 +1048,7 @@ function homeView(){
   ${FEEDBACK_FORM ? `<a class="fb" href="${FEEDBACK_FORM}&${FEEDBACK_FIELD}=${encodeURIComponent("عام")}" target="_blank" rel="noopener" dir="rtl" lang="ar">عندك ملاحظة أو اقتراح للموقع؟ أرسليه هنا</a>` : ""}`;
 }
 function courseTabs(c, cur){
-  const tabs = [["", "Lectures", c.lectures.length], ["-defs","Definitions", c.lectures.reduce((n,l)=>n+l.defs.length,0)], ["-terms","Terms", c.terms.length], ["-quiz","General questions", c.general.length], ["-exam","Exam", examPool(c).length], ["-review","Exam-night review", c.lectures.length], ["-miss","My mistakes", missList(c).length]];
+  const tabs = [["", "Lectures", c.lectures.length], ["-maps","Mind maps", c.lectures.filter(l => l.map).length], ["-defs","Definitions", c.lectures.reduce((n,l)=>n+l.defs.length,0)], ["-terms","Terms", c.terms.length], ["-quiz","General questions", c.general.length], ["-exam","Exam", examPool(c).length], ["-review","Exam-night review", c.lectures.length], ["-miss","My mistakes", missList(c).length]];
   return `<div class="chead"><span class="eyebrow">Course folder</span><h2>${esc(c.name)}</h2><p class="muted">${esc(c.teacher)}</p></div>
   <nav class="ctabs" aria-label="Course sections">${tabs.map(([h,l,n]) => `<a href="#${c.id}${h}" ${cur===h?'aria-current="page"':""}>${l}<span class="c">${n}</span></a>`).join("")}</nav>`;
 }
@@ -1091,6 +1147,7 @@ function lectureView(c, n){
   const l = c.lectures[n-1], p = progress[pkey(c,n)] || {};
   return `<a class="back" href="#${c.id}">← All lectures</a>
   <div class="lhead"><p class="muted">${esc(c.name)} · Lecture ${n} of ${c.lectures.length}</p><h2>${esc(l.en)}</h2></div>
+  ${l.map ? `<section><span class="eyebrow">Mind map</span>${mapHTML(l.map)}<p class="muted mm-hint" dir="rtl" lang="ar">شوفي الخريطة دي أول عشان تاخدي فكرة عن المحاضرة كلها، وبعدها اقري السلايدات تحت.</p></section>` : ""}
   ${l.slides.map((s,i) => slideHTML(s, i+1, l.slides.length, (EXTRAS[n-1]||{tips:{}}).tips[i])).join("")}
   ${recapHTML(EXTRAS[n-1])}
   <div class="actions">
@@ -1101,6 +1158,9 @@ function lectureView(c, n){
   ${FEEDBACK_FORM ? `<a class="fb" href="${FEEDBACK_FORM}&${FEEDBACK_FIELD}=${encodeURIComponent(`${c.name} – المحاضرة ${n}`)}" target="_blank" rel="noopener" dir="rtl" lang="ar">لقيتي غلط أو عندك اقتراح؟ أرسلي ملاحظتك</a>` : ""}
   ${n < c.lectures.length ? `<a class="back" href="#${c.id}-lec-${n+1}">Next: Lecture ${n+1} →</a>` : ""}`;
 }
+const mapHTML = m => `<div class="mm"><div class="mm-root"><b>${esc(m.root)}</b><span dir="rtl" lang="ar">${esc(m.ar)}</span></div><div class="mm-br">${m.b.map(b => `<div class="mm-b"><div class="mm-t"><b>${esc(b.t)}</b><span dir="rtl" lang="ar">${esc(b.ar)}</span></div><div class="mm-cs">${b.c.map(x => `<span class="mm-c">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div></div>`;
+const mapsView = c => courseTabs(c,"-maps") + `<p class="muted" dir="rtl" lang="ar">خريطة ذهنية لكل محاضرة، بتلخص أهم النقاط في صفحة واحدة. مفيدة للمراجعة السريعة قبل الامتحان.</p>` +
+  c.lectures.map((l,i) => l.map ? `<section><span class="eyebrow">Lecture ${i+1}</span>${mapHTML(l.map)}<a class="back" href="#${c.id}-lec-${i+1}">Open lecture ${i+1} →</a></section>` : "").join("");
 function defsView(c){
   return courseTabs(c,"-defs") + modeSwitch(c,"list") + `<section><label for="d-search" class="muted">Search definitions in English or Arabic</label>
   <input id="d-search" class="search" type="search" placeholder="e.g. Planning or الخصوصية"><p class="muted" id="d-count"></p></section>` +
@@ -1492,6 +1552,7 @@ function route(){
     const rest = h.slice(c.id.length), m = rest.match(/^-lec-(\d+)$/);
     crumbs += ` <span>›</span> <a href="#${c.id}">${esc(c.name)}</a>`;
     if (m && c.lectures[+m[1]-1]){ view = lectureView(c, +m[1]); crumbs += ` <span>›</span> Lecture ${m[1]}`; }
+    else if (rest === "-maps") view = mapsView(c);
     else if (rest === "-defs") view = defsView(c);
     else if (rest === "-cards") view = cardsView(c);
     else if (rest === "-terms") view = termsView(c);
