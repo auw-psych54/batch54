@@ -852,7 +852,7 @@ const GENERAL = [
  {q:"Which ethical principle is broken when a client photographs other clients?", opts:["Competence","Confidentiality","Justice","Planning"], a:1},
  {q:"Developing policies and making major decisions in a mental health facility is the role of:", opts:["Administration","Management","Localities","Office manager"], a:0},
  {q:"Each clinic policy in lecture 3 is written in which structure?", opts:["Plan, Do, Check","Policy, Purpose, Procedure","Who, What, When","Input, Output"], a:1},
- {q:"Link lectures 1 and 4: how does the Controlling function appear in the \"Do No Harm\" principle?", ans:"If participants have an adverse reaction, data collection is discontinued and the method is revisited. This follows the logic of controlling: measure performance, notice the deviation, and correct it."}
+ {q:"Link lectures 1 and 5: how does the Controlling function appear in the \"Do No Harm\" principle?", ans:"If participants have an adverse reaction, data collection is discontinued and the method is revisited. This follows the logic of controlling: measure performance, notice the deviation, and correct it."}
 ];
 /* Extra lecture questions */
 const MORE = [
@@ -1384,7 +1384,7 @@ const EXTRAS = [
   3:`<b>الفكرة:</b> زي الدفاع المدني، بيتدربوا ويجهزوا معداتهم قبل الحريق، مش وقته.`,
   4:`<b>مثال على التهدئة:</b> اتكلمي بصوت هادي، واقعدي في مستوى الشخص، وادّيه مساحة، وما تجادليه، واسمعيه.`,
   6:`<b>ليه الـ Debrief مهم؟</b> بعد الحادثة الفريق بيقعد يراجع: شنو اشتغل كويس؟ شنو كان ممكن نعمله أحسن؟ وكمان بيدعم الموظفين نفسياً لأن الحوادث بتأثر فيهم.`,
-  10:`<b>انتبهي:</b> دعم الأسرة بيكون <b>بموافقة الشخص</b>. ده بيربط مع مبدأ السرية في المحاضرة الرابعة.`
+  10:`<b>انتبهي:</b> دعم الأسرة بيكون <b>بموافقة الشخص</b>. ده بيربط مع مبدأ السرية في المحاضرة الخامسة (Ethics).`
  },
  tables:[{"title":"The 4 key elements (العناصر الأربعة)","head":["Element (العنصر)","What we do (بنعمل شنو)"],"rows":[["Assessment (التقييم)","Risk, warning signs, triggers, protective factors (الخطر، العلامات، المحفزات، عوامل الحماية)"],["Planning (التخطيط)","Individual crisis plan, emergency contacts, out-of-hours (خطة خاصة، أرقام طوارئ، برّا الدوام)"],["Intervention (التدخل)","De-escalation, active listening, calm, medication if needed (تهدئة، استماع، هدوء، دواء لو محتاج)"],["Follow-up &amp; Recovery (المتابعة والتعافي)","Ongoing support, referrals, monitoring (دعم مستمر، تحويل، متابعة)"]]}],
  lists:[{title:"أماكن خدمات التثبيت الأربعة", items:["Emergency departments","Crisis observation units (24–48 hours)","Community crisis centres","Mobile crisis teams"]},{title:"صفات خدمة التثبيت السبعة", items:["24-hour direct access","Rapid response","Multidisciplinary working","Medication and clinical interventions","Psychological and resilience-building support","Family and carer support","Practical and social support"]}],
@@ -1406,6 +1406,11 @@ const EXTRAS = [
  summary:["الإشراف اتفاق رسمي، والمتدربة بتناقش فيهو شغلها بانتظام.","أهدافه: بيئة آمنة وسرية، وخدمة أحسن للمرضى، ووعي ذاتي.","المشرفة محتاجة سنتين خبرة، وعندها هي كمان مشرف على إشرافها.","الطلب من المدير شفهي، والاتفاق مكتوب ونسخته في ملف الموظفة.","الإشراف بيتراجع بعد 3 شهور، والعلاقة مهنية دائماً.","الإشراف فردي أو جماعي، والمجموعة أقصاها 6."]
 }];
 /* EXTRAS-END */
+/* LECTURE-ORDER: the order lectures appear on the site (positions in the LECTURES / EXTRAS data above, starting at 0).
+   Data order: 0 Admin & Mgmt, 1 Policy in Sudan, 2 Policies & Procedures, 3 Ethics, 4 Mgmt in Health Care, 5 Crisis, 6 Supervision. */
+const LECTURE_ORDER = [0,1,2,4,3,6,5];
+{ const L = LECTURE_ORDER.map(i => LECTURES[i]), X = LECTURE_ORDER.map(i => EXTRAS[i]);
+  LECTURES.splice(0, LECTURES.length, ...L); EXTRAS.splice(0, EXTRAS.length, ...X); }
 function slideHTML(s, n, total, tip){
   const seen = new Set(), lines = s.en; let html = `<h3>${mark(esc(lines[0]), seen)}</h3>`, inList = false;
   lines.slice(1).forEach(l => {
