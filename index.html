@@ -330,6 +330,34 @@ section{display:grid;gap:12px}
 .mm-cs{display:flex;flex-wrap:wrap;gap:6px}
 .mm-c{font-size:.84rem;line-height:1.45;padding:3px 10px;border-radius:12px;background:var(--accent-soft);color:var(--ink)}
 .mm-hint{margin:0}
+.lvid{width:100%;border-radius:14px;background:#000;aspect-ratio:16/9;display:block}
+.mm-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:14px;padding:14px 18px;font-family:var(--ar)}
+.mm-link>span:first-child{font-size:1.6rem}.mm-link>span:nth-child(2){display:grid;gap:2px;flex:1}.mm-link small{color:var(--muted)}.mm-link>span:last-child{color:var(--accent);font-weight:700}
+.mm-nav{display:flex;justify-content:space-between;gap:12px}
+.mmr-wrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 10px 12px;gap:6px}
+.mmr-top{text-align:center;display:grid;gap:2px}.mmr-top b{font-family:var(--display);font-size:1.1rem}.mmr-top span{color:var(--muted);font-size:.85rem;text-align:center}
+.mmr{width:100%;max-width:520px;height:auto;justify-self:center;display:block}
+.mmr text{font:700 11px var(--body),sans-serif;text-anchor:middle}
+.mmr .mmr-rt{fill:#fff;font-size:13px;font-weight:800}
+.mmr-root{fill:var(--night);stroke:var(--lamp);stroke-width:3}
+.mmr-box{fill:var(--surface);stroke-width:2.5}
+.mmr-b{cursor:pointer;outline:none}.mmr-b:hover .mmr-box,.mmr-b:focus-visible .mmr-box{stroke-width:4}
+.mmt-bar{display:flex;gap:8px;flex-wrap:wrap}.mmt-bar .btn{font-family:var(--ar);padding:7px 14px}
+.mmt-note{background:var(--note);border:1px solid var(--lamp);border-radius:12px;padding:10px 14px;display:grid;gap:8px;font-family:var(--ar)}
+.mmt-note span{display:flex;gap:8px}.mmt-note .btn{font-family:var(--ar);padding:6px 12px;font-size:.9rem}
+.mmt{display:grid;gap:10px}
+.mmt-b{background:var(--surface);border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:14px;overflow:hidden;scroll-margin-top:16px;transition:box-shadow .3s}
+.mmt-b.flash{box-shadow:0 0 0 3px var(--c)}
+.mmt-b summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+.mmt-b summary::-webkit-details-marker{display:none}
+.mmt-n{background:var(--c);color:#fff;min-width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.mmt-h{flex:1;display:grid;min-width:0}.mmt-h b{font-size:1rem;line-height:1.35}.mmt-h span{color:var(--muted);font-size:.82rem;text-align:left}
+.mmt-k{color:var(--c);font-weight:700;font-size:.85rem}.mmt-k::after{content:" ＋"}.mmt-b[open] .mmt-k::after{content:" −"}
+.mmt-cs{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 14px}
+.mmt-c{font:inherit;font-size:.88rem;font-weight:600;border:0;border-radius:20px;padding:6px 12px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);cursor:default;text-align:start}
+.recall .mmt-c{color:transparent;text-shadow:0 0 8px color-mix(in srgb,var(--ink) 45%,transparent);background:color-mix(in srgb,var(--ink) 8%,transparent);cursor:pointer;user-select:none}
+.recall .mmt-c.shown{color:var(--c);text-shadow:none;background:color-mix(in srgb,var(--c) 13%,transparent)}
+.recall .mmt-c.shown::before{content:"✓ "}
 @media (max-width:640px){
   .mm{grid-template-columns:minmax(0,1fr);padding:14px}
   .mm-root::after{right:auto;left:24px;top:100%;width:0;height:16px;border-top:0;border-left:2px solid var(--lamp)}
@@ -1001,6 +1029,7 @@ LECTURES.forEach((l,i) => l.questions.forEach((q,j) => { if (EXPLAIN[i] && EXPLA
 GENERAL.forEach((q,j) => { if (EXPLAIN_GENERAL[j]) q.ex = EXPLAIN_GENERAL[j]; });
 
 /* ===== Mind maps (one per lecture, same order as LECTURES). b = branches, c = sub-points ===== */
+const VIDEOS = ["lecture1.mp4","lecture2.mp4","lecture3.mp4","lecture4.mp4","lecture5.mp4","lecture6.mp4","lecture7.mp4"];
 const MINDMAPS = [
  {root:"Administration & Management", ar:"الإدارة العليا والتنفيذية", b:[
   {t:"Administration", ar:"الإدارة العليا", c:["Determinative function","Sets purpose, policies & major objectives","Frames general plans & broad programs","Approves major projects"]},
@@ -1443,7 +1472,8 @@ function lectureView(c, n){
   const l = c.lectures[n-1], p = progress[pkey(c,n)] || {};
   return `<a class="back" href="#${c.id}">← All lectures</a>
   <div class="lhead"><p class="muted">${esc(c.name)} · Lecture ${n} of ${c.lectures.length}</p><h2>${esc(l.en)}</h2></div>
-  ${l.map ? `<section><span class="eyebrow">Mind map</span>${mapHTML(l.map)}<p class="muted mm-hint" dir="rtl" lang="ar">شوفي الخريطة دي أول عشان تاخدي فكرة عن المحاضرة كلها، وبعدها اقري السلايدات تحت.</p></section>` : ""}
+  ${VIDEOS[n-1] ? `<section><span class="eyebrow">Video</span><video class="lvid" controls preload="metadata" playsinline src="${VIDEOS[n-1]}"></video><p class="muted mm-hint" dir="rtl" lang="ar">فيديو شرح المحاضرة. شوفيهو أول، وبعدها اقري السلايدات تحت.</p></section>` : ""}
+  ${l.map ? `<a class="mm-link" href="#${c.id}-map-${n}" dir="rtl" lang="ar"><span>🗺️</span><span><b>الخريطة الذهنية للمحاضرة</b><small>كل المحاضرة في صفحة واحدة</small></span><span aria-hidden="true">←</span></a>` : ""}
   ${l.slides.map((s,i) => slideHTML(s, i+1, l.slides.length, (EXTRAS[n-1]||{tips:{}}).tips[i])).join("")}
   ${recapHTML(EXTRAS[n-1])}
   <div class="actions">
@@ -1455,8 +1485,54 @@ function lectureView(c, n){
   ${n < c.lectures.length ? `<a class="back" href="#${c.id}-lec-${n+1}">Next: Lecture ${n+1} →</a>` : ""}`;
 }
 const mapHTML = m => `<div class="mm"><div class="mm-root"><b>${esc(m.root)}</b><span dir="rtl" lang="ar">${esc(m.ar)}</span></div><div class="mm-br">${m.b.map(b => `<div class="mm-b"><div class="mm-t"><b>${esc(b.t)}</b><span dir="rtl" lang="ar">${esc(b.ar)}</span></div><div class="mm-cs">${b.c.map(x => `<span class="mm-c">${esc(x)}</span>`).join("")}</div></div>`).join("")}</div></div>`;
+const MM_COLORS = ["#3b6fe0","#e0803b","#1fa37a","#c2459b","#7a5ae0","#c9971a","#e05050"];
+function mmShort(t, max = 14, rows = 2){
+  const base = t.includes(":") ? t.split(":")[0] : t, words = base.split(" "), lines = [""];
+  words.forEach(w => { const cur = lines[lines.length-1]; if (cur && (cur + " " + w).length > max) lines.push(w); else lines[lines.length-1] = (cur + " " + w).trim(); });
+  if (lines.length > rows){ lines.length = rows; lines[rows-1] = lines[rows-1].slice(0,max-2) + "…"; }
+  return lines;
+}
+function mmRadial(m){
+  const W = 360, H = 450, cx = W/2, cy = H/2, n = m.b.length, bw = 104, bh = 46;
+  let g = "";
+  m.b.forEach((b,i) => {
+    const a = -Math.PI/2 + i*2*Math.PI/n, x = cx + 128*Math.cos(a), y = cy + 172*Math.sin(a), col = MM_COLORS[i % MM_COLORS.length];
+    const qx = cx + 70*Math.cos(a + .35), qy = cy + 90*Math.sin(a + .35), L = mmShort(b.t);
+    g += `<g class="mmr-b" data-i="${i}" tabindex="0" role="button" aria-label="${esc(b.t)}"><path d="M${cx},${cy} Q${qx.toFixed(1)},${qy.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="${(x-bw/2).toFixed(1)}" y="${(y-bh/2).toFixed(1)}" width="${bw}" height="${bh}" rx="12" class="mmr-box" stroke="${col}"/>
+    ${L.map((t,k) => `<text x="${x.toFixed(1)}" y="${(y + 4.5 + (k - (L.length-1)/2)*14).toFixed(1)}" fill="${col}">${esc(t)}</text>`).join("")}</g>`;
+  });
+  const R = mmShort(m.root, 12, 3);
+  g += `<circle cx="${cx}" cy="${cy}" r="56" class="mmr-root"/>` + R.map((t,k) => `<text x="${cx}" y="${(cy + 5 + (k - (R.length-1)/2)*16).toFixed(1)}" class="mmr-rt">${esc(t)}</text>`).join("");
+  return `<svg class="mmr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.root)}">${g}</svg>`;
+}
+const mmTree = m => `<div class="mmt">${m.b.map((b,i) => `<details class="mmt-b" id="mmb-${i}" style="--c:${MM_COLORS[i % MM_COLORS.length]}"><summary><span class="mmt-n">${i+1}</span><span class="mmt-h"><b>${esc(b.t)}</b><span dir="rtl" lang="ar">${esc(b.ar)}</span></span><span class="mmt-k">${b.c.length}</span></summary><div class="mmt-cs">${b.c.map(x => `<button type="button" class="mmt-c">${esc(x)}</button>`).join("")}</div></details>`).join("")}</div>`;
+function mapView(c, n){
+  const l = c.lectures[n-1], m = l.map;
+  return `<a class="back" href="#${c.id}-lec-${n}">← Back to lecture ${n}</a>
+  <div class="lhead"><p class="muted">${esc(c.name)} · Lecture ${n}</p><h2>Mind map</h2></div>
+  <section class="mmr-wrap"><div class="mmr-top"><b>${esc(m.root)}</b><span dir="rtl" lang="ar">${esc(m.ar)}</span></div>${mmRadial(m)}<p class="muted mm-hint" dir="rtl" lang="ar">المسي أي فرع عشان تشوفي تفاصيلو تحت.</p></section>
+  <section id="mm-detail"><div class="mmt-bar" dir="rtl" lang="ar"><button type="button" class="btn" id="mm-recall">🧠 اختبري نفسك</button><button type="button" class="btn" id="mm-open">افتحي الكل</button></div>
+  <div class="mmt-note" id="mm-note" dir="rtl" lang="ar" hidden>النقاط مخفية. حاولي تتذكريها، وبعدها المسي كل نقطة عشان تتأكدي.<span><button type="button" class="btn" id="mm-reveal">اكشفي الكل</button><button type="button" class="btn" id="mm-again">من جديد</button></span></div>
+  ${mmTree(m)}</section>
+  <div class="mm-nav">${n > 1 && c.lectures[n-2].map ? `<a class="back" href="#${c.id}-map-${n-1}">← Lecture ${n-1}</a>` : "<span></span>"}${n < c.lectures.length && c.lectures[n].map ? `<a class="back" href="#${c.id}-map-${n+1}">Lecture ${n+1} →</a>` : ""}</div>`;
+}
+function wireMap(){
+  const root = document.querySelector(".mmt"); if (!root) return;
+  const all = () => root.querySelectorAll(".mmt-b"), chips = () => root.querySelectorAll(".mmt-c");
+  document.querySelectorAll(".mmr-b").forEach(g => { const go = () => { const d = $("mmb-" + g.dataset.i); d.open = true; d.scrollIntoView({behavior:"smooth", block:"start"}); d.classList.add("flash"); setTimeout(() => d.classList.remove("flash"), 900); };
+    g.onclick = go; g.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }; });
+  const openBtn = $("mm-open");
+  openBtn.onclick = () => { const anyClosed = [...all()].some(d => !d.open); all().forEach(d => d.open = anyClosed); openBtn.textContent = anyClosed ? "اقفلي الكل" : "افتحي الكل"; };
+  const recall = $("mm-recall");
+  recall.onclick = () => { const on = !root.classList.contains("recall"); root.classList.toggle("recall", on); $("mm-note").hidden = !on; recall.classList.toggle("on", on);
+    recall.textContent = on ? "✓ وضع الاختبار شغال" : "🧠 اختبري نفسك"; chips().forEach(x => x.classList.remove("shown")); if (on) all().forEach(d => d.open = true); };
+  chips().forEach(x => x.onclick = () => { if (root.classList.contains("recall")) x.classList.add("shown"); });
+  $("mm-reveal").onclick = () => chips().forEach(x => x.classList.add("shown"));
+  $("mm-again").onclick = () => chips().forEach(x => x.classList.remove("shown"));
+}
 const mapsView = c => courseTabs(c,"-maps") + `<p class="muted" dir="rtl" lang="ar">خريطة ذهنية لكل محاضرة، بتلخص أهم النقاط في صفحة واحدة. مفيدة للمراجعة السريعة قبل الامتحان.</p>` +
-  c.lectures.map((l,i) => l.map ? `<section><span class="eyebrow">Lecture ${i+1}</span>${mapHTML(l.map)}<a class="back" href="#${c.id}-lec-${i+1}">Open lecture ${i+1} →</a></section>` : "").join("");
+  c.lectures.map((l,i) => l.map ? `<section><span class="eyebrow">Lecture ${i+1}</span>${mapHTML(l.map)}<a class="back" href="#${c.id}-map-${i+1}">Open on its own page →</a></section>` : "").join("");
 function defsView(c){
   return courseTabs(c,"-defs") + modeSwitch(c,"list") + `<section><label for="d-search" class="muted">Search definitions in English or Arabic</label>
   <input id="d-search" class="search" type="search" placeholder="e.g. Planning or الخصوصية"><p class="muted" id="d-count"></p></section>` +
@@ -1848,6 +1924,7 @@ function route(){
     const rest = h.slice(c.id.length), m = rest.match(/^-lec-(\d+)$/);
     crumbs += ` <span>›</span> <a href="#${c.id}">${esc(c.name)}</a>`;
     if (m && c.lectures[+m[1]-1]){ view = lectureView(c, +m[1]); crumbs += ` <span>›</span> Lecture ${m[1]}`; }
+    else if (/^-map-\d+$/.test(rest) && c.lectures[+rest.slice(5)-1] && c.lectures[+rest.slice(5)-1].map){ const k = +rest.slice(5); view = mapView(c, k); crumbs += ` <span>›</span> <a href="#${c.id}-lec-${k}">Lecture ${k}</a> <span>›</span> Mind map`; }
     else if (rest === "-maps") view = mapsView(c);
     else if (rest === "-defs") view = defsView(c);
     else if (rest === "-cards") view = cardsView(c);
@@ -1862,6 +1939,7 @@ function route(){
   $("crumbs").innerHTML = crumbs;
   $("main").innerHTML = view;
   if (c && h.endsWith("-cards")) wireCards(c);
+  if (/-map-\d+$/.test(h)) wireMap();
   if (/-lec-\d+$/.test(h)) logStudy();
   const ds = $("d-search");
   if (ds) ds.oninput = () => {
