@@ -1,5 +1,5 @@
 /* Offline support: the page is fetched fresh when online and served from cache when offline. */
-const CACHE = "batch54-v3";
+const CACHE = "batch54-v4";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -15,7 +15,7 @@ self.addEventListener("fetch", e => {
   }
   if (u.origin !== location.origin) return;
   // videos: let the browser stream them directly (no caching)
-  if (u.pathname.endsWith(".mp4")) return;
+  if (u.pathname.endsWith(".mp4") || u.pathname.endsWith(".m4a")) return;
   // own files: network first, fall back to cache
   e.respondWith(fetch(r, {cache: "no-cache"}).then(res => { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); return res; })
     .catch(() => caches.match(r).then(hit => hit || caches.match("./index.html"))));

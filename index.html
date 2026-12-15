@@ -356,6 +356,40 @@ section{display:grid;gap:12px}
 .mm-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:14px;padding:14px 18px;font-family:var(--ar)}
 .mm-link>span:first-child{font-size:1.6rem}.mm-link>span:nth-child(2){display:grid;gap:2px;flex:1}.mm-link small{color:var(--muted)}.mm-link>span:last-child{color:var(--accent);font-weight:700}
 .mm-nav{display:flex;justify-content:space-between;gap:12px}
+.ltools{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
+.lt-b{font:inherit;font-family:var(--ar);font-weight:700;font-size:.8rem;line-height:1.3;display:grid;justify-items:center;gap:3px;text-align:center;background:var(--surface);color:var(--accent);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-decoration:none;cursor:pointer}
+.lt-b span{font-size:1.35rem}.lt-b:hover{border-color:var(--accent)}
+.audbox{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-family:var(--ar)}
+.audbox audio{width:100%}.audbox small{color:var(--muted)}
+.hsearch{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:0 12px}
+.hsearch input{flex:1;background:transparent;border:0;color:var(--on-navy);font:inherit;font-family:var(--ar);padding:11px 0;outline:none;min-width:0}
+.hsearch input::placeholder{color:rgba(255,255,255,.7)}.hsearch:focus-within{border-color:var(--lamp)}
+.sres{display:grid;gap:10px}
+.sr{display:grid;gap:3px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.sr .sk{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sr .sb2{font-size:.85rem;color:var(--muted)}.sr mark{background:color-mix(in srgb,var(--lamp) 45%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.flash2{box-shadow:0 0 0 3px var(--lamp)!important;transition:box-shadow .4s}
+.duebar{font:inherit;display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--navy);color:var(--on-navy);border:0;border-radius:14px;padding:12px 16px;cursor:pointer;font-family:var(--ar)}
+.duebar b{font-size:1.6rem;color:var(--lamp)}.duebar span{display:grid}.duebar small{opacity:.75}
+.srs-no,.srs-ok{display:grid;gap:2px;font-family:var(--ar)}.srs-no small,.srs-ok small{font-weight:400;font-size:.75rem;opacity:.85}
+.srs-no{border-color:var(--bad);color:var(--bad)}
+.srslv{display:grid;gap:6px;font-size:.8rem;color:var(--muted);font-family:var(--ar)}.srslv div{display:flex;gap:4px}.srslv i{flex:1;height:7px;border-radius:4px;background:var(--line)}.srslv i.f{background:var(--ok)}
+.printbtn{font-family:var(--ar);justify-self:start}
+.noprint{display:grid;gap:10px}
+.sumdoc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px}
+.sumdoc h2{font-size:1.4rem}.sum-k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.sum-ar{color:var(--muted);margin-top:-6px}
+.sumdoc h3{font-size:1.05rem;color:var(--accent)}.sum-defs{display:grid;gap:8px}.sd{font-size:.92rem;line-height:1.5}.sd div{color:var(--muted);font-size:.85rem}
+.sumdoc .recap{margin-top:0;border-top-width:2px}.sum-foot{font-size:.75rem;color:var(--muted);text-align:center}
+@media print{
+  .hero,.toast,.noprint,.inst,.fb,#crumbs{display:none!important}
+  body{background:#fff!important;color:#000!important;font-size:11pt}
+  main.wrap{padding:0!important;max-width:none!important}
+  .sumdoc{border:0;padding:0}.sumdoc *{color:#000!important}
+  .recap,.mm,.sd,table,tr,.rc-t,.rc-l,.rc-m,.rc-s{break-inside:avoid}
+  .mm-root{background:#eee!important}.mm{border:1px solid #ccc}
+  @page{margin:14mm}
+  .sum-map{break-inside:avoid}.sumdoc h3{break-after:avoid}
+}
 .mmr-wrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 10px 12px;gap:6px}
 .mmr-top{text-align:center;display:grid;gap:2px}.mmr-top b{font-family:var(--display);font-size:1.1rem}.mmr-top span{color:var(--muted);font-size:.85rem;text-align:center}
 .mmr{width:100%;max-width:520px;height:auto;justify-self:center;display:block}
@@ -404,6 +438,7 @@ section{display:grid;gap:12px}
   <p class="sub">5th Year · Batch 54</p>
   <p class="tagline">A website helping Ahfad School of Psychology students, Batch 54, understand lectures, study, and prepare for exams step by step.</p>
   <p class="credit">Prepared and designed by Maab Abdalazeem</p></div></div>
+  <div class="hsearch" role="search"><span aria-hidden="true">🔍</span><input id="site-q" type="search" placeholder="ابحثي في كل المحاضرات…" aria-label="Search the site" autocomplete="off" dir="auto"></div>
   <nav id="crumbs" aria-label="Breadcrumb"></nav>
 </div></header>
 
@@ -1469,7 +1504,7 @@ function slideHTML(s, n, total, tip){
   });
   if (inList) html += "</ul>";
   const seenAr = new Set();
-  return `<div class="slide"><div class="sn">Slide ${String(n).padStart(2,"0")}<span>${n} / ${total}</span></div><div class="en">${html}</div><div class="ar" dir="rtl" lang="ar"><b class="lbl">الشرح</b>${s.ar.map(p => `<p>${mark(p, seenAr)}</p>`).join("")}</div>${tip ? `<div class="tip" dir="rtl" lang="ar">💡 ${tip}</div>` : ""}</div>`;
+  return `<div class="slide" id="sl-${n}"><div class="sn">Slide ${String(n).padStart(2,"0")}<span>${n} / ${total}</span></div><div class="en">${html}</div><div class="ar" dir="rtl" lang="ar"><b class="lbl">الشرح</b>${s.ar.map(p => `<p>${mark(p, seenAr)}</p>`).join("")}</div>${tip ? `<div class="tip" dir="rtl" lang="ar">💡 ${tip}</div>` : ""}</div>`;
 }
 let qid = 0; const QEX = {};
 function qHTML(q, sid){
@@ -1493,15 +1528,21 @@ function lectureView(c, n){
   const l = c.lectures[n-1], p = progress[pkey(c,n)] || {};
   return `<a class="back" href="#${c.id}">← All lectures</a>
   <div class="lhead"><p class="muted">${esc(c.name)} · Lecture ${n} of ${c.lectures.length}</p><h2>${esc(l.en)}</h2></div>
-  ${VIDEOS[n-1] ? `<section><span class="eyebrow">Video</span><video class="lvid" controls preload="metadata" playsinline src="${VIDEOS[n-1]}"></video><p class="muted mm-hint" dir="rtl" lang="ar">فيديو شرح المحاضرة. شوفيهو أول، وبعدها اقري السلايدات تحت.</p></section>` : ""}
-  ${l.map ? `<a class="mm-link" href="#${c.id}-map-${n}" dir="rtl" lang="ar"><span>🗺️</span><span><b>الخريطة الذهنية للمحاضرة</b><small>كل المحاضرة في صفحة واحدة</small></span><span aria-hidden="true">←</span></a>` : ""}
+  <nav class="ltools" dir="rtl" lang="ar" aria-label="أدوات المحاضرة">
+    ${VIDEOS[n-1] ? `<button type="button" class="lt-b" data-scroll="lec-vid"><span>🎬</span>فيديو</button>` : ""}
+    ${l.map ? `<a class="lt-b" href="#${c.id}-map-${n}"><span>🗺️</span>خريطة ذهنية</a>` : ""}
+    <a class="lt-b" href="#${c.id}-cards-${n}"><span>🎯</span>بطاقات تركيز</a>
+    <a class="lt-b" href="#${c.id}-sum-${n}"><span>📄</span>ملخص PDF</a>
+  </nav>
+  ${VIDEOS[n-1] ? `<section id="lec-vid"><span class="eyebrow">Video</span><video class="lvid" controls preload="metadata" playsinline src="${VIDEOS[n-1]}"></video>
+  <div class="audbox" dir="rtl" lang="ar"><b>🎧 استمعي بس (صوت من غير فيديو)</b><audio controls preload="none" src="${VIDEOS[n-1].replace(/\.mp4$/, ".m4a")}"></audio><small>حجمو صغير، مناسب لو النت ضعيف أو لو دايرة تسمعي وإنتي ماشية.</small></div></section>` : ""}
   ${l.slides.map((s,i) => slideHTML(s, i+1, l.slides.length, (EXTRAS[n-1]||{tips:{}}).tips[i])).join("")}
   ${recapHTML(EXTRAS[n-1])}
   <div class="actions">
     <button type="button" class="btn ${p.read?"on":""}" data-k="read">${p.read?"✓ Read":"Mark as read"}</button>
     <button type="button" class="btn ${p.review?"on":""}" data-k="review">${p.review?"✓ Reviewed":"Mark as reviewed"}</button>
   </div>
-  <section><h2>Lecture questions</h2><div class="list">${l.questions.map((q,i) => qHTML(q, `${c.id}-${n}-${i}`)).join("")}</div></section>
+  <section id="lec-qs"><h2>Lecture questions</h2><div class="list">${l.questions.map((q,i) => qHTML(q, `${c.id}-${n}-${i}`)).join("")}</div></section>
   ${FEEDBACK_FORM ? `<a class="fb" href="${FEEDBACK_FORM}&${FEEDBACK_FIELD}=${encodeURIComponent(`${c.name} – المحاضرة ${n}`)}" target="_blank" rel="noopener" dir="rtl" lang="ar">لقيتي غلط أو عندك اقتراح؟ أرسلي ملاحظتك</a>` : ""}
   ${n < c.lectures.length ? `<a class="back" href="#${c.id}-lec-${n+1}">Next: Lecture ${n+1} →</a>` : ""}`;
 }
@@ -1528,6 +1569,44 @@ function mmRadial(m){
   return `<svg class="mmr" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.root)}">${g}</svg>`;
 }
 const mmTree = m => `<div class="mmt">${m.b.map((b,i) => `<details class="mmt-b" id="mmb-${i}" style="--c:${MM_COLORS[i % MM_COLORS.length]}"><summary><span class="mmt-n">${i+1}</span><span class="mmt-h"><b>${esc(b.t)}</b><span dir="rtl" lang="ar">${esc(b.ar)}</span></span><span class="mmt-k">${b.c.length}</span></summary><div class="mmt-cs">${b.c.map(x => `<button type="button" class="mmt-c">${esc(x)}</button>`).join("")}</div></details>`).join("")}</div>`;
+function sumView(c, n){
+  const l = c.lectures[n-1];
+  return `<div class="noprint"><a class="back" href="#${c.id}-lec-${n}">← Back to lecture ${n}</a>
+  <button type="button" class="btn go printbtn" data-print dir="rtl" lang="ar">🖨️ حفظ PDF / طباعة</button>
+  <p class="muted" dir="rtl" lang="ar">اضغطي الزر، وبعدها اختاري <b>Save as PDF</b> (حفظ كـ PDF) من قائمة الطابعة.</p></div>
+  <article class="sumdoc">
+    <p class="sum-k">Batch 54 · ${esc(c.name)} · Lecture ${n} summary</p>
+    <h2>${esc(l.en)}</h2><p class="sum-ar" dir="rtl" lang="ar">${esc(l.title)}</p>
+    ${recapHTML(EXTRAS[n-1])}
+    ${l.defs.length ? `<section class="sum-defs"><h3>Key definitions</h3>${l.defs.map(d => `<div class="sd"><b>${esc(d.t)}:</b> ${esc(d.en)}<div dir="rtl" lang="ar">${esc(d.ar)}</div></div>`).join("")}</section>` : ""}
+    ${l.map ? `<section class="sum-map"><h3>Mind map</h3>${mapHTML(l.map)}</section>` : ""}
+    <p class="sum-foot">auw-psych54.github.io/batch54</p>
+  </article>`;
+}
+let SEARCH_Q = "";
+let SEARCH_IDX = null;
+function searchIndex(){
+  if (SEARCH_IDX) return SEARCH_IDX;
+  const c = COURSES[0], out = [];
+  c.lectures.forEach((l,i) => {
+    const n = i+1;
+    l.slides.forEach((s,j) => out.push({k:`Slide ${j+1} · Lecture ${n}`, t:s.en[0], body:s.en.slice(1).join(" ").replace(/^- /gm,"") + " " + s.ar.join(" ").replace(/<[^>]+>/g,""), href:`#${c.id}-lec-${n}`, scroll:`sl-${j+1}`}));
+    l.defs.forEach(d => out.push({k:`Definition · Lecture ${n}`, t:d.t, body:d.en + " " + d.ar, href:`#${c.id}-defs`}));
+    l.questions.forEach(q => out.push({k:`Question · Lecture ${n}`, t:q.q, body:(q.opts ? q.opts.join(" · ") : (q.ans || "")), href:`#${c.id}-lec-${n}`, scroll:"lec-qs"}));
+  });
+  c.terms.forEach(t => out.push({k:"Term", t:t.w, body:t.ar + " · " + t.n, href:`#${c.id}-terms`}));
+  return SEARCH_IDX = out.map(r => ({...r, hay:(r.t + " " + r.body).toLowerCase()}));
+}
+function hl(text, q){ const s = esc(text); if (!q) return s; const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"); return s.replace(re, "<mark>$1</mark>"); }
+function snippet(body, q){ const i = body.toLowerCase().indexOf(q); if (i < 0) return body.slice(0, 110) + (body.length > 110 ? "…" : ""); const a = Math.max(0, i - 40); return (a ? "…" : "") + body.slice(a, i + q.length + 70) + (i + q.length + 70 < body.length ? "…" : ""); }
+function searchView(){
+  const q = SEARCH_Q.trim().toLowerCase();
+  if (q.length < 2) return `<div class="lhead"><h2>Search</h2></div><p class="muted" dir="rtl" lang="ar">اكتبي كلمة في خانة البحث فوق، بالإنجليزي أو العربي، زي <b>informed consent</b> أو <b>السرية</b>.</p>`;
+  const words = q.split(/\s+/).filter(Boolean);
+  const res = searchIndex().filter(r => words.every(w => r.hay.includes(w))).sort((a,b) => (b.t.toLowerCase().includes(q) - a.t.toLowerCase().includes(q))).slice(0, 60);
+  return `<div class="lhead"><h2>Search</h2></div><p class="muted">${res.length} result${res.length === 1 ? "" : "s"}${res.length === 60 ? "+" : ""} for “${esc(SEARCH_Q.trim())}”</p>
+  <div class="sres">${res.map(r => `<a class="sr" href="${r.href}" ${r.scroll ? `data-goscroll="${r.scroll}"` : ""}><span class="sk">${esc(r.k)}</span><b>${hl(r.t, q)}</b><span class="sb2" ${/[\u0600-\u06FF]/.test(r.body.slice(0,30)) ? 'dir="rtl" lang="ar"' : ""}>${hl(snippet(r.body, q), q)}</span></a>`).join("") || `<div class="empty" dir="rtl" lang="ar">ما لقينا حاجة. جربي كلمة تانية أو كلمة واحدة بس.</div>`}</div>`;
+}
 function mapView(c, n){
   const l = c.lectures[n-1], m = l.map;
   return `<a class="back" href="#${c.id}-lec-${n}">← Back to lecture ${n}</a>
@@ -1561,35 +1640,50 @@ function defsView(c){
     `<div class="empty" id="d-none" hidden>No definitions match your search.</div>`;
 }
 
-const modeSwitch = (c, m) => `<div class="seg"><a href="#${c.id}-defs" ${m==="list"?'aria-current="page"':""}>List</a><a href="#${c.id}-cards" ${m==="cards"?'aria-current="page"':""}>Flashcards</a></div>`;
+const modeSwitch = (c, m) => `<div class="seg"><a href="#${c.id}-defs" ${m==="list"?'aria-current="page"':""}>List</a><a href="#${c.id}-cards" ${m==="cards"?'aria-current="page"':""}>🎯 Focus cards</a></div>`;
 let deck = null;
+const SRS_DAYS = [1, 3, 7, 14, 30];
+const srsKey = d => d.lec + "|" + d.t;
+function srsGet(){ try { return JSON.parse(localStorage.getItem("auw-srs") || "{}"); } catch(e){ return {}; } }
+function srsSet(v){ try { localStorage.setItem("auw-srs", JSON.stringify(v)); } catch(e){} }
+const srsToday = () => sudanNow().date;
+const srsAdd = days => { const [y,m,d] = srsToday().split("-").map(Number), t = new Date(Date.UTC(y, m-1, d + days)); return t.toISOString().slice(0,10); };
+function srsDue(c){ const m = srsGet(), t = srsToday(); return c.lectures.flatMap((l,i) => l.defs.map(d => ({...d, lec:i+1}))).filter(d => m[srsKey(d)] && m[srsKey(d)].due <= t); }
+function srsMark(d, ok){ const m = srsGet(), k = srsKey(d), cur = m[k] || {b:0}; const b = ok ? Math.min(Math.max(cur.b + 1, 1), SRS_DAYS.length - 1) : 0; m[k] = {b, due: srsAdd(ok ? SRS_DAYS[b] : 1)}; srsSet(m); }
 function newDeck(c, lec){
-  const items = c.lectures.flatMap((l,i) => (lec && lec !== i+1) ? [] : l.defs.map(d => ({...d, lec:i+1})));
+  const items = lec === "due" ? srsDue(c) : c.lectures.flatMap((l,i) => (lec && lec !== i+1) ? [] : l.defs.map(d => ({...d, lec:i+1})));
   deck = {c:c.id, lec, cards:shuffle(items), total:items.length, known:0, flip:false};
 }
 function cardsView(c){
   if (!deck || deck.c !== c.id) newDeck(c, 0);
-  const sel = `<label for="fc-lec" class="muted">Lecture</label> <select id="fc-lec" class="sel">${[`<option value="0">All lectures</option>`].concat(c.lectures.map((l,i) => `<option value="${i+1}" ${deck.lec===i+1?"selected":""}>Lecture ${i+1}</option>`)).join("")}</select>`;
+  const nDue = srsDue(c).length;
+  const sel = `<label for="fc-lec" class="muted">Cards</label> <select id="fc-lec" class="sel">${[`<option value="0">All lectures</option>`, `<option value="due" ${deck.lec==="due"?"selected":""}>🎯 Due today (${nDue})</option>`].concat(c.lectures.map((l,i) => `<option value="${i+1}" ${deck.lec===i+1?"selected":""}>Lecture ${i+1}</option>`)).join("")}</select>`;
+  const dueNote = nDue && deck.lec !== "due" ? `<button type="button" class="duebar" data-fc="due" dir="rtl" lang="ar"><b>${nDue}</b><span>🎯 بطاقات جا وقت مراجعتها النهارده<small>اضغطي عشان تراجعيها</small></span></button>` : "";
   const head = courseTabs(c,"-defs") + modeSwitch(c,"cards") + `<div class="fctop">${sel}<span class="muted">${deck.known} of ${deck.total} known</span></div><div class="bar"><i style="width:${deck.total ? deck.known/deck.total*100 : 0}%"></i></div>`;
+  if (!deck.cards.length && deck.lec === "due") return head + `<div class="fcdone"><h3>No cards due today</h3><p class="muted" dir="rtl" lang="ar">ما في بطاقات جا وقتها النهارده 👏 البطاقات البتراجعيها بترجع ليك براها في الوقت المناسب.</p><button type="button" class="btn go" data-fc="all">Study all cards</button></div>`;
   if (!deck.cards.length) return head + `<div class="fcdone"><h3>All ${deck.total} cards done</h3><p class="muted" dir="rtl" lang="ar">برافو عليك! خلصتي كل البطاقات. لخبطيها تاني عشان تثبت المعلومة أكتر.</p><button type="button" class="btn go" data-fc="again">Shuffle again</button></div>`;
-  const d = deck.cards[0];
-  return head + `<button type="button" class="fc ${deck.flip ? "flipped" : ""}" data-fc="flip" aria-label="Flip card">
+  const d = deck.cards[0], lv = (srsGet()[srsKey(d)] || {b:-1}).b;
+  const lvl = `<div class="srslv" dir="rtl" lang="ar"><span>مستوى حفظك للبطاقة دي</span><div>${SRS_DAYS.map((_,i) => `<i class="${i <= lv ? "f" : ""}"></i>`).join("")}</div></div>`;
+  const nextOk = SRS_DAYS[Math.min(Math.max(lv + 1, 1), SRS_DAYS.length - 1)];
+  return head + dueNote + `<button type="button" class="fc ${deck.flip ? "flipped" : ""}" data-fc="flip" aria-label="Flip card">
     ${deck.flip ? `<span class="fct">${esc(d.t)}</span><span class="fcen">${esc(d.en)}</span><span class="fcar" dir="rtl" lang="ar">${esc(d.ar)}</span>`
                : `<span class="fcl">Lecture ${d.lec} · definition</span><span class="fcbig">${esc(d.t)}</span><span class="muted" dir="rtl" lang="ar">قولي التعريف من راسك، وبعدها اضغطي عشان تتأكدي</span>`}
   </button>
-  <div class="actions fca">${deck.flip ? `<button type="button" class="btn" data-fc="again1">Still learning</button><button type="button" class="btn go" data-fc="know">Got it</button>` : `<button type="button" class="btn go" data-fc="flip">Show definition</button>`}</div>
-  <p class="muted" dir="rtl" lang="ar">فاضل ${deck.cards.length} بطاقة. البطاقات الضغطتي فيها Still learning بترجع ليك بعدين.</p>`;
+  <div class="actions fca">${deck.flip ? `<button type="button" class="btn srs-no" data-fc="again1" dir="rtl" lang="ar">ما حفظتها<small>ترجع بكرة</small></button><button type="button" class="btn go srs-ok" data-fc="know" dir="rtl" lang="ar">حفظتها ✓<small>ترجع بعد ${nextOk} ${nextOk === 1 ? "يوم" : "أيام"}</small></button>` : `<button type="button" class="btn go" data-fc="flip">Show definition</button>`}</div>
+  ${lvl}<p class="muted" dir="rtl" lang="ar">فاضل ${deck.cards.length} بطاقة. البطاقة الما حفظتيها بترجع ليك بعد شوية، وبكرة كمان.</p>`;
 }
 function cardClick(e){
   const b = e.target.closest("[data-fc]"); if (!b || !deck) return false;
   const c = COURSES.find(x => x.id === deck.c), a = b.dataset.fc;
   if (a === "flip") deck.flip = !deck.flip;
-  else if (a === "know"){ deck.cards.shift(); deck.known++; deck.flip = false; logStudy(); }
-  else if (a === "again1"){ const x = deck.cards.shift(); deck.cards.splice(Math.min(3, deck.cards.length), 0, x); deck.flip = false; logStudy(); }
+  else if (a === "know"){ srsMark(deck.cards[0], true); deck.cards.shift(); deck.known++; deck.flip = false; logStudy(); }
+  else if (a === "due") newDeck(c, "due");
+  else if (a === "all") newDeck(c, 0);
+  else if (a === "again1"){ srsMark(deck.cards[0], false); const x = deck.cards.shift(); deck.cards.splice(Math.min(3, deck.cards.length), 0, x); deck.flip = false; logStudy(); }
   else if (a === "again") newDeck(c, deck.lec);
   $("main").innerHTML = cardsView(c); wireCards(c); return true;
 }
-function wireCards(c){ const s = $("fc-lec"); if (s) s.onchange = () => { newDeck(c, +s.value); $("main").innerHTML = cardsView(c); wireCards(c); }; }
+function wireCards(c){ const s = $("fc-lec"); if (s) s.onchange = () => { newDeck(c, s.value === "due" ? "due" : +s.value); $("main").innerHTML = cardsView(c); wireCards(c); }; }
 function termsView(c){
   const sorted = c.terms.map((t,i)=>({...t,i})).sort((a,b)=>a.w.localeCompare(b.w));
   return courseTabs(c,"-terms") + `<section>
@@ -1935,17 +2029,21 @@ async function loadLiveBoard(){
 }
 
 /* routing */
+let PENDING_SCROLL = "";
 function route(){
   const h = location.hash.replace("#","");
   const c = COURSES.find(x => h === x.id || h.startsWith(x.id + "-"));
   let view, crumbs = `<a href="#">Home</a>`;
   if (h === "how"){ view = howView(); crumbs += ` <span>›</span> How it works`; }
+  else if (h === "search"){ view = searchView(); crumbs += ` <span>›</span> Search`; }
   else if (!c) view = homeView();
   else {
     const rest = h.slice(c.id.length), m = rest.match(/^-lec-(\d+)$/);
     crumbs += ` <span>›</span> <a href="#${c.id}">${esc(c.name)}</a>`;
     if (m && c.lectures[+m[1]-1]){ view = lectureView(c, +m[1]); crumbs += ` <span>›</span> Lecture ${m[1]}`; }
     else if (/^-map-\d+$/.test(rest) && c.lectures[+rest.slice(5)-1] && c.lectures[+rest.slice(5)-1].map){ const k = +rest.slice(5); view = mapView(c, k); crumbs += ` <span>›</span> <a href="#${c.id}-lec-${k}">Lecture ${k}</a> <span>›</span> Mind map`; }
+    else if (/^-sum-\d+$/.test(rest) && c.lectures[+rest.slice(5)-1]){ const k = +rest.slice(5); view = sumView(c, k); crumbs += ` <span>›</span> <a href="#${c.id}-lec-${k}">Lecture ${k}</a> <span>›</span> Summary`; }
+    else if (/^-cards-\d+$/.test(rest) && c.lectures[+rest.slice(7)-1]){ newDeck(c, +rest.slice(7)); view = cardsView(c); }
     else if (rest === "-maps") view = mapsView(c);
     else if (rest === "-defs") view = defsView(c);
     else if (rest === "-cards") view = cardsView(c);
@@ -1959,7 +2057,8 @@ function route(){
   }
   $("crumbs").innerHTML = crumbs;
   $("main").innerHTML = view;
-  if (c && h.endsWith("-cards")) wireCards(c);
+  if (c && /-cards(-\d+)?$/.test(h)) wireCards(c);
+  if (PENDING_SCROLL){ const el = $(PENDING_SCROLL); PENDING_SCROLL = ""; if (el) setTimeout(() => { el.scrollIntoView({block:"start"}); el.classList.add("flash2"); setTimeout(() => el.classList.remove("flash2"), 1600); }, 60); }
   document.querySelectorAll("details[data-fold]").forEach(d => d.addEventListener("toggle", () => { try { localStorage.setItem("auw-fold-" + d.dataset.fold, d.open ? "1" : "0"); } catch(e){} }));
   if (/-map-\d+$/.test(h)) wireMap();
   if (/-lec-\d+$/.test(h)) logStudy();
@@ -2003,6 +2102,9 @@ function closeSheet(){ $("sheet").hidden = true; }
 $("sh-x").onclick = closeSheet;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 document.addEventListener("click", e => {
+  const gs = e.target.closest("[data-goscroll]"); if (gs){ PENDING_SCROLL = gs.dataset.goscroll; if (location.hash === gs.getAttribute("href")){ e.preventDefault(); route(); } }
+  const sc = e.target.closest("[data-scroll]"); if (sc){ const el = $(sc.dataset.scroll); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+  if (e.target.closest("[data-print]")){ window.print(); return; }
   if (examClick(e)) return;
   if (cardClick(e)) return;
   if (lbClick(e)) return;
@@ -2026,7 +2128,9 @@ document.addEventListener("click", e => {
   const r = e.target.closest(".reveal"); if (r){ const a = $("ans-"+r.dataset.r); a.hidden = !a.hidden; r.textContent = a.hidden ? "Show answer" : "Hide answer"; return; }
   if (!e.target.closest(".sheet")) closeSheet();
 });
-window.addEventListener("hashchange", () => { route(); window.scrollTo(0,0); });
+window.addEventListener("hashchange", () => { route(); if (!document.querySelector(".flash2")) window.scrollTo(0,0); });
+{ const qi = document.getElementById("site-q"); let t;
+  if (qi) qi.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { SEARCH_Q = qi.value; if (location.hash !== "#search"){ if (SEARCH_Q.trim().length >= 2) location.hash = "search"; } else { $("main").innerHTML = searchView(); } }, 200); }); }
 route();
 loadLiveBoard();
 </script>
