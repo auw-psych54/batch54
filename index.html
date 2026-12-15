@@ -79,6 +79,28 @@ section{display:grid;gap:12px}
 .cont{display:flex;align-items:center;gap:12px;background:var(--lamp);color:var(--lamp-ink);border-radius:12px;padding:12px 18px;text-decoration:none;font-weight:600;flex:1;min-width:220px}
 .cont small{display:block;font-weight:500;opacity:.8}
 .cont .arr{margin-left:auto;font-size:1.3rem}
+.hsec{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.hsec a{color:var(--accent);font-weight:700;font-size:.85rem;text-decoration:none;text-align:right}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.lcard{display:grid;gap:6px;align-content:start;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:12px;text-decoration:none;color:var(--ink);transition:transform .15s}
+.lcard:hover{transform:translateY(-2px)}
+.lcard .ln{font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--c);line-height:1}
+.lcard .lt{font-weight:700;font-size:.9rem;line-height:1.3}
+.lcard .lar{font-size:.75rem;color:var(--muted);line-height:1.5}
+.lcard .ls{display:flex;flex-wrap:wrap;gap:4px}.lcard .ls span{font-size:.7rem;font-weight:600;background:var(--accent-soft);color:var(--muted);border-radius:8px;padding:2px 7px}
+.lcard .ls .ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.hall{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--navy);color:var(--on-navy);border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:600;font-size:.88rem}
+.badges-end{margin-top:18px;opacity:.95}
+.folders:has(.fbox){grid-template-columns:1fr}
+.fbox{display:block;padding:20px 14px 18px}.fbox .lgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.fbox .lcard{padding:10px}.fbox:hover{transform:none}
+.fhead{display:grid;gap:8px;color:inherit;text-decoration:none;cursor:pointer;list-style:none}
+.fhead::-webkit-details-marker{display:none}
+.fin{display:grid;gap:14px;margin-top:14px}
+.ftap{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.12);border-radius:10px;padding:9px 14px;font-family:var(--ar);font-weight:600;font-size:.9rem;margin-top:4px}
+.ftap .ft-c{display:none}.fbox[open] .ftap .ft-o{display:none}.fbox[open] .ftap .ft-c{display:inline}
+.chev{transition:transform .25s;font-size:1.1rem}.fbox[open] .chev{transform:rotate(180deg)}
+.fbox[open] .fin{animation:fin .3s ease}@keyframes fin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fbox .cont{min-width:0}
+.fbox .hall{background:rgba(255,255,255,.12);color:var(--on-navy)}
 
 /* alerts */
 .alerts{display:grid;gap:8px}
@@ -415,6 +437,7 @@ const FEEDBACK_FIELD = "entry.425341980";
 /* Leaderboard form (prefilled link). */
 const LB_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScOWBtKE2f5mPKLhysEZxEm1zKwGClt2J51VTU4vncY2tO5VA/viewform?usp=pp_url";
 const LB_FIELDS = {name:"entry.994373676", score:"entry.1194195878", n:"entry.1504392681", streak:"entry.1855466375", points:"entry.1930880683"};
+const COMPETITION = false; /* leaderboard & points switched off */
 const BATCH_GOAL = 1500; /* weekly batch goal in points */
 
 /* Live leaderboard: the "Publish to web" CSV link of the responses sheet. Leave "" to use the data below. */
@@ -1307,35 +1330,33 @@ function homeView(){
   const cont = ll ? `<a class="cont" href="#${lc.id}-lec-${last.n}"><span>Continue reading<small>Lecture ${last.n}: ${esc(ll.en)}</small></span><span class="arr">→</span></a>`
                   : `<a class="cont" href="#${c0.id}-lec-1"><span>Start studying<small>Lecture 1: ${esc(c0.lectures[0].en)}</small></span><span class="arr">→</span></a>`;
   const first = myName().trim().split(/\s+/)[0];
-  return `${countdownHTML()}<h2 class="hello" dir="rtl" lang="ar">${first ? `مرحباً ${esc(first)} 👋` : "مرحباً بيك 👋"}</h2>
-  ${installHTML()}
-  <section><div class="stats">
-      <div class="stat"><b>${nLec}</b><span>lectures</span></div>
-      <div class="stat streak"><b>${streak()}</b><span>day streak</span></div>
-      ${cont}</div>${motiHTML()}<p class="muted" dir="rtl" lang="ar">ذاكري شوية كل يوم عشان الـ streak يفضل شغال. يوم واحد في الأسبوع ممكن يفوت كيوم راحة.${streak() >= 2 ? ` <a class="walink" href="https://wa.me/?text=${encodeURIComponent(`I'm on a ${streak()}-day study streak on our batch site!`)}" target="_blank" rel="noopener">Share your streak</a>` : ""}</p></section>
-  <section>${weekCardHTML()}</section>
-  <section><span class="eyebrow">Lecture timetable</span>${scheduleHTML()}</section>
-  <section><span class="eyebrow">Question of the day</span>${(() => { const q = qotd(); if (q.ex) QEX.qotd = q.ex; return `<div class="q qotd"><p>${esc(q.q)}</p><div class="opts">${q.opts.map((o,j)=>`<button type="button" class="opt" data-q="qotd" data-qotd="1" data-j="${j}" data-a="${q.a}">${esc(o)}</button>`).join("")}</div><div class="fbk" id="fb-qotd" dir="rtl" lang="ar" hidden></div><p class="muted" dir="rtl" lang="ar">${q.lec ? "من المحاضرة " + q.lec : "سؤال عام"} · سؤال جديد كل يوم، وبيدّيك 5 نقاط لو جاوبتيه صح</p></div>`; })()}</section>
-  <section><span class="eyebrow">Leaderboard</span>${leaderboardHTML()}</section>
-  <section><span class="eyebrow">Your badges</span>${badgesHTML()}</section>
-  <section><span class="eyebrow">Upcoming deadlines</span>${alertsHTML()}</section>
-  <section><span class="eyebrow">Courses</span><div class="folders">${COURSES.map(c => {
+  const grid = COURSES.map(c => {
     const done = c.lectures.filter((_,i) => (progress[pkey(c,i+1)]||{}).read).length;
     return `<a class="folder" href="#${c.id}"><span class="lbl">Course folder</span><b>${esc(c.name)}</b><small>${esc(c.teacher)} · ${c.lectures.length} lectures · ${done} read</small><span class="fbar"><i style="width:${done/c.lectures.length*100}%"></i></span></a>`;
-  }).join("")}</div></section>
-  ${FEEDBACK_FORM ? `<a class="fb" href="${FEEDBACK_FORM}&${FEEDBACK_FIELD}=${encodeURIComponent("عام")}" target="_blank" rel="noopener" dir="rtl" lang="ar">عندك ملاحظة أو اقتراح للموقع؟ أرسليه هنا</a>` : ""}`;
+  }).join("");
+  return `${countdownHTML()}<h2 class="hello" dir="rtl" lang="ar">${first ? `مرحباً ${esc(first)} 👋` : "مرحباً بيك 👋"}</h2>
+  ${motiHTML()}
+  ${installHTML()}
+  <section><span class="eyebrow">Lecture timetable</span>${scheduleHTML()}</section>
+  <section>${cont}</section>
+  <section><span class="eyebrow">Courses</span><div class="folders">${grid}</div></section>
+  <section><span class="eyebrow">Question of the day</span>${(() => { const q = qotd(); if (q.ex) QEX.qotd = q.ex; return `<div class="q qotd"><p>${esc(q.q)}</p><div class="opts">${q.opts.map((o,j)=>`<button type="button" class="opt" data-q="qotd" data-qotd="1" data-j="${j}" data-a="${q.a}">${esc(o)}</button>`).join("")}</div><div class="fbk" id="fb-qotd" dir="rtl" lang="ar" hidden></div><p class="muted" dir="rtl" lang="ar">${q.lec ? "من المحاضرة " + q.lec : "سؤال عام"} · سؤال جديد كل يوم</p></div>`; })()}</section>
+  <section><span class="eyebrow">Upcoming deadlines</span>${alertsHTML()}</section>
+  ${FEEDBACK_FORM ? `<a class="fb" href="${FEEDBACK_FORM}&${FEEDBACK_FIELD}=${encodeURIComponent("عام")}" target="_blank" rel="noopener" dir="rtl" lang="ar">عندك ملاحظة أو اقتراح للموقع؟ أرسليه هنا</a>` : ""}
+  <section class="badges-end"><span class="eyebrow">Your badges</span>${badgesHTML()}</section>`;
 }
 function courseTabs(c, cur){
   const tabs = [["", "Lectures", c.lectures.length], ["-maps","Mind maps", c.lectures.filter(l => l.map).length], ["-defs","Definitions", c.lectures.reduce((n,l)=>n+l.defs.length,0)], ["-terms","Terms", c.terms.length], ["-quiz","General questions", c.general.length], ["-exam","Exam", examPool(c).length], ["-review","Exam-night review", c.lectures.length], ["-miss","My mistakes", missList(c).length]];
   return `<div class="chead"><span class="eyebrow">Course folder</span><h2>${esc(c.name)}</h2><p class="muted">${esc(c.teacher)}</p></div>
   <nav class="ctabs" aria-label="Course sections">${tabs.map(([h,l,n]) => `<a href="#${c.id}${h}" ${cur===h?'aria-current="page"':""}>${l}<span class="c">${n}</span></a>`).join("")}</nav>`;
 }
+const LEC_COLORS = ["#3b6fe0","#e0803b","#1fa37a","#c2459b","#7a5ae0","#c9971a","#e05050"];
 function lecturesView(c){
   const done = c.lectures.filter((_,i) => (progress[pkey(c,i+1)]||{}).read).length;
   return courseTabs(c,"") + `<section>
     <div class="progress"><span>${done} of ${c.lectures.length} lectures read</span><div class="bar"><i style="width:${done/c.lectures.length*100}%"></i></div></div>
-    <div class="list">${c.lectures.map((l,i) => { const p = progress[pkey(c,i+1)] || {};
-      return `<a class="lec" href="#${c.id}-lec-${i+1}"><span class="num">${String(i+1).padStart(2,"0")}</span><span class="t">${esc(l.en)}<small>${l.slides.length} slides · ${l.questions.length} questions</small></span><span class="marks"><span class="mk ${p.read?"on":""}">Read</span><span class="mk ${p.review?"on":""}">Reviewed</span></span></a>`; }).join("")}</div>
+    <div class="lgrid">${c.lectures.map((l,i) => { const p = progress[pkey(c,i+1)] || {};
+      return `<a class="lcard" href="#${c.id}-lec-${i+1}" style="--c:${LEC_COLORS[i % LEC_COLORS.length]}"><span class="ln">${String(i+1).padStart(2,"0")}</span><span class="lt">${esc(l.en.split(":")[0])}</span><span class="lar" dir="rtl" lang="ar">${esc(l.title)}</span><span class="ls">${p.read ? `<span class="ok">✓ Read</span>` : ""}${p.review ? `<span class="ok">✓ Reviewed</span>` : ""}${VIDEOS[i] ? `<span>▶ Video</span>` : ""}${l.map ? `<span>Mind map</span>` : ""}</span></a>`; }).join("")}</div>
     <p class="muted" dir="rtl" lang="ar">جوة المحاضرة، اضغطي على أي مصطلح ملوّن عشان تسمعي نطقه وتشوفي معناه.</p></section>`;
 }
 /* EXTRAS-START: examples, tables, memory tricks, summaries per lecture (Arabic guidance) */
@@ -1636,7 +1657,7 @@ function examView(c){
     const msg = pct >= 85 ? "ممتازة! إنتي جاهزة للامتحان 🌟" : pct >= 65 ? "كويس جداً! راجعي الأسئلة الغلطتي فيها، والشرح تحت كل واحد." : "ولا يهمك، ده تدريب. راجعي المحاضرات الملونة بالأحمر وجربي تاني 💪";
     head = `<div class="score"><div class="pct">${pct}<span>%</span></div><div><b>${sc} of ${n} correct</b><p dir="rtl" lang="ar">${msg}</p>
       <div class="bylec">${Object.entries(byLec).map(([k,[r,t]]) => `<span class="${r/t < .6 ? "weak" : ""}">${k === "General" ? "General" : "Lecture " + k}: ${r}/${t}</span>`).join("")}</div></div></div>
-      ${myName() && LB_FIELDS.points ? `<a class="btn go lbgo" href="${lbLink(pct, n)}" target="_blank" rel="noopener">Update my points as ${esc(myName())}</a>` : myName() ? "" : `<div class="lbask"><b>Join the leaderboard to send your points</b>${nameBox("nm-exam")}</div>`}
+      ${!COMPETITION ? "" : myName() && LB_FIELDS.points ? `<a class="btn go lbgo" href="${lbLink(pct, n)}" target="_blank" rel="noopener">Update my points as ${esc(myName())}</a>` : myName() ? "" : `<div class="lbask"><b>Join the leaderboard to send your points</b>${nameBox("nm-exam")}</div>`}
       <div class="actions"><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(`I scored ${pct}% (${sc}/${n}) on the ${c.name} exam. Can you beat it?`)}" target="_blank" rel="noopener">Share score on WhatsApp</a><button type="button" class="btn go" data-xn="${n}">New exam (${n} questions)</button><button type="button" class="btn" data-xreset="1">Change length</button></div>`;
   } else head = `<div class="xbar"><span>${answered} of ${n} answered</span><div class="bar"><i style="width:${answered/n*100}%"></i></div></div>`;
   return courseTabs(c,"-exam") + head + `<div class="list">${exam.qs.map((q,i) => {
@@ -1889,7 +1910,7 @@ function rankWeek(recs, wk){
   return [...by.values()].sort((a,b) => b.points - a.points || a.i - b.i);
 }
 async function loadLiveBoard(){
-  if (!LB_CSV) return;
+  if (!COMPETITION || !LB_CSV) return;
   try {
     const res = await fetch(LB_CSV, {cache:"no-store"}); if (!res.ok) return;
     const rows = parseCSV(await res.text()); if (rows.length < 1) return;
@@ -1939,6 +1960,7 @@ function route(){
   $("crumbs").innerHTML = crumbs;
   $("main").innerHTML = view;
   if (c && h.endsWith("-cards")) wireCards(c);
+  document.querySelectorAll("details[data-fold]").forEach(d => d.addEventListener("toggle", () => { try { localStorage.setItem("auw-fold-" + d.dataset.fold, d.open ? "1" : "0"); } catch(e){} }));
   if (/-map-\d+$/.test(h)) wireMap();
   if (/-lec-\d+$/.test(h)) logStudy();
   const ds = $("d-search");
@@ -1956,7 +1978,7 @@ function wireProgress(c, n){
   document.querySelectorAll(".btn[data-k]").forEach(b => b.onclick = () => {
     progress[k] = {...(progress[k]||{}), [b.dataset.k]: !(progress[k]||{})[b.dataset.k]}; store.set(progress);
     const on = progress[k][b.dataset.k]; b.classList.toggle("on", on);
-    if (on && b.dataset.k === "read" && addEvent("r:" + k, 5)) toast("+5 نقاط 🌟");
+    if (on && b.dataset.k === "read") addEvent("r:" + k, 5);
     b.textContent = b.dataset.k === "read" ? (on ? "✓ Read" : "Mark as read") : (on ? "✓ Reviewed" : "Mark as reviewed");
   });
 }
@@ -1994,10 +2016,10 @@ document.addEventListener("click", e => {
     logStudy();
     if (o.dataset.qid){
       const ft = firstTries(); if (!(o.dataset.qid in ft)){ ft[o.dataset.qid] = ok; try { localStorage.setItem("auw-first", JSON.stringify(ft)); } catch(err){} }
-      if (addEvent("q:" + o.dataset.qid, ok ? 1 : 0) && ok) toast("+1 نقطة");
+      addEvent("q:" + o.dataset.qid, ok ? 1 : 0);
       const mm = missGet(); if (ok){ if (mm[o.dataset.qid]){ delete mm[o.dataset.qid]; missSet(mm); if (o.closest(".mi")) toast("أحسنتِ! السؤال اتشال من أخطائك ✅"); } } else if (!mm[o.dataset.qid]){ mm[o.dataset.qid] = 1; missSet(mm); }
     } else if (o.dataset.qotd){
-      if (addEvent("d:" + sudanNow().date, ok ? 5 : 0)){ if (ok){ bump("auw-qotd-n"); toast("+5 نقاط 🌟"); } }
+      if (addEvent("d:" + sudanNow().date, ok ? 5 : 0)){ if (ok) bump("auw-qotd-n"); }
     }
     return; }
   const sa = e.target.closest("[data-showans]"); if (sa){ const k = sa.dataset.showans; const g = document.querySelectorAll(`.opt[data-q="${k}"]`); g.forEach(x => { x.dataset.done = "1"; if (x.dataset.j === x.dataset.a) x.classList.add("right"); }); const f = $("fb-"+k); f.innerHTML = QEX[k] ? `<p>${esc(QEX[k])}</p>` : `<p>الإجابة الصاح ملوّنة بالأخضر.</p>`; return; }
