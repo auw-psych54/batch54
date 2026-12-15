@@ -1370,10 +1370,10 @@ function homeView(){
     return `<a class="folder" href="#${c.id}"><span class="lbl">Course folder</span><b>${esc(c.name)}</b><small>${esc(c.teacher)} · ${c.lectures.length} lectures · ${done} read</small><span class="fbar"><i style="width:${done/c.lectures.length*100}%"></i></span></a>`;
   }).join("");
   return `${countdownHTML()}<h2 class="hello" dir="rtl" lang="ar">${first ? `مرحباً ${esc(first)} 👋` : "مرحباً بيك 👋"}</h2>
+  <section>${cont}</section>
   ${motiHTML()}
   ${installHTML()}
   <section><span class="eyebrow">Lecture timetable</span>${scheduleHTML()}</section>
-  <section>${cont}</section>
   <section><span class="eyebrow">Courses</span><div class="folders">${grid}</div></section>
   <section><span class="eyebrow">Question of the day</span>${(() => { const q = qotd(); if (q.ex) QEX.qotd = q.ex; return `<div class="q qotd"><p>${esc(q.q)}</p><div class="opts">${q.opts.map((o,j)=>`<button type="button" class="opt" data-q="qotd" data-qotd="1" data-j="${j}" data-a="${q.a}">${esc(o)}</button>`).join("")}</div><div class="fbk" id="fb-qotd" dir="rtl" lang="ar" hidden></div><p class="muted" dir="rtl" lang="ar">${q.lec ? "من المحاضرة " + q.lec : "سؤال عام"} · سؤال جديد كل يوم</p></div>`; })()}</section>
   <section><span class="eyebrow">Upcoming deadlines</span>${alertsHTML()}</section>
