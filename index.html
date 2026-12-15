@@ -356,11 +356,23 @@ section{display:grid;gap:12px}
 .mm-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:14px;padding:14px 18px;font-family:var(--ar)}
 .mm-link>span:first-child{font-size:1.6rem}.mm-link>span:nth-child(2){display:grid;gap:2px;flex:1}.mm-link small{color:var(--muted)}.mm-link>span:last-child{color:var(--accent);font-weight:700}
 .mm-nav{display:flex;justify-content:space-between;gap:12px}
+.cintro{display:grid;gap:6px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:14px;padding:12px 16px;font-family:var(--ar)}
+.cintro .ci-k{font-weight:800;color:var(--accent);font-size:.9rem}.cintro p{margin:0;line-height:1.8}.cintro small{color:var(--muted)}
 .ltools{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
 .lt-b{font:inherit;font-family:var(--ar);font-weight:700;font-size:.8rem;line-height:1.3;display:grid;justify-items:center;gap:3px;text-align:center;background:var(--surface);color:var(--accent);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-decoration:none;cursor:pointer}
 .lt-b span{font-size:1.35rem}.lt-b:hover{border-color:var(--accent)}
 .audbox{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-family:var(--ar)}
-.audbox audio{width:100%}.audbox small{color:var(--muted)}
+.aplay{justify-self:start;font-family:var(--ar)}
+.ap{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:60;width:min(560px,calc(100% - 20px));display:flex;align-items:center;gap:10px;background:var(--night);color:var(--on-navy);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:9px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ap[hidden]{display:none}
+.ap-pp{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--lamp);color:var(--night);font-size:1rem;font-weight:800;cursor:pointer}
+.ap-mid{flex:1;min-width:0;display:grid;gap:2px}
+.ap-t{color:var(--on-navy);font-weight:700;font-size:.85rem;text-decoration:none}
+.ap-mid input{width:100%;accent-color:var(--lamp);margin:0}
+.ap-tm{font-size:.72rem;opacity:.75;font-variant-numeric:tabular-nums}
+.ap-x{flex:none;background:transparent;border:1px solid rgba(255,255,255,.25);color:var(--on-navy);border-radius:10px;padding:6px 8px;font-size:.8rem;cursor:pointer}
+body.ap-on{padding-bottom:84px}
+@media print{.ap{display:none!important}}.audbox small{color:var(--muted)}
 .hsearch{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:0 12px}
 .hsearch input{flex:1;background:transparent;border:0;color:var(--on-navy);font:inherit;font-family:var(--ar);padding:11px 0;outline:none;min-width:0}
 .hsearch input::placeholder{color:rgba(255,255,255,.7)}.hsearch:focus-within{border-color:var(--lamp)}
@@ -451,6 +463,13 @@ section{display:grid;gap:12px}
   <p class="note" id="sh-n" dir="rtl" lang="ar"></p>
 </div></div>
 
+<div id="ap" class="ap" hidden role="region" aria-label="Audio player">
+  <button type="button" class="ap-pp" id="ap-pp" aria-label="Play or pause">▶</button>
+  <div class="ap-mid"><a class="ap-t" id="ap-t" href="#"></a><input type="range" id="ap-r" min="0" max="1000" value="0" aria-label="Seek"><span class="ap-tm" id="ap-tm">0:00 / 0:00</span></div>
+  <button type="button" class="ap-x" id="ap-back" aria-label="Back 10 seconds">↺10</button>
+  <button type="button" class="ap-x" id="ap-x" aria-label="Close player">✕</button>
+  <audio id="ap-a" preload="none"></audio>
+</div>
 <script>
 /* ======================= المحتوى ======================= */
 const COURSE = { id:"mhm", name:"Mental Health Services Management", teacher:"Dr. Shima Bashir" };
@@ -1496,6 +1515,78 @@ const EXTRAS = [
 const LECTURE_ORDER = [0,1,2,4,3,6,5];
 { const L = LECTURE_ORDER.map(i => LECTURES[i]), X = LECTURE_ORDER.map(i => EXTRAS[i]);
   LECTURES.splice(0, LECTURES.length, ...L); EXTRAS.splice(0, EXTRAS.length, ...X); }
+/* CLINIC-TIPS: examples tied to the running example used in the videos (عيادة السلام) */
+const CLINIC_INTRO = {
+ 1: "<b>عيادة السلام</b> عيادة صحة نفسية صغيرة بتخدم الناس، وكتير منهم نازحين. فيها إدارة بتاخد القرارات الكبيرة، ومديرة بتدير الشغل اليومي، وأخصائيات بيقدموا الجلسات. في المحاضرة دي حنشوف كيف العيادة بتخطط وبتنظم وبتوظف وبتتابع شغلها.",
+ 2: "<b>عيادة السلام</b> عيادة صحة نفسية صغيرة جوه النظام الصحي في السودان. في المحاضرة دي حنشوف القوانين والسياسات البتشتغل تحتها العيادة، وليه ناس كتار بيمشوا للمعالجين الشعبيين قبل ما يجوا ليها.",
+ 3: "<b>عيادة السلام</b> عندها <b>مديرة مكتب</b> بترد على التلفونات وبتعمل المواعيد، وأخصائيات بيقدموا الجلسات. في المحاضرة دي حنشوف القواعد المكتوبة البتنظم شغلهم، وكيف بيتعاملوا مع المواقف الصعبة.",
+ 4: "في <b>عيادة السلام</b> الأخصائيات بيتعاملوا مع عملاء جداد كل يوم. في المحاضرة دي حنشوف القيم المهنية، وحقوق العميل، والحاجات الأخصائية لازم تشرحها ليهو من أول جلسة.",
+ 5: "<b>عيادة السلام</b> بتقدم جلسات للعملاء، وكمان عاملة بحث مع النازحات. في المحاضرة دي حنشوف المبادئ الأخلاقية البتلتزم بيها الأخصائيات في الحالتين.",
+ 6: "<b>هبة</b> أخصائية جديدة لسه بادية شغلها في <b>عيادة السلام</b>، وعندها <b>مشرفة</b> بتراجع معاها حالاتها. في المحاضرة دي حنمشي مع هبة ونشوف الإشراف الإكلينيكي بيتعمل كيف.",
+ 7: "<b>آمنة</b> عميلة في <b>عيادة السلام</b>. نزحت وفقدت بيتها في الحرب، وبقت في أزمة نفسية. في المحاضرة دي حنمشي مع آمنة ونشوف العيادة اتعاملت مع أزمتها كيف."
+};
+const CK = "<b>🏥 في العيادة:</b> ";
+const CLINIC_TIPS = {
+ 1: {
+  2: CK + "إدارة عيادة السلام قررت إنو العيادة تقدّم جلسات مجانية للنازحين، وتفتح فرع في ولاية تانية. ده <b>Administration</b>: قرار كبير وسياسة عامة.",
+  4: CK + "مديرة العيادة بتوزع شفتات الأخصائيات، وتتابع الأدوية والميزانية، وتتأكد إنو العميل ما ينتظر كتير. ده <b>Management</b>: شغل يومي وتنفيذ.<br><b>ليه مهم ليك؟</b> لأنك حتشتغلي جوه مؤسسة، ولمن تفهمي منو بيقرر ومنو بينفّذ، بتعرفي توصلي اقتراحك للشخص الصاح.",
+  5: CK + "متوقعين زيادة في حالات الصدمة بعد موجة نزوح جديدة. فالعيادة بتخطط من بدري: كم أخصائية محتاجين؟ كم جلسة في الأسبوع؟ دي هي <b>Planning</b>: تتوقعي المستقبل وتجهزي ليهو.",
+  6: CK + "الشغل اتقسّم: استقبال، وجلسات فردية، وجلسات جماعية، وكل قسم ليهو مسؤولة عندها صلاحية. ده <b>Organizing</b>.",
+  7: CK + "العيادة محتاجة أخصائية جديدة لحالات الصدمة. بتحدد الوظيفة، وتختار الأنسب بالمقابلات، وتدرّبها، وتقيّمها بعد فترة. دي خطوات <b>Staffing</b>.",
+  9: "<b>طريقة حفظ:</b> خطوات الـ Controlling: <b>معيار ← قياس ← تصحيح</b> (Standards ← Measure ← Correct).<br>" + CK + "المعيار إنو العميل ما ينتظر أكتر من أسبوع لموعدو. قاسوا ولقوا الانتظار أسبوعين، فصحّحوا وزادوا المواعيد.",
+  10: CK + "اجتماع الفريق الأسبوعي هو <b>Communication</b>: كل أخصائية بتقول الحاصل معاها. ولمن الانتظار طوّل، المديرة حدّدت المشكلة، ودرست الحلول، واختارت تزيد المواعيد. ده <b>Decision-making</b>."
+ },
+ 2: {
+  2: "<b>ليه مهم؟</b> الخدمات متركزة في العاصمة وما في كوادر كفاية.<br>" + CK + "عشان كده عيادة زي عيادة السلام بيجيها ناس من ولايات بعيدة، وناس كتار تانيين بيمشوا للمعالجين الشعبيين والدينيين لأنهم أقرب ليهم.",
+  3: "<b>الفكرة:</b> بدل ما نحارب المعالجين الشعبيين، بنفتح حوار معاهم ونتعاون.<br>" + CK + "عميلة قالت إنها مشت لشيخ قبل ما تجي. الأخصائية ما بتستهزأ بكلامها، بتسمعها، وبتشرح ليها إنو العلاج النفسي ممكن يمشي جنب جنب مع قناعاتها.",
+  6: CK + "المحلية البتتبع ليها العيادة هي البتنظم جمع النفايات وتراقب مياه الشرب عشان تمنع الكوليرا، أو بتعمل حملة توعية عن الملاريا. يعني ده المستوى الأقرب للناس."
+ },
+ 3: {
+  1: "<b>الفكرة ببساطة:</b> الـ Policy بتقول ليك <b>شنو القاعدة</b>، والـ Procedure بتقول ليك <b>كيف تطبقيها خطوة بخطوة</b>.<br>" + CK + "Policy: \"ممنوع التصوير جوه العيادة\". Procedure: \"1. نبلّغ العميل أول ما يجي. 2. لو صوّر، نوضح ليهو إنو ده خرق للسرية.\"",
+  4: "<b>طريقة حفظ:</b> مديرة المكتب <b>ما</b> بتعمل إرشاد، و<b>ما</b> بتوزع العملاء على المرشدين، و<b>ما</b> بتحل مشاكل العملاء، و<b>ما</b> بتطلع على الجلسات ولا الملفات.<br>" + CK + "عميلة اتصلت تسأل عن أخصائيتها. المديرة ما بتدّيها أي معلومة، بتقول ليها: \"الأخصائية حترجع ليك\". <b>ليه؟</b> عشان سرية العميل.",
+  6: CK + "عميلة جات للجلسة ومعاها طفلها. ما في موظفة بتمسكو، عشان كده المديرة بتبلّغ العملاء الجداد من أول اتصال إنهم يرتّبوا لأطفالهم قبل الجلسة.",
+  7: CK + "عميل في صالة الانتظار رفع تلفونو عشان يصوّر. المديرة بتوقفو بهدوء، وبتشرح ليهو إنو تصوير العملاء التانيين خرق للسرية.",
+  8: "<b>أهم جملة:</b> \"do not be a hero\".<br>" + CK + "عميل معروف إنو عدواني عندو موعد. الأخصائية بتبلّغ زميلاتها بالمكتب والزمن، وبتقعد بينها وبين الباب، ولو الموقف اتصاعد بتطلع أو تصرخ طالبة مساعدة."
+ },
+ 4: {
+  1: CK + "عميلة قالت للأخصائية سر، والأخصائية حاسة إنو في خطر عليها. تكسر السرية ولا لا؟ هنا ما بتقرر براها: بتستشير مشرفتها وترجع للميثاق.",
+  4: "<b>انتبهي:</b> السرية ليها حدود.<br>" + CK + "من أول جلسة الأخصائية بتقول للعميلة: \"كلامك سري، إلا لو في خطر عليك أو على زول تاني\".",
+  6: CK + "قبل الجلسة الأولى، العميلة بتلقى ورقة فيها حقوقها ومسؤولياتها، والأخصائية بتشرحها ليها بالكلام كمان. وبتقول ليها: \"إنتي حرة توقفي في أي وقت\".",
+  7: "<b>الفرق بالمثال:</b> ميزان بيوري وزنك صاح، ده <b>صدق</b>. وكل مرة تقيفي عليهو بيوري نفس الرقم، ده <b>ثبات</b>.<br>" + CK + "نفس الحاجة في اختبارات القلق البتستخدمها العيادة: لازم تقيس القلق ذاتو، وتدّي نفس النتيجة لو اتعادت.",
+  8: CK + "عميلة نازحة لغتها الأم ما عربي. الأخصائية ما بتعتمد على ولدها الصغير يترجم، بتجيب مترجم مؤهل.",
+  9: CK + "بعد كل جلسة، الأخصائية بتكتب في الملف الحصل وتقدّم العميلة في نفس اليوم. ولو صحّحت حاجة بعدين، بتكتب إنو في تعديل.",
+  10: CK + "لمن الأخصائية حوّلت عميلة لطبيب نفسي، رسلت معاها أسئلة واضحة: \"هل في اكتئاب محتاج دوا؟\"، ومعاها ملخص بالأعراض والتواريخ.",
+  14: CK + "أخصائية اتطلب منها تعالج بت خالتها، أو جارتها البتأجر منها البيت. ده بيأثر على موضوعيتها، فالأحسن تحوّلها لزميلة.",
+  16: CK + "أخصائية نزلت بوست توعية عن القلق في إنستغرام. ما بتقول للناس \"أنا معالجتك\"، ولا بتشخّص زول في الكومنتات."
+ },
+ 5: {
+  1: "<b>الفكرة:</b> الأخلاقيات هي الأساس البيبني الثقة.<br>" + CK + "العميلة لو ما حست إنو الأخصائية حتحافظ على سرها، ما حتتكلم بصراحة، والعلاج ما حينجح.",
+  3: CK + "عميلة كبيرة في السن، قدرتها على القرار ضعيفة. الأخصائية بتحميها أكتر، وبتشرح ليها بهدوء، وبتحترم عاداتها وثقافتها.",
+  6: CK + "لو الأخصائية قالت للعميلة \"حنتقابل الأسبوع الجاي\"، لازم توفي. والـ <b>Integrity</b> كمان يعني ما تبالغ في نتايج بحث العيادة ولا تزوّرها.",
+  7: CK + "العميلة الجات من معسكر النزوح، والعميلة الجات من حي غني، بيلقوا نفس الاهتمام ونفس جودة الخدمة. ده <b>Justice</b>.",
+  8: CK + "جات حالة إدمان، والأخصائية ما متدربة عليها، فبتحوّلها لمختصة. لكن لو كانت طارئة، بتساعد لحدي ما المختصة توصل.",
+  9: CK + "العيادة عاملة بحث مع النازحات. قبل المقابلة بيختاروا مكان خاص وآمن، وما بيكتبوا الاسم في الاستمارة. ولو العميلة اتضايقت من سؤال، بيوقفوا المقابلة.",
+  12: CK + "مدرسة طلبت من العيادة تقيّم طالبة. لازم الكل يكون عارف دور الأخصائية شنو، والنتيجة حتُستخدم في شنو، وحدود السرية لحدي وين. وتسجّل كل حاجة."
+ },
+ 6: {
+  0: CK + "هبة أخصائية جديدة في عيادة السلام، وعندها مشرفة بتقعد معاها كل أسبوع تراجع حالاتها. ده الإشراف.",
+  2: "<b>ليه \"بيئة آمنة\"؟</b><br>" + CK + "عشان هبة تقدر تقول \"أنا غلطت في الجلسة دي\" من غير ما تخاف. لو خافت، ما حتتعلم.",
+  8: CK + "بعد 3 شهور، هبة ومشرفتها بيقعدوا يشوفوا: الأهداف اتحققت؟ المواعيد مناسبة؟ والأحسن ما تستنى المراجعة لو في حاجة مضايقاها، تقولها طوالي.",
+  11: CK + "المشرفة بتقعد مع هبة في جلسة، أو بتسمع تسجيل الجلسة بموافقة العميلة، وبعدها يراجعوها سوا.",
+  12: "<b>حساب سريع:</b><br>" + CK + "لو هبة قابلت عملاء 16 ساعة، محتاجة ساعتين إشراف فردي على الأقل، حتى لو بتحضر إشراف جماعي."
+ },
+ 7: {
+  0: CK + "آمنة فقدت بيتها في الحرب ونزحت، وبقت ما بتنوم ولا بتاكل، وبتقول \"ما قادرة أكمل\". ضغوط برّاها أكبر من قدرتها على التحمّل، وده بداية أزمة نفسية.",
+  1: CK + "أول ما آمنة جات، الهدف ما كان علاج طويل. الهدف كان نثبّت حالتها، ونمنع أي أذى، ونرجّع ليها قدرتها على التحمّل.",
+  2: "<b>ليه \"الأزمة بتختلف من زول لزول\"؟</b><br>" + CK + "فقدان البيت كان أزمة لآمنة لأنها براها، ولزول تاني عندو أسرة تسندو ممكن ما يكون أزمة. عشان كده كل شخص ليهو خطة خاصة.",
+  4: CK + "الأخصائية اتكلمت مع آمنة بصوت هادي، وقعدت في مستواها، وادّتها مساحة، وما جادلتها، وسمعتها. دي التهدئة.",
+  6: "<b>ليه الـ Debrief مهم؟</b><br>" + CK + "بعد حالة آمنة، الفريق قعد يراجع: شنو اشتغل كويس؟ شنو كان ممكن نعمله أحسن؟ وكمان بيدعموا بعض نفسياً لأن الحوادث بتأثر فيهم.",
+  8: CK + "فريق من العيادة مشى لآمنة في معسكر النزوح. ده مثال على <b>mobile crisis team</b>: الخدمة بتمشي للشخص في مكانو.",
+  10: "<b>انتبهي:</b> دعم الأسرة بيكون بموافقة الشخص، وده بيربط مع مبدأ السرية في المحاضرة الخامسة (Ethics).<br>" + CK + "الأخصائية ما بتشرك أخت آمنة إلا لمن آمنة توافق."
+ }
+};
+for (const n in CLINIC_TIPS){ const X = EXTRAS[n-1]; if (!X) continue; X.tips = X.tips || {}; for (const j in CLINIC_TIPS[n]) X.tips[j] = CLINIC_TIPS[n][j]; }
+
 function slideHTML(s, n, total, tip){
   const seen = new Set(), lines = s.en; let html = `<h3>${mark(esc(lines[0]), seen)}</h3>`, inList = false;
   lines.slice(1).forEach(l => {
@@ -1504,7 +1595,7 @@ function slideHTML(s, n, total, tip){
   });
   if (inList) html += "</ul>";
   const seenAr = new Set();
-  return `<div class="slide" id="sl-${n}"><div class="sn">Slide ${String(n).padStart(2,"0")}<span>${n} / ${total}</span></div><div class="en">${html}</div><div class="ar" dir="rtl" lang="ar"><b class="lbl">الشرح</b>${s.ar.map(p => `<p>${mark(p, seenAr)}</p>`).join("")}</div>${tip ? `<div class="tip" dir="rtl" lang="ar">💡 ${tip}</div>` : ""}</div>`;
+  return `<div class="slide" id="sl-${n}"><div class="sn">Slide ${String(n).padStart(2,"0")}<span>${n} / ${total}</span></div><div class="en">${html}</div><div class="ar" dir="rtl" lang="ar"><b class="lbl">الشرح</b>${s.ar.map(p => `<p>${mark(p, seenAr)}</p>`).join("")}</div>${tip ? `<div class="tip" dir="rtl" lang="ar">${tip.startsWith("<b>🏥") ? "" : "💡 "}${tip}</div>` : ""}</div>`;
 }
 let qid = 0; const QEX = {};
 function qHTML(q, sid){
@@ -1528,6 +1619,7 @@ function lectureView(c, n){
   const l = c.lectures[n-1], p = progress[pkey(c,n)] || {};
   return `<a class="back" href="#${c.id}">← All lectures</a>
   <div class="lhead"><p class="muted">${esc(c.name)} · Lecture ${n} of ${c.lectures.length}</p><h2>${esc(l.en)}</h2></div>
+  ${CLINIC_INTRO[n] ? `<div class="cintro" dir="rtl" lang="ar"><span class="ci-k">🏥 مثالنا في المحاضرة دي</span><p>${CLINIC_INTRO[n]}</p><small>تحت كل سلايد حتلقي مثال من العيادة مكتوب جنب "🏥 في العيادة"، ونفس المثال ده في الفيديو.</small></div>` : ""}
   <nav class="ltools" dir="rtl" lang="ar" aria-label="أدوات المحاضرة">
     ${VIDEOS[n-1] ? `<button type="button" class="lt-b" data-scroll="lec-vid"><span>🎬</span>فيديو</button>` : ""}
     ${l.map ? `<a class="lt-b" href="#${c.id}-map-${n}"><span>🗺️</span>خريطة ذهنية</a>` : ""}
@@ -1535,7 +1627,7 @@ function lectureView(c, n){
     <a class="lt-b" href="#${c.id}-sum-${n}"><span>📄</span>ملخص PDF</a>
   </nav>
   ${VIDEOS[n-1] ? `<section id="lec-vid"><span class="eyebrow">Video</span><video class="lvid" controls preload="metadata" playsinline src="${VIDEOS[n-1]}"></video>
-  <div class="audbox" dir="rtl" lang="ar"><b>🎧 استمعي بس (صوت من غير فيديو)</b><audio controls preload="none" src="${VIDEOS[n-1].replace(/\.mp4$/, ".m4a")}"></audio><small>حجمو صغير، مناسب لو النت ضعيف أو لو دايرة تسمعي وإنتي ماشية.</small></div></section>` : ""}
+  <div class="audbox" dir="rtl" lang="ar"><b>🎧 استمعي بس (صوت من غير فيديو)</b><button type="button" class="btn go aplay" data-aplay="${n}" data-src="${VIDEOS[n-1].replace(/\.mp4$/, ".m4a")}">▶ شغّلي الصوت</button><small>حجمو صغير، مناسب لو النت ضعيف. بعد ما تشغليهو بيظهر مشغّل صغير تحت الشاشة، تقدري توقفيهو وتشغليهو وإنتي بتقري أو بتمشي في الصفحات.</small></div></section>` : ""}
   ${l.slides.map((s,i) => slideHTML(s, i+1, l.slides.length, (EXTRAS[n-1]||{tips:{}}).tips[i])).join("")}
   ${recapHTML(EXTRAS[n-1])}
   <div class="actions">
@@ -2029,6 +2121,33 @@ async function loadLiveBoard(){
 }
 
 /* routing */
+
+/* ---- floating audio player (keeps playing while scrolling / changing pages) ---- */
+{
+  const box = document.getElementById("ap"), a = document.getElementById("ap-a"), pp = document.getElementById("ap-pp"), r = document.getElementById("ap-r"), tm = document.getElementById("ap-tm"), ttl = document.getElementById("ap-t");
+  const fmt = x => isFinite(x) ? Math.floor(x/60) + ":" + String(Math.floor(x%60)).padStart(2,"0") : "0:00";
+  let cur = 0, seeking = false;
+  const sync = () => { pp.textContent = a.paused ? "▶" : "❚❚"; document.querySelectorAll("[data-aplay]").forEach(b => { const me = +b.dataset.aplay === cur; b.textContent = me && !a.paused ? "❚❚ وقّفي الصوت" : (me && a.currentTime > 0 ? "▶ كمّلي الصوت" : "▶ شغّلي الصوت"); }); };
+  const save = () => { try { if (cur) localStorage.setItem("auw-apos-" + cur, String(Math.floor(a.currentTime))); } catch(e){} };
+  window.apPlay = (n, src) => {
+    if (cur === n){ a.paused ? a.play() : a.pause(); return; }
+    save(); cur = n; a.src = src; ttl.textContent = "🎧 Lecture " + n; ttl.href = "#" + COURSES[0].id + "-lec-" + n; box.hidden = false; document.body.classList.add("ap-on");
+    let pos = 0; try { pos = +localStorage.getItem("auw-apos-" + n) || 0; } catch(e){}
+    a.addEventListener("loadedmetadata", () => { if (pos > 5 && pos < a.duration - 5) a.currentTime = pos; }, {once:true});
+    document.querySelectorAll("video").forEach(v => v.pause());
+    a.play().catch(() => {}); sync();
+  };
+  pp.onclick = () => { a.paused ? a.play() : a.pause(); };
+  document.getElementById("ap-back").onclick = () => { a.currentTime = Math.max(0, a.currentTime - 10); };
+  document.getElementById("ap-x").onclick = () => { save(); a.pause(); box.hidden = true; document.body.classList.remove("ap-on"); cur = 0; a.removeAttribute("src"); a.load(); sync(); };
+  a.addEventListener("play", sync); a.addEventListener("pause", () => { sync(); save(); });
+  a.addEventListener("ended", () => { try { localStorage.removeItem("auw-apos-" + cur); } catch(e){} sync(); });
+  a.addEventListener("timeupdate", () => { if (!seeking && a.duration) r.value = Math.round(a.currentTime / a.duration * 1000); tm.textContent = fmt(a.currentTime) + " / " + fmt(a.duration); if (Math.floor(a.currentTime) % 15 === 0) save(); });
+  r.addEventListener("input", () => { seeking = true; if (a.duration) tm.textContent = fmt(r.value / 1000 * a.duration) + " / " + fmt(a.duration); });
+  r.addEventListener("change", () => { if (a.duration) a.currentTime = r.value / 1000 * a.duration; seeking = false; });
+  document.addEventListener("play", e => { if (e.target.tagName === "VIDEO" && !a.paused) a.pause(); }, true);
+  window.apSync = sync;
+}
 let PENDING_SCROLL = "";
 function route(){
   const h = location.hash.replace("#","");
@@ -2058,6 +2177,7 @@ function route(){
   $("crumbs").innerHTML = crumbs;
   $("main").innerHTML = view;
   if (c && /-cards(-\d+)?$/.test(h)) wireCards(c);
+  if (window.apSync) apSync();
   if (PENDING_SCROLL){ const el = $(PENDING_SCROLL); PENDING_SCROLL = ""; if (el) setTimeout(() => { el.scrollIntoView({block:"start"}); el.classList.add("flash2"); setTimeout(() => el.classList.remove("flash2"), 1600); }, 60); }
   document.querySelectorAll("details[data-fold]").forEach(d => d.addEventListener("toggle", () => { try { localStorage.setItem("auw-fold-" + d.dataset.fold, d.open ? "1" : "0"); } catch(e){} }));
   if (/-map-\d+$/.test(h)) wireMap();
@@ -2103,6 +2223,7 @@ $("sh-x").onclick = closeSheet;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 document.addEventListener("click", e => {
   const gs = e.target.closest("[data-goscroll]"); if (gs){ PENDING_SCROLL = gs.dataset.goscroll; if (location.hash === gs.getAttribute("href")){ e.preventDefault(); route(); } }
+  const apb = e.target.closest("[data-aplay]"); if (apb){ apPlay(+apb.dataset.aplay, apb.dataset.src); return; }
   const sc = e.target.closest("[data-scroll]"); if (sc){ const el = $(sc.dataset.scroll); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if (e.target.closest("[data-print]")){ window.print(); return; }
   if (examClick(e)) return;
