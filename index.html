@@ -608,7 +608,32 @@ const TERMS = [
  {w:"Quality management", ar:"إدارة الجودة", n:"متابعة وتحسين جودة الخدمة.", m:["quality management"]},
  {w:"Case-notes", ar:"ملاحظات الحالة", n:"الملاحظات المكتوبة عن جلسات العميل.", m:["case-notes"]},
  {w:"Record-keeping", ar:"حفظ السجلات", n:"تسجيل وحفظ المعلومات بشكل منظم.", m:["Record-keeping"]},
- {w:"Accountable", ar:"مسؤول أمام جهة", n:"تكوني مسؤولة عن شغلك قدام المؤسسة.", m:["accountable"]}
+ {w:"Accountable", ar:"مسؤول أمام جهة", n:"تكوني مسؤولة عن شغلك قدام المؤسسة.", m:["accountable"]},
+ {w:"Kotter", ar:"كوتر (عالم إدارة)", n:"عالم فرّق بين الإدارة البتنتج استقرار، والقيادة البتنتج حركة وتغيير.", m:["Kotter"]},
+ {w:"Vision", ar:"الرؤية", n:"صورة واضحة للمستقبل الدايرين نوصل ليهو.", m:["vision"]},
+ {w:"Movement", ar:"الحركة / التغيير", n:"الحاجة البتنتجها القيادة حسب Kotter: نقل الناس لوضع أحسن.", m:["movement"]},
+ {w:"Coalition", ar:"تحالف", n:"مجموعة ناس متفقين على رؤية وملتزمين يحققوها.", m:["coalitions","coalition"]},
+ {w:"Stakeholders", ar:"أصحاب المصلحة", n:"أي زول أو جهة ليها علاقة بالمؤسسة وبتتأثر بيها، زي العملاء والمانحين والوزارة.", m:["stakeholders","stakeholder"]},
+ {w:"Donor", ar:"المانح", n:"جهة بتموّل البرامج الصحية.", m:["donor"]},
+ {w:"Health outcomes", ar:"النتايج الصحية", n:"التحسن الفعلي في صحة الناس.", m:["health outcomes"]},
+ {w:"Feedback", ar:"تغذية راجعة / ملاحظات", n:"رأي أو ملاحظة عن أدائك عشان تتحسني.", m:["feedback"]},
+ {w:"Personal values", ar:"القيم الشخصية", n:"المبادئ المهمة بالنسبة ليك، والبتوجّه قراراتك.", m:["personal values"]},
+ {w:"Empower", ar:"تمكين", n:"تدّي نفسك أو غيرك القوة والثقة والصلاحية عشان يواجهوا التحديات.", m:["Empower","empowerment"]},
+ {w:"Work climate", ar:"بيئة العمل", n:"الظروف المرتبطة بتحفيز الموظفين.", m:["work climate","Work climate"]},
+ {w:"Management systems", ar:"أنظمة الإدارة", n:"الهياكل والعمليات والإجراءات البتسهّل الشغل وبتتابعو.", m:["Management systems"]},
+ {w:"Capacity to respond to change", ar:"القدرة على التعامل مع التغيير", n:"قدرة المؤسسة تتوقع التغيير وتتكيف معاهو.", m:["capacity to respond to change","Capacity to respond to change"]},
+ {w:"Optimism", ar:"التفاؤل", n:"توقع إنو الحاجات حتمشي كويس.", m:["optimism"]},
+ {w:"Scan", ar:"المسح", n:"ممارسة قيادة: تعرفي احتياجات الناس والفرص والمخاطر وقدرات فريقك.", m:["Scanning","Scan"]},
+ {w:"Focus", ar:"التركيز", n:"ممارسة قيادة: تحددي الرسالة والاستراتيجية والأولويات.", m:["Focusing"]},
+ {w:"Align / Mobilize", ar:"التوحيد والحشد", n:"ممارسة قيادة: تخلي كل حاجة ماشة في اتجاه واحد، وتجمعي الناس والموارد للأهداف.", m:["Aligning","mobilizing","Align/Mobilize","mobilize"]},
+ {w:"Inspire", ar:"الإلهام", n:"ممارسة قيادة: تحفزي الموظفين يلتزموا ويتعلموا.", m:["Inspire","inspiring"]},
+ {w:"Implement", ar:"التنفيذ", n:"ممارسة إدارة: تنسقي الشغل وتعدّلي الخطط لما الظروف تتغير.", m:["Implementing","Implement"]},
+ {w:"Mission", ar:"الرسالة", n:"سبب وجود المؤسسة والشغل البتعملو.", m:["mission"]},
+ {w:"Strategy", ar:"الاستراتيجية", n:"الخطة العامة للوصول للأهداف.", m:["strategy"]},
+ {w:"Congruence", ar:"التوافق / الانسجام", n:"إنو الحاجات ماشة مع بعض في نفس الاتجاه.", m:["congruence"]},
+ {w:"Organizational capacity", ar:"قدرة المؤسسة", n:"قدرة المؤسسة إنها تشتغل كويس وتحقق أهدافها.", m:["organizational capacity"]},
+ {w:"Management Sciences for Health (MSH)", ar:"منظمة MSH", n:"منظمة عالمية في الإدارة الصحية، وهي العملت الكتاب الجا منو الشكل 1.", m:["Management Sciences for Health"]},
+ {w:"Efficiently / Effectively", ar:"بكفاءة / بفعالية", n:"بكفاءة يعني من غير إهدار موارد، وبفعالية يعني بتحقق الهدف.", m:["efficiently","effectively"]}
 ];
 
 /* كل سلايد: en = نص السلايد (السطر الأول عنوان، "- " نقطة)، ar = الشرح */
@@ -948,6 +973,65 @@ const LECTURES = [
   {q:"Where does a copy of the supervision agreement go?", opts:["To the client","To the line manager for the personnel file","To the university","It is not copied"], a:1, ex:"نسخة الاتفاق بتمشي للمدير المباشر وتتحفظ في ملف الموظفة."},
   {q:"Which is a responsibility of the supervisor?", opts:["Record-keeping and confidentiality","Choosing the supervisee's clients","Paying the supervisee","Writing the supervisee's notes"], a:0, ex:"من مسؤوليات المشرفة: حفظ السجلات، والسرية، والتوفر، ومعرفة حدود معرفتها."},
   {q:"You and your supervisor are starting clinical supervision. List the steps from the lecture in order.", ans:"Make a verbal request to your line managers, sign a formal written agreement (a copy goes to the personnel file), set short, medium and long-term goals together, arrange meetings that suit both of you (face-to-face, telephone or video), keep the relationship professional, and review the supervision after three months."}
+ ]},
+{ title:"إدارة التغيير وقيادته", en:"Managing and Leading Change", slides:[
+ {en:["Managing and leading change","When you lead you take a stand to create a better future. Your actions demonstrate what you care about, who you are, and what you are committed to accomplishing.","You need to be clear about what is important to you: what you are willing to risk to achieve lasting results."],
+  ar:["لما تقودي، إنتي بتاخدي موقف عشان تصنعي مستقبل أحسن.","تصرفاتك بتوري الناس إنتي مهتمة بشنو، وإنتي منو، وملتزمة تحققي شنو.","فلازم تكوني واضحة مع نفسك: شنو المهم بالنسبة ليك؟ وشنو المستعدة تخاطري بيهو عشان توصلي لنتايج بتدوم؟"]},
+ {en:["Kotter: management vs. leadership","According to Kotter, the processes that form the core of modern management include:","- Planning and budgeting: setting targets or goals for the future, establishing steps, guidelines and timetables for meeting them, and allocating the resources needed.","- Organizing and staffing: establishing an organizational structure and jobs, staffing them with qualified workers, delegating responsibilities, and setting up systems to monitor implementation.","- Controlling and problem solving: monitoring results, identifying problems, and planning and organizing to solve them.","By contrast, leadership produces something very different: movement. Leadership is effective if it moves people to a place in which both they and those who depend upon them are genuinely better off, without trampling on the rights of others.","Leadership practices include:","- Establishing direction: developing a vision for the future and strategies for realizing the changes needed.","- Aligning people: communicating the direction to key actors to create coalitions that grasp the vision and are committed to achieving it.","- Motivating and inspiring: keeping people moving in the right direction despite political, bureaucratic, and resource barriers, by appealing to basic human needs, values, and emotions."],
+  ar:["الكلام ده من ملاحظات الدكتورة على السلايد، وهو عن العالم <b>Kotter</b>.","حسب Kotter، الإدارة (Management) ليها <b>3 عمليات</b>:","1. <b>التخطيط والميزانية</b>: نحدد الأهداف، والخطوات والمواعيد، ونوزع الموارد.","2. <b>التنظيم والتوظيف</b>: نعمل الهيكل والوظائف، ونجيب ناس مؤهلين، ونفوض المسؤوليات، ونعمل أنظمة للمتابعة.","3. <b>الرقابة وحل المشاكل</b>: نتابع النتايج، ونلقى المشاكل، ونخطط عشان نحلها.","أما القيادة (Leadership) فبتنتج حاجة مختلفة تماماً: <b>الحركة</b> (movement). القيادة الكويسة بتنقل الناس لمكان أحسن ليهم وللبيعتمدوا عليهم، من غير ما تدوس على حقوق زول.","وممارسات القيادة <b>3</b>:","1. <b>تحديد الاتجاه</b>: رؤية للمستقبل وخطط للتغيير.","2. <b>توحيد الناس</b>: نوصّل الاتجاه للناس المهمين عشان يفهموا الرؤية ويلتزموا بيها.","3. <b>التحفيز والإلهام</b>: نخلي الناس ماشين في الاتجاه الصاح رغم العقبات، عن طريق احتياجاتهم وقيمهم ومشاعرهم."]},
+ {en:["Leading and managing contribute different things","Leading","Leadership is about creating a vision for the future, inspiring people, driving change, and helping others achieve a better outcome. Leaders focus on innovation, meaning, and long-term possibilities.","Managing","Management is about planning, organizing, coordinating, and efficiently using resources to achieve specific goals. Managers focus on stability, productivity, and day-to-day operations."],
+  ar:["القيادة والإدارة كل واحدة بتضيف حاجة مختلفة.","<b>القيادة (Leading)</b>: رؤية للمستقبل، وإلهام الناس، وقيادة التغيير، ومساعدة الناس يوصلوا لنتيجة أحسن. القائد بيركز على <b>التجديد والمعنى والمدى البعيد</b>.","<b>الإدارة (Managing)</b>: تخطيط وتنظيم وتنسيق، واستخدام الموارد بكفاءة عشان نحقق أهداف محددة. المدير بيركز على <b>الاستقرار والإنتاجية والشغل اليومي</b>."]},
+ {en:["Why managers need to lead","Health workers in rural as well as urban areas badly need good managers and supervisors who can enable them to succeed in protecting their communities from the dangers of poor health.","Health sector development, changing donor priorities, shifting client needs, and new technologies require that managers at all levels take on responsibilities previously held by people at higher levels."],
+  ar:["العاملين في الصحة، في الأرياف والمدن، محتاجين جداً لمديرين ومشرفين كويسين يساعدوهم ينجحوا في حماية مجتمعاتهم من سوء الصحة.","وفي حاجات كتيرة بتتغير: تطور القطاع الصحي، وأولويات المانحين، واحتياجات العملاء، والتكنولوجيا الجديدة.","عشان كده المديرين في <b>كل المستويات</b> بقوا محتاجين يشيلوا مسؤوليات كانت زمان عند الناس الفوقهم."]},
+ {en:["To lead you should:","Focus on health outcomes:","- Good management and leadership result in measurable improvements in health services and outcomes.","You can learn to lead:","- Leadership practices improve through a process of facing challenges and receiving feedback and support. By using this process, managers develop the leadership abilities of their staff."],
+  ar:["عشان تقودي لازم:","1. <b>تركزي على النتايج الصحية</b>: الإدارة والقيادة الكويسة بيعملوا تحسّن ممكن نقيسو في الخدمات وفي صحة الناس.","2. <b>تعرفي إنو القيادة بتتعلّم</b>: ما حاجة بيتولد بيها الزول. بتتحسن لما تواجهي تحديات وتلقي <b>feedback</b> ودعم. وبنفس الطريقة المديرين بيطوروا القيادة عند موظفينهم."]},
+ {en:["Reflect on personal values","Your personal values are the foundation of effective leadership.","They guide how you serve your staff, clients, and partners, shape your decisions, and influence how you lead, especially when facing difficult choices."],
+  ar:["قيمك الشخصية هي <b>الأساس</b> بتاع القيادة الناجحة.","هي البتوجّه طريقتك في خدمة موظفينك وعملائك وشركائك، وبتشكّل قراراتك، وبتأثر في قيادتك، خصوصاً لما تكوني قدام اختيار صعب."]},
+ {en:["To improve your abilities to lead, as well as manage for results, you need to:","- Empower yourself and others to face challenges.","- Link leading and managing to positive outcomes.","- Strengthen your leading and managing practices.","- Become skilled in using the leading and managing practices in Figure 1 and integrating them into your daily work."],
+  ar:["عشان تحسّني قدرتك على القيادة وعلى الإدارة البتجيب نتايج، محتاجة <b>4 حاجات</b>:","1. تقوّي نفسك والناس الحواليك عشان تواجهوا التحديات.","2. تربطي القيادة والإدارة بنتايج إيجابية.","3. تقوّي ممارساتك في القيادة والإدارة.","4. تتقني ممارسات الشكل 1، وتدخليها في شغلك اليومي."]},
+ {en:["Leading and managing practices (Figure 1)","- Leading practices: Scan, Focus, Align/Mobilize, Inspire.","- Managing practices: Plan, Organize, Implement, Monitor and evaluate.","These lead to: improved work climate, improved management systems, and improved capacity to respond to change.","Then: improved services, and improved health outcomes.","When applied consistently, good leading and managing practices strengthen organizational capacity and result in higher-quality services and sustained improvements in health.","Source: Managers Who Lead: A Handbook for Improving Health Services. Cambridge, MA: Management Sciences for Health, 2005."],
+  ar:["ده أهم سلايد في المحاضرة، لأنو بيجمعها كلها في شكل واحد.","ممارسات <b>القيادة</b> أربعة: <b>Scan</b> (المسح)، <b>Focus</b> (التركيز)، <b>Align/Mobilize</b> (التوحيد والحشد)، <b>Inspire</b> (الإلهام).","وممارسات <b>الإدارة</b> أربعة: <b>Plan</b> (التخطيط)، <b>Organize</b> (التنظيم)، <b>Implement</b> (التنفيذ)، <b>Monitor and evaluate</b> (المتابعة والتقييم).","التمانية ديل بيحسّنوا <b>3 حاجات</b> جوه المؤسسة: بيئة العمل، وأنظمة الإدارة، والقدرة على التعامل مع التغيير.","والتلاتة ديل بيحسّنوا <b>الخدمات</b>، والخدمات بتحسّن <b>صحة الناس</b>.","ولو استخدمناهم باستمرار، المؤسسة بتقوى، والخدمة بتبقى أحسن، والتحسّن في الصحة بيدوم."]},
+ {en:["Core component of a well-functioning organization: Work climate","- Climate is the arrangement of conditions related to staff motivation.","- A positive work climate promotes staff motivation.","\"Improving Work Climate to Strengthen Performance\": you will learn how you can create a positive work climate that boosts staff self-confidence and motivation."],
+  ar:["أول مكوّن في المؤسسة الناجحة: <b>بيئة العمل (Work climate)</b>.","بيئة العمل هي الظروف المرتبطة بـ<b>تحفيز الموظفين</b>.","لو البيئة إيجابية، الموظفين بيتحفزوا أكتر، وثقتهم في نفسهم بتزيد."]},
+ {en:["Management systems","Management systems are the structures, processes, and procedures that managers develop:","- to facilitate work","- to help staff to do their work","- to organize tasks and track progress in performing these tasks.","Your leading and managing practices can create these systems and encourage staff to commit themselves to using them. As your organization matures, you can improve these systems to strengthen the performance of your organization."],
+  ar:["المكوّن التاني: <b>أنظمة الإدارة (Management systems)</b>.","دي الهياكل والعمليات والإجراءات البيعملها المديرين عشان: يسهّلوا الشغل، ويساعدوا الموظفين يشتغلوا، وينظموا المهام ويتابعوا التقدم فيها.","القيادة والإدارة الكويسة بتعمل الأنظمة دي، وبتشجع الموظفين يلتزموا بيها. ولما المؤسسة تكبر وتنضج، بنحسّن الأنظمة عشان الأداء يتحسّن."]},
+ {en:["Capacity to respond to change","Increasing your capacity to respond to change means that your organization or work group has increased its potential to anticipate and adapt to changing conditions in the internal or external environment.","This capacity relies on staff resilience, empowerment, optimism, openness to learning, creativity, and the ability to communicate with partners from other ethnic, social, gender, and organizational groups."],
+  ar:["المكوّن التالت: <b>القدرة على التعامل مع التغيير</b>.","يعني المؤسسة أو الفريق بقى قادر <b>يتوقع</b> التغيير و<b>يتكيّف</b> معاهو، سواء التغيير جا من جوه المؤسسة أو من براها.","القدرة دي بتعتمد على الموظفين: صمودهم (resilience)، وتمكينهم، وتفاؤلهم، واستعدادهم يتعلموا، وإبداعهم، وقدرتهم يتواصلوا مع شركاء من خلفيات عرقية واجتماعية ومؤسسية مختلفة، ومن الجنسين."]},
+ {en:["Scanning","To sustain your support, you may also need to gain the commitment of senior managers. When you lead well, you and other managers scan:","- identify client and stakeholder needs and priorities","- recognize trends, opportunities, and risks that affect the organization","- look for best practices","- identify staff capacities and constraints","- know yourself, your staff, and your organization: values, strengths, and weaknesses","Organizational outcome: Managers have up-to-date, valid knowledge of their clients, the organization, and its context; they know how their behavior affects others."],
+  ar:["أول ممارسة قيادة: <b>المسح (Scanning)</b>. وممكن تحتاجي كمان دعم المديرين الكبار عشان دعمك يستمر.","في المسح بتعملي: تعرفي احتياجات وأولويات العملاء وأصحاب المصلحة، وتلاحظي الاتجاهات والفرص والمخاطر، وتدوري على أحسن الممارسات، وتعرفي قدرات الموظفين وحدودهم، وتعرفي نفسك وفريقك ومؤسستك: القيم ونقاط القوة والضعف.","<b>النتيجة</b>: المديرين عندهم معلومات حديثة وصحيحة عن العملاء والمؤسسة والظروف الحواليها، وعارفين تصرفاتهم بتأثر في الناس كيف."]},
+ {en:["Focusing","- Define a clear organization's mission and strategy","- Identify critical challenges","- Link goals with the overall organizational strategy","- Determine key priorities for action","- Create a common picture of desired results","Organizational outcome: Organization's work is directed by a well-defined mission, strategy, and priorities."],
+  ar:["تاني ممارسة قيادة: <b>التركيز (Focusing)</b>.","بتعملي فيها: تحددي رسالة المؤسسة واستراتيجيتها بوضوح، وتعرفي التحديات المهمة، وتربطي الأهداف بالاستراتيجية، وتحددي الأولويات، وتعملي صورة مشتركة للنتايج الدايرنها.","<b>النتيجة</b>: شغل المؤسسة ماشي برسالة واستراتيجية وأولويات واضحة."]},
+ {en:["Aligning / mobilizing","- Ensure congruence of values, mission, strategy, structure, systems, and daily actions","- Facilitate teamwork","- Link goals with rewards","Organizational outcome: Internal and external stakeholders understand and support the organization's goals and have mobilized resources to reach these goals.","- Align and mobilize stakeholders' and staff's time and energies as well as the material and financial resources to support organizational goals and priorities.","- Inspire your staff to be committed and to continuously learn how to adapt and do things better."],
+  ar:["تالت ممارسة قيادة: <b>التوحيد والحشد (Aligning/Mobilizing)</b>. ملاحظة الدكتورة: يعني <b>حشد أصحاب المصلحة لتخصيص الموارد</b>.","بتعملي فيها: تتأكدي إنو القيم والرسالة والاستراتيجية والهيكل والأنظمة والشغل اليومي كلهم ماشين في اتجاه واحد، وتسهّلي الشغل الجماعي، وتربطي الأهداف بالمكافآت.","<b>النتيجة</b>: أصحاب المصلحة من جوه المؤسسة ومن براها فاهمين أهدافها وداعمنها، وجمعوا الموارد عشان يحققوها.","وبتوجّهي وقت وطاقة الموظفين وأصحاب المصلحة، والموارد المادية والمالية، لأهداف المؤسسة.","ورابع ممارسة قيادة: <b>الإلهام (Inspire)</b>: تلهمي موظفينك يلتزموا، ويتعلموا باستمرار كيف يتكيفوا ويعملوا الحاجات أحسن."]},
+ {en:["Planning","- Set short-term organizational goals and performance objectives","- Develop multi-year and annual plans","- Allocate adequate resources (money, people, and materials)","- Anticipate and reduce risks"],
+  ar:["أول ممارسة إدارة: <b>التخطيط (Planning)</b>.","بتعملي فيهو: تحددي أهداف قصيرة المدى وأهداف للأداء، وتعملي خطط لسنين قدام وخطط سنوية، وتوزعي موارد كافية (قروش وناس ومواد)، وتتوقعي المخاطر وتقلليها."]},
+ {en:["Implementing","- Integrate systems and coordinate work flow","- Coordinate activities with other programs and sectors","- Adjust plans and resources as circumstances change","Organizational outcome: Activities are carried out efficiently, effectively, and quickly."],
+  ar:["ممارسة إدارة: <b>التنفيذ (Implementing)</b>.","بتعملي فيهو: تربطي الأنظمة ببعض وتنسقي سير الشغل، وتنسقي مع برامج وقطاعات تانية، وتعدّلي الخطط والموارد لما الظروف تتغير.","<b>النتيجة</b>: الأنشطة بتتعمل بكفاءة (efficiently)، وبفعالية (effectively)، وبسرعة."]},
+ {en:["Monitoring and evaluating","- Monitor and reflect on progress against plans","- Provide feedback","- Identify needed changes","- Improve work processes, procedures, and tools","Organizational outcome: Organization continuously updates information about the status of achievements and results, and applies ongoing learning and knowledge."],
+  ar:["آخر ممارسة إدارة: <b>المتابعة والتقييم (Monitoring and evaluating)</b>.","بتعملي فيها: تتابعي التقدم وتقارنيهو بالخطة، وتدّي feedback، وتعرفي شنو المحتاج يتغير، وتحسّني طرق الشغل والإجراءات والأدوات.","<b>النتيجة</b>: المؤسسة دايماً بتحدّث معلوماتها عن الإنجازات والنتايج، وبتستفيد من التعلم المستمر."]}
+ ],
+ defs:[
+  {t:"Leadership (Kotter)", en:"Leadership produces movement: it is effective if it moves people to a place in which both they and those who depend upon them are genuinely better off, without trampling on the rights of others.", ar:"القيادة بتنتج حركة: بتنقل الناس لمكان أحسن ليهم وللبيعتمدوا عليهم، من غير ما تدوس على حقوق زول."},
+  {t:"Leading", en:"Creating a vision for the future, inspiring people, driving change, and helping others achieve a better outcome; focuses on innovation, meaning, and long-term possibilities.", ar:"رؤية للمستقبل، وإلهام الناس، وقيادة التغيير. بتركز على التجديد والمعنى والمدى البعيد."},
+  {t:"Managing", en:"Planning, organizing, coordinating, and efficiently using resources to achieve specific goals; focuses on stability, productivity, and day-to-day operations.", ar:"تخطيط وتنظيم وتنسيق واستخدام الموارد بكفاءة لأهداف محددة. بتركز على الاستقرار والإنتاجية والشغل اليومي."},
+  {t:"Personal values", en:"The foundation of effective leadership; they guide how you serve staff, clients, and partners, shape your decisions, and influence how you lead, especially when facing difficult choices.", ar:"أساس القيادة الناجحة. بتوجّه خدمتك للناس وقراراتك، خصوصاً في الاختيارات الصعبة."},
+  {t:"Work climate", en:"The arrangement of conditions related to staff motivation; a positive work climate promotes staff motivation.", ar:"الظروف المرتبطة بتحفيز الموظفين. البيئة الإيجابية بتزيد التحفيز."},
+  {t:"Management systems", en:"The structures, processes, and procedures that managers develop to facilitate work, help staff do their work, and organize tasks and track progress.", ar:"الهياكل والعمليات والإجراءات البتسهّل الشغل وبتنظّم المهام وبتتابع التقدم."},
+  {t:"Capacity to respond to change", en:"The organization's or work group's increased potential to anticipate and adapt to changing conditions in the internal or external environment.", ar:"قدرة المؤسسة أو الفريق إنهم يتوقعوا التغيير ويتكيفوا معاهو، من جوه أو من برّا."},
+  {t:"Scanning", en:"Identifying client and stakeholder needs, trends, opportunities, risks, best practices, and staff capacities, and knowing yourself, your staff, and your organization.", ar:"معرفة احتياجات العملاء وأصحاب المصلحة، والفرص والمخاطر، وقدرات الموظفين، ومعرفة نفسك ومؤسستك."},
+  {t:"Focusing", en:"Defining a clear mission and strategy, identifying critical challenges, linking goals with strategy, determining priorities, and creating a common picture of desired results.", ar:"تحديد الرسالة والاستراتيجية والتحديات والأولويات، وعمل صورة مشتركة للنتايج."},
+  {t:"Aligning / mobilizing", en:"Ensuring congruence of values, mission, strategy, structure, systems, and daily actions; facilitating teamwork; linking goals with rewards; and mobilizing stakeholders and resources to support organizational goals.", ar:"توحيد القيم والرسالة والأنظمة والشغل اليومي، وتسهيل الشغل الجماعي، وحشد أصحاب المصلحة والموارد للأهداف."},
+  {t:"Inspiring", en:"Inspiring staff to be committed and to continuously learn how to adapt and do things better.", ar:"إلهام الموظفين يلتزموا ويتعلموا باستمرار يتكيفوا ويعملوا أحسن."},
+  {t:"Implementing", en:"Integrating systems, coordinating work flow and activities with other programs and sectors, and adjusting plans and resources as circumstances change.", ar:"ربط الأنظمة وتنسيق الشغل مع البرامج التانية، وتعديل الخطط والموارد لما الظروف تتغير."},
+  {t:"Monitoring and evaluating", en:"Monitoring and reflecting on progress against plans, providing feedback, identifying needed changes, and improving work processes, procedures, and tools.", ar:"متابعة التقدم مقارنة بالخطة، وإعطاء feedback، وتحسين طرق الشغل والأدوات."}
+ ],
+ questions:[
+  {q:"According to Kotter, leadership produces:", opts:["Stability","Movement","Budgets","Procedures"], a:1},
+  {q:"Which of these is a LEADING practice in Figure 1?", opts:["Plan","Organize","Scan","Implement"], a:2},
+  {q:"Which of these is a MANAGING practice in Figure 1?", opts:["Inspire","Focus","Align/Mobilize","Monitor and evaluate"], a:3},
+  {q:"Managers focus mainly on:", opts:["Innovation and long-term possibilities","Stability, productivity, and day-to-day operations","Creating a vision only","Inspiring people only"], a:1},
+  {q:"\"The arrangement of conditions related to staff motivation\" is the definition of:", opts:["Management systems","Work climate","Capacity to respond to change","Focusing"], a:1},
+  {q:"List the four leading practices and the four managing practices in Figure 1.", ans:"Leading: Scan, Focus, Align/Mobilize, Inspire. Managing: Plan, Organize, Implement, Monitor and evaluate."}
  ]}
 ];
 
@@ -1012,6 +1096,24 @@ const MORE = [
   {q:"Informed consent must also be given for:", opts:["Using photos or videos of participants","Scheduling appointments","Paying staff","Opening the clinic"], a:0},
   {q:"Before delegating professional responsibilities, make sure the person is:", opts:["A friend","Competent according to education, training, or experience","Available on weekends","A family member"], a:1},
   {q:"Which is an example of a third party requesting services?", opts:["The client themselves","A teacher or human resources office","The counselor","A data collector"], a:1}
+ ],
+ [], [], [], // lectures 5-7 in data order have their extra questions/explanations inline
+ [ // Lecture 8: Managing and leading change
+  {q:"Who said leadership is effective when it moves people to a place where they are genuinely better off?", opts:["Maslow","Kotter","Freud","WHO"], a:1},
+  {q:"According to Kotter, \"planning and budgeting\" is a process of:", opts:["Leadership","Management","Inspiring","Scanning"], a:1},
+  {q:"Leaders focus on:", opts:["Stability and productivity","Day-to-day operations","Innovation, meaning, and long-term possibilities","Budgets only"], a:2},
+  {q:"Leadership practices improve through:", opts:["Reading only","Facing challenges and receiving feedback and support","Being born a leader","Avoiding change"], a:1},
+  {q:"The foundation of effective leadership is:", opts:["Your salary","Your personal values","Your job title","New technology"], a:1},
+  {q:"\"Identify client and stakeholder needs and recognize trends, opportunities, and risks\" belongs to:", opts:["Scanning","Planning","Implementing","Inspiring"], a:0},
+  {q:"\"Define a clear mission and strategy and determine key priorities\" belongs to:", opts:["Monitoring","Focusing","Organizing","Implementing"], a:1},
+  {q:"\"Link goals with rewards\" is part of:", opts:["Aligning / mobilizing","Scanning","Planning","Monitoring and evaluating"], a:0},
+  {q:"\"Anticipate and reduce risks\" and \"develop annual plans\" belong to:", opts:["Inspiring","Focusing","Planning","Implementing"], a:2},
+  {q:"\"Adjust plans and resources as circumstances change\" belongs to:", opts:["Implementing","Scanning","Focusing","Inspiring"], a:0},
+  {q:"\"Provide feedback and improve work processes, procedures, and tools\" belongs to:", opts:["Aligning","Monitoring and evaluating","Scanning","Focusing"], a:1},
+  {q:"Which is NOT one of the three core components of a well-functioning organization?", opts:["Work climate","Management systems","Capacity to respond to change","Donor priorities"], a:3},
+  {q:"Capacity to respond to change relies on:", opts:["Staff resilience, empowerment, optimism, and openness to learning","Bigger budgets only","Strict rules only","Fewer staff"], a:0},
+  {q:"True or False: Changing donor priorities and new technologies require managers at all levels to take on responsibilities once held by higher levels.", opts:["True","False"], a:0},
+  {q:"Explain the difference between leading and managing.", ans:"Leading is about creating a vision for the future, inspiring people, driving change and helping others achieve a better outcome; leaders focus on innovation, meaning and long-term possibilities. Managing is about planning, organizing, coordinating and efficiently using resources to achieve specific goals; managers focus on stability, productivity and day-to-day operations."}
  ]
 ];
 MORE.forEach((qs,i) => LECTURES[i].questions.push(...qs));
@@ -1092,6 +1194,30 @@ const EXPLAIN = [
   "الموافقة المستنيرة مطلوبة كمان لاستخدام صور أو فيديو المشاركين.",
   "قبل التفويض، اتأكدي إنو الشخص كفء حسب تعليمه أو تدريبه أو خبرته.",
   "الطرف التالت جهة بتطلب الخدمة لزول تاني، زي معلم أو جهة عمل."
+ ],
+ [], [], [], // lectures 5-7 in data order have their extra questions/explanations inline
+ [ // Lecture 8
+  "حسب Kotter، الإدارة بتنتج استقرار ونظام، لكن القيادة بتنتج <b>حركة</b>، يعني بتنقل الناس لوضع أحسن.",
+  "ممارسات القيادة في الشكل 1: Scan وFocus وAlign/Mobilize وInspire. الباقيات إدارة.",
+  "ممارسات الإدارة في الشكل 1: Plan وOrganize وImplement وMonitor and evaluate.",
+  "المدير بيركز على الاستقرار والإنتاجية والشغل اليومي، والقائد بيركز على التجديد والمدى البعيد.",
+  "دي بيئة العمل (Work climate): الظروف المرتبطة بتحفيز الموظفين.",
+  null,
+  "Kotter هو البقول إنو القيادة الكويسة بتنقل الناس لمكان أحسن من غير ما تدوس على حقوق زول.",
+  "عند Kotter: التخطيط والميزانية، والتنظيم والتوظيف، والرقابة وحل المشاكل، كلها عمليات <b>إدارة</b>.",
+  "القائد بيركز على التجديد والمعنى والمدى البعيد.",
+  "القيادة بتتعلّم: بتواجهي تحديات، وبتلقي feedback ودعم.",
+  "القيم الشخصية هي أساس القيادة الناجحة، وبتوجّه قراراتك.",
+  "معرفة احتياجات العملاء والفرص والمخاطر جزء من المسح (Scanning).",
+  "تحديد الرسالة والاستراتيجية والأولويات جزء من التركيز (Focusing).",
+  "ربط الأهداف بالمكافآت جزء من التوحيد والحشد (Aligning/Mobilizing).",
+  "الخطط السنوية وتقليل المخاطر جزء من التخطيط (Planning).",
+  "تعديل الخطط والموارد لما الظروف تتغير جزء من التنفيذ (Implementing).",
+  "الـ feedback وتحسين طرق الشغل جزء من المتابعة والتقييم.",
+  "المكونات التلاتة: بيئة العمل، وأنظمة الإدارة، والقدرة على التعامل مع التغيير. أولويات المانحين ما منها.",
+  "القدرة على التغيير بتعتمد على الموظفين: صمود وتمكين وتفاؤل واستعداد للتعلم وإبداع وتواصل.",
+  "صاح. التغييرات دي خلت المديرين في كل المستويات يشيلوا مسؤوليات أكبر.",
+  null
  ]
 ];
 const EXPLAIN_GENERAL = [
@@ -1106,7 +1232,7 @@ LECTURES.forEach((l,i) => l.questions.forEach((q,j) => { if (EXPLAIN[i] && EXPLA
 GENERAL.forEach((q,j) => { if (EXPLAIN_GENERAL[j]) q.ex = EXPLAIN_GENERAL[j]; });
 
 /* ===== Mind maps (one per lecture, same order as LECTURES). b = branches, c = sub-points ===== */
-const VIDEOS = ["lecture1.mp4","lecture2.mp4","lecture3.mp4","lecture4.mp4","lecture5.mp4","lecture6.mp4","lecture7.mp4"];
+const VIDEOS = ["lecture1.mp4","lecture2.mp4","lecture3.mp4","lecture4.mp4","lecture5.mp4","lecture6.mp4","lecture7.mp4","lecture8.mp4"];
 const MINDMAPS = [
  {root:"Administration & Management", ar:"الإدارة العليا والتنفيذية", b:[
   {t:"Administration", ar:"الإدارة العليا", c:["Determinative function","Sets purpose, policies & major objectives","Frames general plans & broad programs","Approves major projects"]},
@@ -1164,6 +1290,15 @@ const MINDMAPS = [
   {t:"Forms of supervision", ar:"أشكال الإشراف", c:["One to one: sit in, window/video, case-notes/tape","Group: 2+ supervisees, max 6","1 h individual per 8 client hours"]},
   {t:"Supervisor's responsibilities", ar:"مسؤوليات المشرفة", c:["Venue & mode","Availability","Record-keeping","Confidentiality","Know own limits","Commitment","Accountable to organization","Own professional development"]},
   {t:"Students", ar:"الطالبات", c:["Supervision includes assessment of client work"]}
+ ]},
+ {root:"Managing & Leading Change", ar:"إدارة التغيير وقيادته", b:[
+  {t:"Leading vs Managing", ar:"القيادة والإدارة", c:["Leading: vision, inspire, change, long-term","Managing: plan, organize, resources, day-to-day","Kotter: leadership produces movement"]},
+  {t:"Kotter's 3 leadership practices", ar:"ممارسات القيادة عند Kotter", c:["Establishing direction","Aligning people","Motivating & inspiring"]},
+  {t:"4 leading practices", ar:"ممارسات القيادة", c:["Scan","Focus","Align / Mobilize","Inspire"]},
+  {t:"4 managing practices", ar:"ممارسات الإدارة", c:["Plan","Organize","Implement","Monitor & evaluate"]},
+  {t:"3 core components", ar:"مكونات المؤسسة الناجحة", c:["Work climate","Management systems","Capacity to respond to change"]},
+  {t:"Results", ar:"النتايج", c:["Improved services","Improved health outcomes"]},
+  {t:"To lead you should", ar:"عشان تقودي", c:["Focus on health outcomes","Learn to lead: challenges + feedback + support","Reflect on personal values"]}
  ]}
 ];
 LECTURES.forEach((l,i) => { if (MINDMAPS[i]) l.map = MINDMAPS[i]; });
@@ -1508,11 +1643,29 @@ const EXTRAS = [
  lists:[{title:"خطوات بداية الإشراف", items:["Verbal request to line managers","Formal written agreement (copy to personnel file)","Set short, medium and long-term goals","Arrange meetings (face-to-face, telephone, video)","Review after three months"]}],
  memo:[`أرقام المحاضرة: <b>2</b> سنين خبرة للمشرفة، والمراجعة بعد <b>3</b> شهور، و<b>6</b> أكبر عدد في المجموعة، وساعة لكل <b>8</b> ساعات. يعني <b>2-3-6-8</b>.`],
  summary:["الإشراف اتفاق رسمي، والمتدربة بتناقش فيهو شغلها بانتظام.","أهدافه: بيئة آمنة وسرية، وخدمة أحسن للمرضى، ووعي ذاتي.","المشرفة محتاجة سنتين خبرة، وعندها هي كمان مشرف على إشرافها.","الطلب من المدير شفهي، والاتفاق مكتوب ونسخته في ملف الموظفة.","الإشراف بيتراجع بعد 3 شهور، والعلاقة مهنية دائماً.","الإشراف فردي أو جماعي، والمجموعة أقصاها 6."]
+},
+{ // Lecture 8: Managing and leading change
+ tips:{
+  0:`<b>الفكرة ببساطة:</b> الإدارة بتخلي الشغل <b>ماشي صاح</b>، والقيادة بتخلي الشغل <b>ماشي لقدّام</b>.`,
+  1:`<b>طريقة حفظ:</b> عند Kotter، الإدارة بتنتج <b>استقرار</b> والقيادة بتنتج <b>حركة</b> (movement).<br><b>انتبهي:</b> عمليات الإدارة التلاتة عند Kotter بتشبه وظائف الإدارة في المحاضرة الأولى: تخطيط، وتنظيم وتوظيف، ورقابة.`,
+  7:`<b>طريقة حفظ:</b> القيادة <b>S-F-A-I</b>: Scan، Focus، Align، Inspire. والإدارة <b>P-O-I-M</b>: Plan، Organize، Implement، Monitor.<br>والسلسلة: الممارسات ← المكونات التلاتة ← خدمات أحسن ← صحة أحسن.`
+ },
+ tables:[
+  {"title":"Leading vs Managing (القيادة والإدارة)","head":["","Leading (القيادة)","Managing (الإدارة)"],"rows":[["Main job (الشغل)","Vision, inspire people, drive change","Plan, organize, coordinate, use resources"],["Focus (التركيز)","Innovation, meaning, long-term","Stability, productivity, day-to-day"],["Kotter: produces","Movement (حركة)","Order & stability (استقرار)"],["Figure 1 practices","Scan, Focus, Align/Mobilize, Inspire","Plan, Organize, Implement, Monitor & evaluate"]]},
+  {"title":"Kotter's processes (عمليات Kotter)","head":["","Management (الإدارة)","Leadership (القيادة)"],"rows":[["1","Planning and budgeting","Establishing direction"],["2","Organizing and staffing","Aligning people"],["3","Controlling and problem solving","Motivating and inspiring"]]}
+ ],
+ lists:[
+  {title:"ممارسات القيادة الأربعة", items:["Scan","Focus","Align / Mobilize","Inspire"]},
+  {title:"ممارسات الإدارة الأربعة", items:["Plan","Organize","Implement","Monitor and evaluate"]},
+  {title:"مكونات المؤسسة الناجحة التلاتة", items:["Work climate","Management systems","Capacity to respond to change"]}
+ ],
+ memo:[`القيادة <b>S-F-A-I</b> والإدارة <b>P-O-I-M</b>.`,`السلسلة: ممارسات القيادة والإدارة ← بيئة عمل وأنظمة وقدرة على التغيير أحسن ← <b>خدمات أحسن</b> ← <b>صحة أحسن</b>.`],
+ summary:["القيادة بتصنع رؤية وبتقود التغيير، والإدارة بتخطط وبتنظم وبتشغّل الموارد بكفاءة.","حسب Kotter، القيادة بتنتج حركة، والإدارة بتنتج استقرار.","المديرين في كل المستويات بقوا محتاجين يقودوا، بسبب التغييرات في القطاع الصحي.","القيادة بتتعلّم بالتحديات والـ feedback والدعم، وأساسها القيم الشخصية.","للقيادة 4 ممارسات، وللإدارة 4 ممارسات، وهم في القوائم الفوق.","الممارسات دي بتحسّن بيئة العمل وأنظمة الإدارة والقدرة على التغيير، وده بيحسّن الخدمات وصحة الناس."]
 }];
 /* EXTRAS-END */
 /* LECTURE-ORDER: the order lectures appear on the site (positions in the LECTURES / EXTRAS data above, starting at 0).
-   Data order: 0 Admin & Mgmt, 1 Policy in Sudan, 2 Policies & Procedures, 3 Ethics, 4 Mgmt in Health Care, 5 Crisis, 6 Supervision. */
-const LECTURE_ORDER = [0,1,2,4,3,6,5];
+   Data order: 0 Admin & Mgmt, 1 Policy in Sudan, 2 Policies & Procedures, 3 Ethics, 4 Mgmt in Health Care, 5 Crisis, 6 Supervision, 7 Managing & leading change. */
+const LECTURE_ORDER = [0,1,2,4,3,6,5,7];
 { const L = LECTURE_ORDER.map(i => LECTURES[i]), X = LECTURE_ORDER.map(i => EXTRAS[i]);
   LECTURES.splice(0, LECTURES.length, ...L); EXTRAS.splice(0, EXTRAS.length, ...X); }
 /* CLINIC-TIPS: examples tied to the running example used in the videos (عيادة السلام) */
@@ -1523,7 +1676,8 @@ const CLINIC_INTRO = {
  4: "في <b>عيادة السلام</b> الأخصائيات بيتعاملوا مع عملاء جداد كل يوم. في المحاضرة دي حنشوف القيم المهنية، وحقوق العميل، والحاجات الأخصائية لازم تشرحها ليهو من أول جلسة.",
  5: "<b>عيادة السلام</b> بتقدم جلسات للعملاء، وكمان عاملة بحث مع النازحات. في المحاضرة دي حنشوف المبادئ الأخلاقية البتلتزم بيها الأخصائيات في الحالتين.",
  6: "<b>هبة</b> أخصائية جديدة لسه بادية شغلها في <b>عيادة السلام</b>، وعندها <b>مشرفة</b> بتراجع معاها حالاتها. في المحاضرة دي حنمشي مع هبة ونشوف الإشراف الإكلينيكي بيتعمل كيف.",
- 7: "<b>آمنة</b> عميلة في <b>عيادة السلام</b>. نزحت وفقدت بيتها في الحرب، وبقت في أزمة نفسية. في المحاضرة دي حنمشي مع آمنة ونشوف العيادة اتعاملت مع أزمتها كيف."
+ 7: "<b>آمنة</b> عميلة في <b>عيادة السلام</b>. نزحت وفقدت بيتها في الحرب، وبقت في أزمة نفسية. في المحاضرة دي حنمشي مع آمنة ونشوف العيادة اتعاملت مع أزمتها كيف.",
+ 8: "مديرة <b>عيادة السلام</b> قدامها تغيير كبير: عدد النازحين زاد، والمانحين غيّروا أولوياتهم، والعيادة لازم تتأقلم. في المحاضرة دي حنشوف كيف المديرة بتقود فريقها في التغيير ده، وفي نفس الوقت بتدير الشغل اليومي."
 };
 const CK = "<b>🏥 في العيادة:</b> ";
 const CLINIC_TIPS = {
@@ -1583,6 +1737,21 @@ const CLINIC_TIPS = {
   6: "<b>ليه الـ Debrief مهم؟</b><br>" + CK + "بعد حالة آمنة، الفريق قعد يراجع: شنو اشتغل كويس؟ شنو كان ممكن نعمله أحسن؟ وكمان بيدعموا بعض نفسياً لأن الحوادث بتأثر فيهم.",
   8: CK + "فريق من العيادة مشى لآمنة في معسكر النزوح. ده مثال على <b>mobile crisis team</b>: الخدمة بتمشي للشخص في مكانو.",
   10: "<b>انتبهي:</b> دعم الأسرة بيكون بموافقة الشخص، وده بيربط مع مبدأ السرية في المحاضرة الخامسة (Ethics).<br>" + CK + "الأخصائية ما بتشرك أخت آمنة إلا لمن آمنة توافق."
+ },
+ 8: {
+  2: CK + "المديرة لمن قالت للفريق: \"بعد سنة دايرين نكون أول عيادة بتقدم دعم نفسي في المعسكرات\"، دي <b>قيادة</b>. ولمن عملت جدول الشفتات ووزعت الميزانية، دي <b>إدارة</b>. العيادة محتاجة الاتنين.",
+  3: CK + "المانح الأساسي بقى دايرة تقارير شهرية، والعملاء بقوا أغلبهم نازحين. المديرة ما بتستنى الإدارة الفوقها، بتقود التغيير ده بنفسها.",
+  4: CK + "المديرة ما بتقيس نجاحها بعدد الاجتماعات، بتقيسو بنتايج زي: كم عميلة اتحسنت؟ وكم يوم بتنتظر العميلة لموعدها؟ وبتدّي الأخصائيات feedback ودعم عشان يتعلموا يقودوا هم كمان.",
+  5: CK + "المانح عرض تمويل كبير لو العيادة شاركت معلومات العملاء. المديرة رفضت، لأنو قيمتها في السرية أهم. دي قيادة مبنية على القيم الشخصية.",
+  8: CK + "المديرة بقت تشكر الأخصائيات قدام الفريق، وتسمع مشاكلهم في اجتماع أسبوعي. بيئة العمل اتحسنت، والأخصائيات بقوا متحمسين أكتر.",
+  9: CK + "العيادة عملت نظام مواعيد إلكتروني، وملف موحد لكل عميلة. الأنظمة دي سهّلت الشغل، وبقت المديرة تعرف تتابع منو اتأخر ومنو اتحسن.",
+  10: CK + "لمن جات موجة نزوح جديدة فجأة، الفريق ما اتلخبط: اتدربوا قبل كده على الطوارئ، وعندهم علاقات مع منظمات في المعسكرات. دي القدرة على التعامل مع التغيير.",
+  11: CK + "قبل ما تغيّر أي حاجة، المديرة سألت العميلات عن احتياجاتهم، وشافت المخاطر والفرص، وعرفت أخصائياتها شاطرين في شنو وناقصهم شنو. ده <b>Scanning</b>.",
+  12: CK + "بعد المسح، المديرة حددت أولوية واحدة واضحة للسنة دي: الدعم النفسي للنازحين. والفريق كلو بقى عارف الهدف ده.",
+  13: CK + "المديرة اتكلمت مع المانحين والوزارة ومنظمات المعسكرات، وجمعت دعم وقروش للهدف. وربطت الأهداف بمكافآت للفريق، وبقت تلهم الأخصائيات يتعلموا طرق جديدة.",
+  14: CK + "عملت خطة سنوية: كم جلسة في الشهر، وكم أخصائية محتاجين، والميزانية كم. وتوقعت المخاطر، زي إنو التمويل يتأخر، وجهزت حل.",
+  15: CK + "في التنفيذ نسّقت مع مستشفى قريب للتحويلات. ولمن الطلب زاد في الصيف، عدّلت الجدول وزادت الجلسات الجماعية.",
+  16: CK + "كل شهر المديرة بتقارن الأرقام بالخطة، وبتدّي الفريق feedback، وبتحسّن الاستمارات والإجراءات حسب الحصل."
  }
 };
 for (const n in CLINIC_TIPS){ const X = EXTRAS[n-1]; if (!X) continue; X.tips = X.tips || {}; for (const j in CLINIC_TIPS[n]) X.tips[j] = CLINIC_TIPS[n][j]; }
@@ -1619,7 +1788,7 @@ function lectureView(c, n){
   const l = c.lectures[n-1], p = progress[pkey(c,n)] || {};
   return `<a class="back" href="#${c.id}">← All lectures</a>
   <div class="lhead"><p class="muted">${esc(c.name)} · Lecture ${n} of ${c.lectures.length}</p><h2>${esc(l.en)}</h2></div>
-  ${CLINIC_INTRO[n] ? `<div class="cintro" dir="rtl" lang="ar"><span class="ci-k">🏥 مثالنا في المحاضرة دي</span><p>${CLINIC_INTRO[n]}</p><small>تحت كل سلايد حتلقي مثال من العيادة مكتوب جنب "🏥 في العيادة"، ونفس المثال ده في الفيديو.</small></div>` : ""}
+  ${CLINIC_INTRO[n] ? `<div class="cintro" dir="rtl" lang="ar"><span class="ci-k">🏥 مثالنا في المحاضرة دي</span><p>${CLINIC_INTRO[n]}</p><small>تحت كل سلايد حتلقي مثال من العيادة مكتوب جنب "🏥 في العيادة"${VIDEOS[n-1] ? "، ونفس المثال ده في الفيديو" : ""}.</small></div>` : ""}
   <nav class="ltools" dir="rtl" lang="ar" aria-label="أدوات المحاضرة">
     ${VIDEOS[n-1] ? `<button type="button" class="lt-b" data-scroll="lec-vid"><span>🎬</span>فيديو</button>` : ""}
     ${l.map ? `<a class="lt-b" href="#${c.id}-map-${n}"><span>🗺️</span>خريطة ذهنية</a>` : ""}
