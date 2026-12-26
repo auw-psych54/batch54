@@ -419,10 +419,25 @@ canvas.annpen{position:absolute;inset:0;pointer-events:none;z-index:3}
 .ng-c{color:var(--muted);font-size:.8rem}.ng-c::after{content:" ▾";display:inline-block;transition:transform .2s}.ngroup:not([open]) .ng-c::after{transform:rotate(-90deg)}
 .ng-items{display:grid;gap:8px;padding:0 0 8px}
 @media print{#anntoast{display:none!important}}
+#pentools{z-index:95}
+.peek{display:none;font:inherit;font-family:var(--ar);font-size:.85rem;width:100%;text-align:right;background:var(--note);color:var(--muted);border:0;border-top:1px dashed var(--line);padding:10px 20px;cursor:pointer}
+body.hide-ar .slide .ar,body.hide-ar .slide .tip{display:none}
+body.hide-ar .slide .peek{display:block}
+body.hide-ar .slide.peeked .ar,body.hide-ar .slide.peeked .tip{display:block}
+.lt-b.on{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+#pentools .phint{flex-basis:100%;opacity:.8;font-size:.78rem}
+.anntxt{position:absolute;z-index:5;transform:translate(-4px,-50%);font-family:var(--ar);font-weight:700;font-size:.95rem;line-height:1.4;max-width:60%;white-space:pre-wrap;background:rgba(255,255,255,.92);border-radius:6px;padding:1px 6px;box-shadow:0 1px 4px rgba(0,0,0,.15);pointer-events:none}
+.penmode .anntxt{pointer-events:auto;cursor:text;outline:1px dashed currentColor}
+.anntxt.editing{pointer-events:auto;background:var(--surface);padding:6px;max-width:80%;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:6;transform:translate(-4px,-20px)}
+.anntxt textarea{width:100%;font:inherit;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:6px;background:#fff}
+.tbtns{display:flex;gap:6px;margin-top:6px}.tbtns button{font:inherit;font-weight:600;font-size:.8rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+.tbtns [data-tok]{background:var(--lamp);border-color:var(--lamp);color:#1a1300}
+@media print{.anntxt{box-shadow:none}}
 @media print{.snbtns{display:none!important}}
 .cintro{display:grid;gap:6px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:14px;padding:12px 16px;font-family:var(--ar)}
 .cintro .ci-k{font-weight:800;color:var(--accent);font-size:.9rem}.cintro p{margin:0;line-height:1.8}.cintro small{color:var(--muted)}
-.ltools{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
+.ltools{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px}
+.lt-b span.hl-t{font-size:inherit}
 .lt-b{font:inherit;font-family:var(--ar);font-weight:700;font-size:.8rem;line-height:1.3;display:grid;justify-items:center;gap:3px;text-align:center;background:var(--surface);color:var(--accent);border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-decoration:none;cursor:pointer}
 .lt-b span{font-size:1.35rem}.lt-b:hover{border-color:var(--accent)}
 .audbox{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-family:var(--ar)}
@@ -627,14 +642,14 @@ const TERMS = [
  {w:"Delegation", ar:"التفويض", n:"إسناد مهام مهنية لشخص آخر.", m:["delegate","Delegation"]},
  {w:"Supervision", ar:"الإشراف", n:"متابعة عمل شخص أقل خبرة وتوجيهه.", m:["Supervision","supervise"]},
  {w:"Continuing education", ar:"التعليم المستمر", n:"التدريب المستمر لتطوير المهارات بعد التخرج.", m:["continuing education"]},
- {w:"Social justice", ar:"العدالة الاجتماعية", n:"إنو كل الناس ياخدوا فرص وحقوق عادلة.", m:["social justice"]},
- {w:"Ethical dilemma", ar:"معضلة أخلاقية", n:"موقف صعب ما فيهو حل أخلاقي واضح.", m:["ethical dilemmas"]},
+ {w:"Social justice", ar:"العدالة الاجتماعية", n:"إنه كل الناس ياخدوا فرص وحقوق عادلة.", m:["social justice"]},
+ {w:"Ethical dilemma", ar:"معضلة أخلاقية", n:"موقف صعب ما فيه حل أخلاقي واضح.", m:["ethical dilemmas"]},
  {w:"Client welfare", ar:"مصلحة العميل", n:"رفاهية العميل وسلامته، وهي المسؤولية الأولى للمرشد.", m:["Client Welfare"]},
  {w:"Forensic", ar:"قانوني (طب شرعي)", n:"مرتبط بالمحاكم والقضايا القانونية.", m:["forensic"]},
  {w:"Qualitative", ar:"كيفي", n:"معلومات بالكلام والوصف، زي المقابلات.", m:["qualitative"]},
  {w:"Quantitative", ar:"كمي", n:"معلومات بالأرقام، زي الاختبارات والمقاييس.", m:["quantitative"]},
- {w:"Validity", ar:"الصدق", n:"إنو الاختبار بيقيس الحاجة المفروض يقيسها.", m:["validity"]},
- {w:"Reliability", ar:"الثبات", n:"إنو الاختبار بيدّي نفس النتيجة لو اتكرر.", m:["reliability"]},
+ {w:"Validity", ar:"الصدق", n:"إنه الاختبار بيقيس الحاجة المفروض يقيسها.", m:["validity"]},
+ {w:"Reliability", ar:"الثبات", n:"إنه الاختبار بيدّي نفس النتيجة لو اتكرر.", m:["reliability"]},
  {w:"Psychometric", ar:"سيكومتري (قياس نفسي)", n:"متعلق بقياس الصفات النفسية بالاختبارات.", m:["psychometric"]},
  {w:"Interpreter", ar:"مترجم", n:"شخص مؤهل بيترجم بين المرشد والعميل.", m:["interpreter"]},
  {w:"Amendments", ar:"تعديلات", n:"تغييرات في السجل، ولازم تتسجّل.", m:["amendments"]},
@@ -647,11 +662,11 @@ const TERMS = [
  {w:"Emotional dysregulation", ar:"اضطراب تنظيم المشاعر", n:"عدم القدرة على التحكم في المشاعر وردود الفعل.", m:["emotional dysregulation"]},
  {w:"Suicidal ideation", ar:"أفكار انتحارية", n:"التفكير في إنهاء الحياة.", m:["Suicidal ideation"]},
  {w:"Acute psychosis", ar:"ذهان حاد", n:"فقدان مفاجئ للاتصال بالواقع، زي الهلاوس والضلالات.", m:["Acute psychosis"]},
- {w:"Protective factors", ar:"عوامل الحماية", n:"حاجات بتحمي الشخص من إنو حالته تسوء، زي الأسرة والدعم.", m:["protective factors"]},
+ {w:"Protective factors", ar:"عوامل الحماية", n:"حاجات بتحمي الشخص من إنه حالته تسوء، زي الأسرة والدعم.", m:["protective factors"]},
  {w:"Early warning signs", ar:"العلامات المبكرة", n:"إشارات بتظهر قبل الأزمة وبتنبّه إنها قريبة.", m:["early warning signs"]},
  {w:"Triggers", ar:"المحفزات", n:"مواقف أو أحداث بتشعل الأزمة عند شخص معين.", m:["triggers"]},
- {w:"Escalation", ar:"التصاعد", n:"إنو الموقف يسوء ويزيد خطره.", m:["escalation"]},
- {w:"Escalation thresholds", ar:"حدود التصعيد", n:"النقطة البنعتبر عندها إنو الوضع اتصاعد ومحتاج تدخل أكبر.", m:["escalation thresholds"]},
+ {w:"Escalation", ar:"التصاعد", n:"إنه الموقف يسوء ويزيد خطره.", m:["escalation"]},
+ {w:"Escalation thresholds", ar:"حدود التصعيد", n:"النقطة البنعتبر عندها إنه الوضع اتصاعد ومحتاج تدخل أكبر.", m:["escalation thresholds"]},
  {w:"De-escalation", ar:"التهدئة", n:"أساليب بتهدّي الموقف وتمنع تصاعده.", m:["de-escalation"]},
  {w:"Active listening", ar:"الاستماع الفعّال", n:"الاستماع بتركيز وفهم وإظهار الاهتمام.", m:["active listening"]},
  {w:"Person-centred", ar:"متمركز حول الشخص", n:"رعاية مبنية على احتياجات الشخص واختياراته.", m:["person-centred"]},
@@ -675,7 +690,7 @@ const TERMS = [
  {w:"Record-keeping", ar:"حفظ السجلات", n:"تسجيل وحفظ المعلومات بشكل منظم.", m:["Record-keeping"]},
  {w:"Accountable", ar:"مسؤول أمام جهة", n:"تكوني مسؤولة عن شغلك قدام المؤسسة.", m:["accountable"]},
  {w:"Kotter", ar:"كوتر (عالم إدارة)", n:"عالم فرّق بين الإدارة البتنتج استقرار، والقيادة البتنتج حركة وتغيير.", m:["Kotter"]},
- {w:"Vision", ar:"الرؤية", n:"صورة واضحة للمستقبل الدايرين نوصل ليهو.", m:["vision"]},
+ {w:"Vision", ar:"الرؤية", n:"صورة واضحة للمستقبل الدايرين نوصل ليه.", m:["vision"]},
  {w:"Movement", ar:"الحركة / التغيير", n:"الحاجة البتنتجها القيادة حسب Kotter: نقل الناس لوضع أحسن.", m:["movement"]},
  {w:"Coalition", ar:"تحالف", n:"مجموعة ناس متفقين على رؤية وملتزمين يحققوها.", m:["coalitions","coalition"]},
  {w:"Stakeholders", ar:"أصحاب المصلحة", n:"أي زول أو جهة ليها علاقة بالمؤسسة وبتتأثر بيها، زي العملاء والمانحين والوزارة.", m:["stakeholders","stakeholder"]},
@@ -685,19 +700,19 @@ const TERMS = [
  {w:"Personal values", ar:"القيم الشخصية", n:"المبادئ المهمة بالنسبة ليك، والبتوجّه قراراتك.", m:["personal values"]},
  {w:"Empower", ar:"تمكين", n:"تدّي نفسك أو غيرك القوة والثقة والصلاحية عشان يواجهوا التحديات.", m:["Empower","empowerment"]},
  {w:"Work climate", ar:"بيئة العمل", n:"الظروف المرتبطة بتحفيز الموظفين.", m:["work climate","Work climate"]},
- {w:"Management systems", ar:"أنظمة الإدارة", n:"الهياكل والعمليات والإجراءات البتسهّل الشغل وبتتابعو.", m:["Management systems"]},
- {w:"Capacity to respond to change", ar:"القدرة على التعامل مع التغيير", n:"قدرة المؤسسة تتوقع التغيير وتتكيف معاهو.", m:["capacity to respond to change","Capacity to respond to change"]},
- {w:"Optimism", ar:"التفاؤل", n:"توقع إنو الحاجات حتمشي كويس.", m:["optimism"]},
+ {w:"Management systems", ar:"أنظمة الإدارة", n:"الهياكل والعمليات والإجراءات البتسهّل الشغل وبتتابعه.", m:["Management systems"]},
+ {w:"Capacity to respond to change", ar:"القدرة على التعامل مع التغيير", n:"قدرة المؤسسة تتوقع التغيير وتتكيف معاه.", m:["capacity to respond to change","Capacity to respond to change"]},
+ {w:"Optimism", ar:"التفاؤل", n:"توقع إنه الحاجات حتمشي كويس.", m:["optimism"]},
  {w:"Scan", ar:"المسح", n:"ممارسة قيادة: تعرفي احتياجات الناس والفرص والمخاطر وقدرات فريقك.", m:["Scanning","Scan"]},
  {w:"Focus", ar:"التركيز", n:"ممارسة قيادة: تحددي الرسالة والاستراتيجية والأولويات.", m:["Focusing"]},
  {w:"Align / Mobilize", ar:"التوحيد والحشد", n:"ممارسة قيادة: تخلي كل حاجة ماشة في اتجاه واحد، وتجمعي الناس والموارد للأهداف.", m:["Aligning","mobilizing","Align/Mobilize","mobilize"]},
  {w:"Inspire", ar:"الإلهام", n:"ممارسة قيادة: تحفزي الموظفين يلتزموا ويتعلموا.", m:["Inspire","inspiring"]},
  {w:"Implement", ar:"التنفيذ", n:"ممارسة إدارة: تنسقي الشغل وتعدّلي الخطط لما الظروف تتغير.", m:["Implementing","Implement"]},
- {w:"Mission", ar:"الرسالة", n:"سبب وجود المؤسسة والشغل البتعملو.", m:["mission"]},
+ {w:"Mission", ar:"الرسالة", n:"سبب وجود المؤسسة والشغل البتعمله.", m:["mission"]},
  {w:"Strategy", ar:"الاستراتيجية", n:"الخطة العامة للوصول للأهداف.", m:["strategy"]},
- {w:"Congruence", ar:"التوافق / الانسجام", n:"إنو الحاجات ماشة مع بعض في نفس الاتجاه.", m:["congruence"]},
+ {w:"Congruence", ar:"التوافق / الانسجام", n:"إنه الحاجات ماشة مع بعض في نفس الاتجاه.", m:["congruence"]},
  {w:"Organizational capacity", ar:"قدرة المؤسسة", n:"قدرة المؤسسة إنها تشتغل كويس وتحقق أهدافها.", m:["organizational capacity"]},
- {w:"Management Sciences for Health (MSH)", ar:"منظمة MSH", n:"منظمة عالمية في الإدارة الصحية، وهي العملت الكتاب الجا منو الشكل 1.", m:["Management Sciences for Health"]},
+ {w:"Management Sciences for Health (MSH)", ar:"منظمة MSH", n:"منظمة عالمية في الإدارة الصحية، وهي العملت الكتاب الجا منه الشكل 1.", m:["Management Sciences for Health"]},
  {w:"Efficiently / Effectively", ar:"بكفاءة / بفعالية", n:"بكفاءة يعني من غير إهدار موارد، وبفعالية يعني بتحقق الهدف.", m:["efficiently","effectively"]}
 ];
 
@@ -709,7 +724,7 @@ const LECTURES = [
  {en:["1. Administration","Administration is a determinative function that focuses on establishing the general purpose, policies, major objectives, and overall direction of an organization. It is mainly concerned with deciding what the organization aims to achieve and establishing the framework within which it operates."],
   ar:["الإدارة العليا (Administration) وظيفتها تحدد: شنو الهدف العام للمؤسسة؟ شنو سياساتها وأهدافها الكبيرة؟ وفي أي اتجاه ماشة؟","يعني هي البتقرر <b>شنو</b> المؤسسة عايزة تحققه، وبتضع الإطار البتشتغل جواه."]},
  {en:["The main functions of administration include:","- Laying down the general purpose of the organization.","- Framing its major objectives.","- Formulating general plans and policies.","- Initiating broad programs.","- Approving major projects that fall within the general organizational program.","In mental health settings, administration is concerned with developing policies, establishing organizational objectives, making major decisions, and ensuring that mental health services are aligned with the facility's mission and vision."],
-  ar:["وظائف الإدارة العليا: تحديد الهدف العام، وصياغة الأهداف الكبيرة، ووضع الخطط والسياسات العامة، وإطلاق البرامج الكبيرة، والموافقة على المشاريع الرئيسية.","في مؤسسات الصحة النفسية: بتضع السياسات والأهداف، وبتتخذ القرارات الكبيرة، وبتتأكد إنو الخدمات ماشية مع رسالة ورؤية المؤسسة."]},
+  ar:["وظائف الإدارة العليا: تحديد الهدف العام، وصياغة الأهداف الكبيرة، ووضع الخطط والسياسات العامة، وإطلاق البرامج الكبيرة، والموافقة على المشاريع الرئيسية.","في مؤسسات الصحة النفسية: بتضع السياسات والأهداف، وبتتخذ القرارات الكبيرة، وبتتأكد إنه الخدمات ماشية مع رسالة ورؤية المؤسسة."]},
  {en:["2. Management","Management is an executive function concerned with the active direction, coordination, and utilization of human efforts and organizational resources to achieve established objectives. It is considered a science, an art, and a profession because it requires knowledge, practical skills, and professional judgment."],
   ar:["الإدارة التنفيذية (Management) وظيفتها تنفّذ: بتوجّه الناس وبتنسق بيناتهم وبتستخدم موارد المؤسسة عشان تحقق الأهداف الاتحددت.","بتُعتبر <b>علم وفن ومهنة</b> في نفس الوقت، لأنها محتاجة معرفة ومهارات عملية وحكم مهني."]},
  {en:["Management in mental health settings","In mental health settings, management focuses on the day-to-day operation of the facility, including supervising staff, managing budgets, coordinating patient care, ensuring compliance with regulations, and evaluating the quality and effectiveness of services.","The main functions of management include:","- Planning","- Organizing","- Staffing","- Directing","- Controlling","- Communication","- Decision-Making"],
@@ -723,7 +738,7 @@ const LECTURES = [
  {en:["D. Directing / Leading","Leading is the process of influencing people so that they will contribute to organization and group goals.","- Directing involves the initiation of action and it entails three elements that are action oriented in nature.","These are:","- motivation","- communication","- leadership"],
   ar:["التوجيه أو القيادة (Leading): التأثير في الناس عشان يساهموا في أهداف المؤسسة والمجموعة.","التوجيه هو البداية الفعلية للعمل، وعنده <b>3 عناصر</b>: التحفيز، والتواصل، والقيادة."]},
  {en:["E. Controlling","This is the measurement and correction of performance in order to ensure that enterprise objectives and plans devised to attain them are accomplished.","- Controlling is a function of every manager both at lower and upper level since all have responsibility for the execution of plans.","In controlling we must:","- Establish standards","- Measure performance","- Correct deviations"],
-  ar:["الرقابة (Controlling): قياس الأداء وتصحيحه عشان نتأكد إنو الأهداف والخطط اتحققت.","دي مسؤولية كل مدير، في المستويات العليا والدنيا، لأنهم كلهم مسؤولين عن تنفيذ الخطط.","خطواتها <b>3</b>: نضع المعايير ← نقيس الأداء ← نصحح الانحرافات."]},
+  ar:["الرقابة (Controlling): قياس الأداء وتصحيحه عشان نتأكد إنه الأهداف والخطط اتحققت.","دي مسؤولية كل مدير، في المستويات العليا والدنيا، لأنهم كلهم مسؤولين عن تنفيذ الخطط.","خطواتها <b>3</b>: نضع المعايير ← نقيس الأداء ← نصحح الانحرافات."]},
  {en:["F. Communication","The continuous exchange of information, instructions, ideas, and feedback between managers, staff, and other healthcare professionals to ensure coordination and effective teamwork.","G. Decision-Making","The continuous process of identifying problems, considering alternatives, and selecting the most appropriate course of action to achieve organizational objectives."],
   ar:["التواصل (Communication): تبادل مستمر للمعلومات والتعليمات والأفكار والملاحظات بين المديرين والموظفين والكوادر الصحية، عشان يحصل تنسيق وشغل جماعي فعّال.","اتخاذ القرار (Decision-Making): عملية مستمرة: نحدد المشكلة ← ندرس البدائل ← نختار الأنسب عشان نحقق الأهداف."]}
  ],
@@ -755,19 +770,19 @@ const LECTURES = [
  {en:["Mental health service provision","Access to mental health facilities is unevenly distributed across the country, being more available to those living in or near the capital city and, as emphasised, there are severe shortages of trained personnel. Many communities throughout Sudan use traditional and religious healers to help meet their primary healthcare needs."],
   ar:["الخدمات النفسية ما موزعة بعدالة: متوفرة أكتر للساكنين في العاصمة أو قريب منها، وفي نقص شديد في الكوادر المدربة.","عشان كده مجتمعات كتيرة في السودان بتمشي للمعالجين الشعبيين والدينيين."]},
  {en:["Traditional healers","Besides being accessible and available, traditional healers are often part of the wider cultural belief system and are considered integral to everyday life and well-being. Attempts have been made to promote a dialogue between mental health professionals and traditional healers.","As a consequence, there are many traditional healing centres that embrace integral working models of modern psychiatry and receive regular input from medical assistants, who have participated in special training in modern psychiatry, to provide diagnoses and intervention."],
-  ar:["المعالجون الشعبيون قريبين ومتاحين، وكمان جزء من ثقافة الناس ومعتقداتهم وحياتهم اليومية.","في محاولات لفتح حوار بينهم وبين مختصي الصحة النفسية. والنتيجة إنو في مراكز علاج شعبي بقت تشتغل مع الطب النفسي الحديث، وبيزورها مساعدين طبيين مدربين في الطب النفسي عشان يشخصوا ويتدخلوا."]},
+  ar:["المعالجون الشعبيون قريبين ومتاحين، وكمان جزء من ثقافة الناس ومعتقداتهم وحياتهم اليومية.","في محاولات لفتح حوار بينهم وبين مختصي الصحة النفسية. والنتيجة إنه في مراكز علاج شعبي بقت تشتغل مع الطب النفسي الحديث، وبيزورها مساعدين طبيين مدربين في الطب النفسي عشان يشخصوا ويتدخلوا."]},
  {en:["Health system functions: Governance","The health system in Sudan follows a decentralized system, in which responsibilities are distributed among three administrative levels:","A. Federal Level: Federal Ministry of Health (FMOH)","The Federal Ministry of Health is responsible for:","- Policy-making","- Strategic planning","- Managing international relations","- Providing financial and technical support to state ministries of health","- Monitoring and evaluating the overall health status of the country"],
   ar:["النظام الصحي في السودان <b>لا مركزي</b>، والمسؤوليات موزعة على <b>3 مستويات</b>.","المستوى الاتحادي (وزارة الصحة الاتحادية): وضع السياسات، التخطيط الاستراتيجي، العلاقات الدولية، دعم وزارات الولايات مالياً وفنياً، ومتابعة الوضع الصحي للبلد كلها."]},
  {en:["B. State Level: State Ministries of Health","The State Ministries of Health are responsible for:","- Planning health services at the state level","- Providing secondary and tertiary healthcare services","- Providing financial and technical support to localities"],
   ar:["مستوى الولاية (وزارات الصحة الولائية): تخطيط الخدمات في الولاية، وتقديم الرعاية الثانوية والتخصصية، يعني المستشفيات، ودعم المحليات مالياً وفنياً."]},
  {en:["C. Local Level: Localities","Localities are responsible for:","- Providing and managing Primary Health Care (PHC) services: ensuring that people have access to basic healthcare services in their local communities.","- Providing environmental health services: the locality organizes waste collection and monitors drinking water to prevent diseases such as cholera.","- Providing community health services: e.g. organizing a health awareness campaign to educate people about malaria prevention."],
-  ar:["المستوى المحلي (المحليات):","• الرعاية الصحية الأولية: إنو الناس يلقوا الخدمات الأساسية في مناطقهم.","• صحة البيئة: جمع النفايات ومراقبة مياه الشرب عشان نمنع أمراض زي الكوليرا.","• صحة المجتمع: مثلاً حملة توعية عن الوقاية من الملاريا."]}
+  ar:["المستوى المحلي (المحليات):","• الرعاية الصحية الأولية: إنه الناس يلقوا الخدمات الأساسية في مناطقهم.","• صحة البيئة: جمع النفايات ومراقبة مياه الشرب عشان نمنع أمراض زي الكوليرا.","• صحة المجتمع: مثلاً حملة توعية عن الوقاية من الملاريا."]}
  ],
  defs:[
   {t:"Decentralized health system", en:"A system in which responsibilities are distributed among three administrative levels: federal, state, and local.", ar:"نظام بتتوزع فيه المسؤوليات على 3 مستويات: اتحادي وولائي ومحلي."},
   {t:"Mental Health Act (Sudan)", en:"Drafted in 1998 and approved by Parliament in June 2018.", ar:"اتصاغ 1998 وأجازه البرلمان في يونيو 2018."},
   {t:"Mental Health Policy (Sudan)", en:"Last published in 2008.", ar:"آخر نسخة اتنشرت سنة 2008."},
-  {t:"Primary Health Care (PHC)", en:"Ensuring that people have access to basic healthcare services in their local communities.", ar:"إنو الناس يلقوا الخدمات الصحية الأساسية في مجتمعاتهم المحلية."}
+  {t:"Primary Health Care (PHC)", en:"Ensuring that people have access to basic healthcare services in their local communities.", ar:"إنه الناس يلقوا الخدمات الصحية الأساسية في مجتمعاتهم المحلية."}
  ],
  questions:[
   {q:"Sudan's mental health policy was last published in:", opts:["1998","2008","2018","2020"], a:1},
@@ -779,7 +794,7 @@ const LECTURES = [
  ]},
 { title:"تنظيم أنشطة الفريق الصحي: السياسات والإجراءات", en:"Organizing Health Team Activities: Policies and Procedures", slides:[
  {en:["Policies and procedures","Policies and procedures play a vital role in any workplace.","Policy in healthcare is critical as it sets a general plan of action used to guide desired outcomes and is a fundamental guideline to help make decisions. The purpose of healthcare policy and procedures is to communicate to employees the organization's desired outcomes."],
-  ar:["السياسات والإجراءات مهمة جداً في أي مكان شغل.","السياسة في الرعاية الصحية هي خطة عمل عامة بتوجّه النتائج المطلوبة، ومرجع أساسي لاتخاذ القرار. والهدف منها إنو الموظفين يعرفوا المؤسسة عايزة توصل لشنو."]},
+  ar:["السياسات والإجراءات مهمة جداً في أي مكان شغل.","السياسة في الرعاية الصحية هي خطة عمل عامة بتوجّه النتائج المطلوبة، ومرجع أساسي لاتخاذ القرار. والهدف منها إنه الموظفين يعرفوا المؤسسة عايزة توصل لشنو."]},
  {en:["Policies vs. Procedures","Policies provide clear guidelines on how things should be done. They ensure that everyone understands the rules and expectations.","Procedures outline step-by-step processes for specific tasks. They promote consistency in how work is performed."],
   ar:["الفرق المهم:","• <b>السياسة (Policy)</b>: إرشادات واضحة عن كيف المفروض الحاجات تمشي، عشان الكل يفهم القواعد والمتوقع منه.","• <b>الإجراء (Procedure)</b>: خطوات بالترتيب لمهمة محددة، عشان الشغل يتعمل بنفس الطريقة كل مرة."]},
  {en:["Why are policies and procedures important in the workplace?","Policies are important in a workplace as it helps reinforce and clarify the standards expected of employees and help employers manage staff more effectively as it defines what is acceptable and unacceptable in the workplace."],
@@ -789,13 +804,13 @@ const LECTURES = [
  {en:["Clinic and client management limits","- Do not give out or volunteer ANY information about counselors or other clients. If the client has a question, tell them the counselor will be happy to call them back.","- The Clinic Office Manager does NOT counsel clients calling in, and is not included in any Request for Information about clients or counseling services.","- The Clinic Office Manager does NOT assign clients to counselors.","- The Clinic Office Manager does NOT handle any client issues over the phone or in person. If there is an incident with a client or outside agency, the only persons authorized to deal with the incident are the counselor of record and that person's direct supervisor. They will determine who else should be involved.","- Does NOT act as a counselor or supervisor and does NOT view counseling sessions in progress.","- Does NOT review tapes, records, or files.","- Does NOT discuss clients or client sessions with trainee counselors or other clients."],
   ar:["الحاجات <b>الممنوعة</b> على مدير المكتب:","• ما يدي أي معلومة عن المرشدين أو العملاء. لو العميل عنده سؤال، يقول ليه المرشد بيتصل عليك.","• ما يرشد العملاء، وما يوزعهم على المرشدين.","• ما يتعامل مع مشاكل العملاء. أي حادثة بيتعامل معاها المرشد المسؤول ومشرفه المباشر بس.","• ما يحضر الجلسات، وما يراجع التسجيلات أو الملفات، وما يتكلم عن العملاء مع أي زول."]},
  {en:["Hours of work","Policy: The clinic will have established hours of operation.","Purpose: To ensure that the general public, clients, and other professionals and agencies are able to access the clinic services.","Procedure:","- 1. Clinic hours of operation will be set by the faculty supervisor.","- 2. Changes to the clinic hours of operation must be approved in advance by the faculty supervisor.","- 3. Staff and counselors will be available during their scheduled hours to perform the duties and responsibilities associated with their job.","- 4. No one should be in the clinic alone with a client."],
-  ar:["لاحظي إنو كل سياسة مكتوبة بنفس الشكل: <b>Policy (السياسة) ← Purpose (الغرض) ← Procedure (الإجراء)</b> (السياسة، الهدف، الإجراء).","ساعات العمل: العيادة عندها مواعيد ثابتة عشان الناس يقدروا يوصلوا للخدمة. المشرف بيحدد المواعيد، وأي تغيير لازم يوافق عليه مقدماً، والموظفين لازم يكونوا موجودين في مواعيدهم، وما في زول يقعد براهو في العيادة مع عميل."]},
+  ar:["لاحظي إنه كل سياسة مكتوبة بنفس الشكل: <b>Policy (السياسة) ← Purpose (الغرض) ← Procedure (الإجراء)</b> (السياسة، الهدف، الإجراء).","ساعات العمل: العيادة عندها مواعيد ثابتة عشان الناس يقدروا يوصلوا للخدمة. المشرف بيحدد المواعيد، وأي تغيير لازم يوافق عليه مقدماً، والموظفين لازم يكونوا موجودين في مواعيدهم، وما في زول يقعد براه في العيادة مع عميل."]},
  {en:["Childcare for clients","Policy: No staff/counselor at Counseling Services is authorized to provide childcare for clients during counseling appointments.","Purpose: To ensure the safety of the clinic's clients and staff.","Procedure:","- 1. Staff/faculty members and counselors shall not provide childcare for clients in Counseling Service.","- 2. Clients should be informed of this in order that they have made independent arrangements for childcare before attending their session."],
   ar:["رعاية الأطفال: ما مسموح لأي موظف أو مرشد يمسك أطفال العملاء أثناء الجلسة. الهدف سلامة العملاء والموظفين.","الإجراء: العميل لازم يعرف ده من قبل، عشان يرتب لأطفاله قبل ما يجي الجلسة."]},
  {en:["Cell phone policy","Policy: Personal cell phone use.","Purpose: To assure that clients at Counseling Services do not use cell phones for personal phone calls or taking photographs.","Procedure:","- 1. Clients should be informed that the use of cell phones while in the facility for personal calls is prohibited.","- 2. Clients should be informed that the use of cell phones to take photographs of other clients is a breakdown of confidentiality and will not be tolerated."],
   ar:["سياسة الجوال: العملاء ما يستخدموا الجوال للمكالمات الشخصية أو التصوير جوة المركز.","تصوير العملاء التانيين يُعتبر <b>خرق للسرية</b> وما مسموح بيه أبداً."]},
  {en:["Management of aggressive or violent behavior","Policy: The clinic shall provide a safe environment for all clients, staff, and visitors. As a counselor-in-training, you are not obligated to be verbally or physically threatened.","Purpose: To provide for the management of persons who become aggressive or violent.","Procedure:","- 1. Staff shall not be alone in the building during any professional appointment.","- 2. If a client or visitor is known to be aggressive: notify other staff of the appointment time and office location, asking the staff to be available if necessary.","- If the person becomes aggressive, do not be a hero.","- Try to position oneself between the client and the door.","- If the situation escalates, escape or scream for help."],
-  ar:["السلوك العدواني: العيادة لازم تكون آمنة للكل، وإنتي كمرشدة متدربة ما مجبورة تتعرضي لتهديد بالكلام أو بالفعل.","الإجراء: ما تكوني براك في المبنى أثناء أي موعد. ولو العميل معروف إنو عدواني، بلّغي زميلاتك بالموعد ومكان المكتب عشان يكونوا جاهزين.","لو بقى عدواني: ما تعملي بطلة، وخلّي نفسك بينه وبين الباب، ولو الوضع اتطور اطلعي أو اصرخي واطلبي المساعدة."]}
+  ar:["السلوك العدواني: العيادة لازم تكون آمنة للكل، وإنتي كمرشدة متدربة ما مجبورة تتعرضي لتهديد بالكلام أو بالفعل.","الإجراء: ما تكوني براك في المبنى أثناء أي موعد. ولو العميل معروف إنه عدواني، بلّغي زميلاتك بالموعد ومكان المكتب عشان يكونوا جاهزين.","لو بقى عدواني: ما تعملي بطلة، وخلّي نفسك بينه وبين الباب، ولو الوضع اتطور اطلعي أو اصرخي واطلبي المساعدة."]}
  ],
  defs:[
   {t:"Policy (in healthcare)", en:"A general plan of action used to guide desired outcomes and a fundamental guideline to help make decisions.", ar:"خطة عمل عامة بتوجّه النتائج المطلوبة ومرجع أساسي لاتخاذ القرار."},
@@ -816,31 +831,31 @@ const LECTURES = [
  {en:["Ethics definition in healthcare","Health ethics promotes the consideration of values in the prioritization and justification of actions by health professionals, researchers, and policymakers that may impact the health and well-being of patients, families, and communities."],
   ar:["أخلاقيات الصحة بتخلي المختصين والباحثين وصناع السياسات ياخدوا القيم في الاعتبار، لما يرتبوا أولوياتهم ويبرروا قراراتهم البتأثر على صحة المرضى وأسرهم والمجتمع."]},
  {en:["Why are ethics important in counseling?","Ethics in counseling serve as the backbone of the profession, guiding counselors in making decisions that prioritize the well-being of their clients.","Building trust is essential in the counselor-client relationship, and adherence to ethical guidelines is key to establishing and maintaining this trust.","Clients must feel confident that their counselor will act in their best interests, respect their confidentiality and provide a safe space for them to express their thoughts and feelings."],
-  ar:["الأخلاقيات هي <b>العمود الفقري</b> لمهنة الإرشاد، بتوجّه المرشد يتخذ قرارات بتقدّم مصلحة العميل.","الثقة أساس العلاقة بين المرشد والعميل، والالتزام بالأخلاقيات هو البيبني الثقة دي ويحافظ عليها. العميل لازم يحس إنو المرشد بيشتغل لمصلحته، وبيحترم سريته، وبيوفر ليه مساحة آمنة يعبّر فيها."]},
+  ar:["الأخلاقيات هي <b>العمود الفقري</b> لمهنة الإرشاد، بتوجّه المرشد يتخذ قرارات بتقدّم مصلحة العميل.","الثقة أساس العلاقة بين المرشد والعميل، والالتزام بالأخلاقيات هو البيبني الثقة دي ويحافظ عليها. العميل لازم يحس إنه المرشد بيشتغل لمصلحته، وبيحترم سريته، وبيوفر ليه مساحة آمنة يعبّر فيها."]},
  {en:["Why do we need ethics?","Psychologists provide direct services to clients and patients in a variety of settings such as primary care and rehabilitation centers.","General Principles:"],
   ar:["بنحتاج الأخلاقيات لأن الأخصائيين النفسيين بيقدموا خدمات مباشرة للعملاء في أماكن كتيرة، زي الرعاية الأولية ومراكز التأهيل.","السلايدات الجاية فيها <b>المبادئ العامة</b>."]},
  {en:["Respect for people's rights and dignity","Psychologists respect the dignity and worth of all people, and the rights of individuals to privacy, confidentiality, and self-determination.","- Aware that special safeguards may be necessary for those with impaired autonomous decision-making abilities.","- Aware of and respect cultural, individual, and role differences (e.g., sex, race, sexual orientation) and consider these factors when working with such groups.","- Try to eliminate biases based on these factors and do not condone biases of others."],
   ar:["احترام حقوق الناس وكرامتهم: الأخصائي بيحترم كرامة كل الناس، وحقهم في الخصوصية والسرية وتقرير مصيرهم.","• في ناس قدرتهم على القرار المستقل ضعيفة، وديل محتاجين حماية إضافية.","• يحترم الفروق الثقافية والفردية ويراعيها.","• يحاول يتخلص من تحيزاته، وما يقبل تحيز الآخرين."]},
  {en:["Beneficence and nonmaleficence","Psychologists strive to benefit those with whom they work and take care to do no harm.","- Safeguard rights of people and lab animals.","- Resolve conflicts to minimize harm.","- Be aware of how own physical and mental health affects ability to help others."],
-  ar:["فعل الخير وعدم الإيذاء: الأخصائي بيحاول ينفع الناس البيشتغل معاهم، وبيحرص ما يضرهم.","يحمي حقوق الناس وحيوانات التجارب، ويحل التعارضات بأقل ضرر، ويكون واعي إنو صحته الجسدية والنفسية بتأثر على قدرته يساعد غيره."]},
+  ar:["فعل الخير وعدم الإيذاء: الأخصائي بيحاول ينفع الناس البيشتغل معاهم، وبيحرص ما يضرهم.","يحمي حقوق الناس وحيوانات التجارب، ويحل التعارضات بأقل ضرر، ويكون واعي إنه صحته الجسدية والنفسية بتأثر على قدرته يساعد غيره."]},
  {en:["Fidelity and responsibility","Psychologists establish relationships of trust with those with whom they work.","- Aware of responsibilities to society and community.","- Clarify professional roles, accept responsibility for their behavior.","- Cooperate with other professionals and institutions to serve client.","- Concerned about ethical compliance of colleagues.","- Contribute portion of their time to pro bono work."],
-  ar:["الأمانة والمسؤولية: الأخصائي بيبني علاقات ثقة مع الناس البيشتغل معاهم.","واعي بمسؤوليته تجاه المجتمع، بيوضح دوره المهني ويتحمل مسؤولية تصرفاته، بيتعاون مع المختصين والمؤسسات التانية لمصلحة العميل، بيهتم إنو زملاؤه ملتزمين أخلاقياً، وبيدي جزء من وقته لشغل تطوعي مجاني."]},
+  ar:["الأمانة والمسؤولية: الأخصائي بيبني علاقات ثقة مع الناس البيشتغل معاهم.","واعي بمسؤوليته تجاه المجتمع، بيوضح دوره المهني ويتحمل مسؤولية تصرفاته، بيتعاون مع المختصين والمؤسسات التانية لمصلحة العميل، بيهتم إنه زملاؤه ملتزمين أخلاقياً، وبيدي جزء من وقته لشغل تطوعي مجاني."]},
  {en:["Integrity","Psychologists seek to promote accuracy, honesty, and truthfulness in the science, teaching, and practice of psychology.","- Don't lie, cheat, steal, misrepresent facts.","- Keep promises and avoid unclear or unwise commitments.","- If deception is ethically justifiable, obligated to correct resulting mistrust or harmful effects."],
   ar:["النزاهة: الدقة والصدق في العلم والتدريس والممارسة.","ما يكذب ولا يغش ولا يسرق ولا يحرّف الحقائق، يلتزم بوعوده وما يدي وعود مش واضحة. ولو اضطر يخفي حاجة لسبب أخلاقي مبرر، لازم بعدها يصلح أي ضرر أو فقدان ثقة حصل."]},
  {en:["Justice","Psychologists recognize that fairness and justice entitle all persons to access to and benefit from the contributions of psychology and to equal quality in the services provided by psychologists.","- Ensure that biases, boundaries of competence, and limitations of expertise do not lead to or condone unjust practices."],
-  ar:["العدالة: كل الناس من حقهم يستفيدوا من علم النفس، ويلقوا خدمات بنفس الجودة.","الأخصائي بيتأكد إنو تحيزاته أو حدود خبرته ما تخليه يظلم زول."]},
+  ar:["العدالة: كل الناس من حقهم يستفيدوا من علم النفس، ويلقوا خدمات بنفس الجودة.","الأخصائي بيتأكد إنه تحيزاته أو حدود خبرته ما تخليه يظلم زول."]},
  {en:["Competence","The Competence standard emphasizes that psychologists should only provide services within the limits of their education, training, and experience.","They should recognize their professional limitations and refer clients to qualified specialists when necessary. However, in emergency situations, psychologists may provide help even if the situation is outside their usual area of expertise.","Maintain and improve their skills through continuing education, make ethical professional judgments, delegate tasks responsibly, and address personal problems or conflicts that could affect their professional performance."],
   ar:["الكفاءة: الأخصائي يقدم خدمات في حدود تعليمه وتدريبه وخبرته بس.","يعرف حدوده، ويحوّل العميل لمختص لو احتاج. <b>الاستثناء</b>: في حالات الطوارئ ممكن يساعد حتى لو الحالة برا تخصصه.","ويطوّر مهاراته بالتعليم المستمر، ويفوّض المهام بمسؤولية، ويعالج مشاكله الشخصية البتأثر على شغله."]},
  {en:["Ethical principles for data collection (M&E)","All staff, including data collectors, must adhere to these ethical principles for any M&E-related activities:","1. Do No Harm: Safeguard against collecting data in a way that might cause harm to participants. If participants have an adverse reaction, discontinue data collection and revisit how to collect data safely.","2. Privacy: Remove identifying information from records. Ask participants for permission before making public any information that might reveal who they are. Conduct any interviews in a safe and private location."],
   ar:["مبادئ أخلاقية لجمع البيانات في المتابعة والتقييم، وكل الموظفين ملزمين بيها:","1. <b>عدم الإضرار</b>: ما تجمعي البيانات بطريقة تضر المشاركين. لو حصل ليهم رد فعل سلبي، وقفي وراجعي الطريقة.","2. <b>الخصوصية</b>: شيلي أي معلومة بتكشف هوية المشارك من السجلات، واستأذنيه قبل نشر أي حاجة بتعرّف بيه، واعملي المقابلات في مكان آمن وخاص."]},
  {en:["Ethical principles for data collection (continued)","3. Confidentiality: Participant confidentiality must be guaranteed during an evaluation. Reassure participants that case information is kept private and confidential.","4. Informed Consent: Participants should be fully informed about the nature of data collection and give their consent to participate. Participants should be aware of the purpose of M&E, how findings will be used, and if there are any potential risks. Informed consent must also be given for use of any photos or videos of participants."],
-  ar:["3. <b>السرية</b>: لازم نضمن سرية المشاركين، ونطمنهم إنو معلوماتهم محفوظة.","4. <b>الموافقة المستنيرة</b>: المشارك يعرف كل حاجة عن جمع البيانات، وهدفه، وكيف النتائج حتُستخدم، وأي مخاطر محتملة، وبعدها يوافق. وكمان لازم موافقة على أي صور أو فيديو."]},
+  ar:["3. <b>السرية</b>: لازم نضمن سرية المشاركين، ونطمنهم إنه معلوماتهم محفوظة.","4. <b>الموافقة المستنيرة</b>: المشارك يعرف كل حاجة عن جمع البيانات، وهدفه، وكيف النتائج حتُستخدم، وأي مخاطر محتملة، وبعدها يوافق. وكمان لازم موافقة على أي صور أو فيديو."]},
  {en:["Ethical principles for data collection (continued)","5. Voluntary Participation: Individuals have the right to refuse to participate in any M&E data collection without any negative consequences and without being asked for an explanation.","6. Act Professionally: Be friendly, polite, non-judgmental, and respectful when collecting M&E data from clients.","7. Right to Service: All participants in an evaluation have the right to receive mental health services."],
   ar:["5. <b>المشاركة الطوعية</b>: من حق أي زول يرفض المشاركة بدون أي عواقب، وبدون ما يُسأل عن السبب.","6. <b>التصرف المهني</b>: كوني لطيفة ومؤدبة ومحترمة، وما تحكمي على الناس.","7. <b>الحق في الخدمة</b>: كل المشاركين من حقهم يتلقوا خدمات الصحة النفسية.","المبادئ السبعة: Do No Harm, Privacy, Confidentiality, Informed Consent, Voluntary Participation, Act Professionally, Right to Service."]},
  {en:["Third-party requests for services","If you are asked to perform therapy, assessment, or some other psychological service by a third party (e.g. parent, teacher, human resources office, commanding officer) make sure that each party understands:","- Your role","- How the services/information is to be used","- Limitations to confidentiality or privacy","Also, be sure to KEEP GOOD RECORDS!"],
-  ar:["لو طرف ثالث طلب منك خدمة لزول تاني، مثلاً أب أو معلم أو جهة عمل أو قائد عسكري، اتأكدي إنو كل الأطراف فاهمين: دورك، وكيف المعلومات حتُستخدم، وحدود السرية والخصوصية.","وما تنسي: <b>احتفظي بسجلات كويسة!</b>"]},
+  ar:["لو طرف ثالث طلب منك خدمة لزول تاني، مثلاً أب أو معلم أو جهة عمل أو قائد عسكري، اتأكدي إنه كل الأطراف فاهمين: دورك، وكيف المعلومات حتُستخدم، وحدود السرية والخصوصية.","وما تنسي: <b>احتفظي بسجلات كويسة!</b>"]},
  {en:["Delegation to and supervision of subordinates","Whenever you delegate professional responsibilities to others or supervise their professional activities, make sure that they are competent according to their education, training, or experience."],
-  ar:["التفويض والإشراف: لما تفوضي مهام مهنية لزول أو تشرفي على شغله، اتأكدي إنو كفء حسب تعليمه أو تدريبه أو خبرته."]}
+  ar:["التفويض والإشراف: لما تفوضي مهام مهنية لزول أو تشرفي على شغله، اتأكدي إنه كفء حسب تعليمه أو تدريبه أو خبرته."]}
  ],
  defs:[
   {t:"Health ethics", en:"Promotes the consideration of values in the prioritization and justification of actions by health professionals, researchers, and policymakers that may impact the health and well-being of patients, families, and communities.", ar:"مراعاة القيم في ترتيب الأولويات وتبرير القرارات البتأثر على صحة المرضى وأسرهم والمجتمع."},
@@ -868,7 +883,7 @@ const LECTURES = [
  {en:["Core professional values of counseling","Professional values are an important way of living out an ethical commitment. The core professional values of the counseling profession are:","- Enhancing human development throughout the life span","- Promoting social justice","- Safeguarding the integrity of the counselor–client relationship","- Practicing in a competent and ethical manner"],
   ar:["القيم المهنية هي الطريقة البنطبّق بيها التزامنا الأخلاقي في الواقع.","القيم الأساسية لمهنة الإرشاد 4:","1. تنمية الإنسان في كل مراحل عمره.","2. نشر العدالة الاجتماعية.","3. حماية نزاهة العلاقة بين المرشد والعميل.","4. الممارسة بكفاءة وأخلاق."]},
  {en:["Ethical decision-making and client welfare","When counselors face ethical dilemmas that are difficult to resolve, they are expected to engage in a carefully considered ethical decision-making process, consulting available resources as needed. Counselors acknowledge that resolving ethical issues is a process.","Client Welfare: Primary Responsibility","The primary responsibility of counselors is to respect the dignity and promote the welfare of clients."],
-  ar:["لما المرشد يواجه <b>معضلة أخلاقية</b> صعبة، المتوقع منو يمشي في عملية اتخاذ قرار مدروسة، ويستشير المصادر المتاحة لو احتاج. وحل المشاكل الأخلاقية <b>عملية</b>، ما قرار لحظة.","<b>المسؤولية الأولى</b> للمرشد: يحترم كرامة العميل ويهتم بمصلحته."]},
+  ar:["لما المرشد يواجه <b>معضلة أخلاقية</b> صعبة، المتوقع منه يمشي في عملية اتخاذ قرار مدروسة، ويستشير المصادر المتاحة لو احتاج. وحل المشاكل الأخلاقية <b>عملية</b>، ما قرار لحظة.","<b>المسؤولية الأولى</b> للمرشد: يحترم كرامة العميل ويهتم بمصلحته."]},
  {en:["Types of information needed","Counselors explain to clients the nature of all services provided. They inform clients about issues such as:","1. The purposes, goals, techniques, procedures, limitations, potential risks, and benefits of services; the counselor's qualifications, credentials, relevant experience, and approach to counseling.","2. Continuation of services upon the helplessness or death of the counselor.","3. Understanding the implications of diagnosis and the intended use of tests and reports."],
   ar:["المرشد لازم يشرح للعميل طبيعة كل الخدمات. والمعلومات البيحتاجها العميل:","1. هدف الخدمة، وطرقها، وإجراءاتها، وحدودها، ومخاطرها، وفوائدها. وكمان مؤهلات المرشد وخبرته وأسلوبه في الإرشاد.","2. الخدمة حتستمر كيف لو المرشد عجز أو اتوفى.","3. معنى التشخيص، والاختبارات والتقارير حتُستخدم في شنو."]},
  {en:["Types of information needed (continued)","4. Inform clients about fees and billing arrangements, including procedures for nonpayment of fees.","5. Clients have the right to confidentiality and to be provided with an explanation of its limits (including how supervisors and/or treatment or interdisciplinary team professionals are involved).","6. Clients have the right to obtain clear information about their records, to participate in the ongoing counseling plans, and to refuse any services or modality changes and to be advised of the consequences of such refusal."],
@@ -882,11 +897,11 @@ const LECTURES = [
  {en:["Instrument selection: appropriateness of instruments","Counselors carefully consider the validity, reliability, psychometric limitations, and appropriateness of instruments when selecting assessments."],
   ar:["لما المرشد يختار اختبار أو مقياس، لازم يراعي 4 حاجات:","1. <b>الصدق (Validity)</b>: الاختبار بيقيس الحاجة المفروض يقيسها؟","2. <b>الثبات (Reliability)</b>: بيدّي نفس النتيجة لو اتكرر؟","3. حدوده السيكومترية.","4. مناسب للعميل ده ولا لا."]},
  {en:["Developmental and cultural sensitivity","Counselors use clear and understandable language when discussing issues related to informed consent.","When clients have difficulty understanding the language that counselors use, counselors provide necessary services (e.g., arranging for a qualified interpreter or translator)."],
-  ar:["المرشد يستخدم لغة <b>واضحة وسهلة</b> لما يشرح الموافقة المستنيرة.","ولو العميل صعب عليهو يفهم لغة المرشد، المرشد يوفر الخدمة المناسبة، زي <b>مترجم مؤهل</b>."]},
+  ar:["المرشد يستخدم لغة <b>واضحة وسهلة</b> لما يشرح الموافقة المستنيرة.","ولو العميل صعب عليه يفهم لغة المرشد، المرشد يوفر الخدمة المناسبة، زي <b>مترجم مؤهل</b>."]},
  {en:["Records and documentation","Counselors create, safeguard, and maintain documentation necessary for rendering professional services. Regardless of the standard, counselors include sufficient and timely documentation to facilitate the delivery and continuity of services.","Counselors take reasonable steps to ensure that documentation accurately reflects client progress and services provided. If amendments are made to records and documentation, counselors take steps to properly note the amendments according to agency or institutional policies."],
-  ar:["المرشد بيعمل السجلات ويحميها ويحافظ عليها. والتوثيق لازم يكون <b>كافي وفي وقته</b>، عشان الخدمة تتقدم وتستمر.","والسجلات لازم توضح تقدّم العميل والخدمات بدقة. ولو حصل تعديل في السجل، يتسجّل إنو في تعديل حسب سياسة المؤسسة."]},
+  ar:["المرشد بيعمل السجلات ويحميها ويحافظ عليها. والتوثيق لازم يكون <b>كافي وفي وقته</b>، عشان الخدمة تتقدم وتستمر.","والسجلات لازم توضح تقدّم العميل والخدمات بدقة. ولو حصل تعديل في السجل، يتسجّل إنه في تعديل حسب سياسة المؤسسة."]},
  {en:["Referral information","If a client is referred to a third party for assessment, the counselor provides specific referral questions and sufficient objective data about the client to ensure that appropriate assessment instruments are utilized."],
-  ar:["لو العميل اتحوّل لجهة تانية عشان التقييم، المرشد يرسل معاهو <b>أسئلة تحويل محددة</b> و<b>بيانات موضوعية كافية</b>، عشان الجهة دي تستخدم الاختبارات المناسبة."]},
+  ar:["لو العميل اتحوّل لجهة تانية عشان التقييم، المرشد يرسل معاه <b>أسئلة تحويل محددة</b> و<b>بيانات موضوعية كافية</b>، عشان الجهة دي تستخدم الاختبارات المناسبة."]},
  {en:["Counselor supervision competence: supervisor preparation","Counselors are trained in supervision methods and techniques before offering supervision services.","Counselors who offer supervision services regularly follow continuing education activities, including counseling and supervision topics and skills."],
   ar:["المرشد لازم يتدرب على طرق الإشراف <b>قبل</b> ما يبدأ يشرف على غيره.","والبيشرف لازم يتابع <b>التعليم المستمر</b> بانتظام، في مواضيع الإرشاد والإشراف ومهاراتها."]},
  {en:["Boundaries of competence","Psychologists provide services, teach, and conduct research with populations and in areas only within the boundaries of their competence, based on their education, training, supervised experience, consultation, study, or professional experience."],
@@ -894,11 +909,11 @@ const LECTURES = [
  {en:["Human relations","- Don't engage in unfair discrimination or harassment (sexual or otherwise).","- Take steps to avoid harm.","- Avoid engaging in multiple relationships that could compromise objectivity, effectiveness, or competence, or cause harm."],
   ar:["في العلاقات الإنسانية، الأخصائي:","• ما يميّز بين الناس، وما يتحرش بأي شكل.","• ياخد خطوات عشان يتجنب الأذى.","• يتجنب <b>العلاقات المتعددة</b> البتأثر على موضوعيته أو فعاليته أو كفاءته، أو بتسبب ضرر."]},
  {en:["Multiple relationships and consent","Conflict occurs when a psychologist is in a professional role with a person and (1) is in another role with the same person, (2) is in a relationship with a close associate of the person, or (3) promises to enter into another role with the person or an associate of the person.","Obtain informed consent of the individual when conducting research, or providing assessment, intervention, or counseling."],
-  ar:["التعارض بيحصل لما الأخصائي في دور مهني مع شخص، و:","1. عنده دور تاني مع نفس الشخص.","2. أو عنده علاقة مع زول قريب من الشخص ده.","3. أو بيوعد إنو حيدخل في دور تاني معاهو أو مع زول قريب منو.","وكمان: لازم ياخد <b>موافقة مستنيرة</b> قبل البحث أو التقييم أو التدخل أو الإرشاد."]},
+  ar:["التعارض بيحصل لما الأخصائي في دور مهني مع شخص، و:","1. عنده دور تاني مع نفس الشخص.","2. أو عنده علاقة مع زول قريب من الشخص ده.","3. أو بيوعد إنه حيدخل في دور تاني معاه أو مع زول قريب منه.","وكمان: لازم ياخد <b>موافقة مستنيرة</b> قبل البحث أو التقييم أو التدخل أو الإرشاد."]},
  {en:["Education and training","Take reasonable steps to ensure that programmes are designed to provide the appropriate knowledge and proper experiences (e.g., licensure, certification).","Do not engage in sexual relationships with clients, students, or supervisees who are in the department, agency, or training center or over whom psychologists have or are likely to have appraising authority."],
   ar:["البرامج التعليمية لازم تكون مصممة عشان تدّي المعرفة والخبرة المناسبة، زي الترخيص والشهادات المهنية.","وممنوع أي علاقة جنسية مع العملاء، أو الطلاب، أو المتدربين في نفس القسم أو المؤسسة، أو أي زول الأخصائي عنده سلطة يقيّمه."]},
  {en:["Advertising and other public statements","When psychologists provide public advice or comment via print, internet, or other electronic transmission, they take precautions to ensure that statements:","- Are based on their professional knowledge, training, or experience in accord with appropriate psychological literature and practice","- Are otherwise consistent with the Ethics Code","- Do not indicate that a professional relationship has been established with the recipient"],
-  ar:["لما الأخصائي يدّي نصيحة للجمهور، في جريدة أو في الإنترنت أو السوشال ميديا، كلامه لازم:","1. يكون مبني على معرفته وتدريبه وخبرته، ومتوافق مع الأدبيات العلمية.","2. ما يخالف ميثاق الأخلاقيات.","3. ما يوحي إنو في <b>علاقة علاجية</b> بينه وبين الشخص البيسمعه."]}
+  ar:["لما الأخصائي يدّي نصيحة للجمهور، في جريدة أو في الإنترنت أو السوشال ميديا، كلامه لازم:","1. يكون مبني على معرفته وتدريبه وخبرته، ومتوافق مع الأدبيات العلمية.","2. ما يخالف ميثاق الأخلاقيات.","3. ما يوحي إنه في <b>علاقة علاجية</b> بينه وبين الشخص البيسمعه."]}
  ],
  defs:[
   {t:"Professional values", en:"An important way of living out an ethical commitment.", ar:"الطريقة البنطبّق بيها التزامنا الأخلاقي."},
@@ -906,7 +921,7 @@ const LECTURES = [
   {t:"Assessment (purpose)", en:"To gather information regarding the client for purposes such as client decision making, treatment planning, and forensic events; may be qualitative or quantitative.", ar:"جمع معلومات عن العميل للقرارات وتخطيط العلاج والقضايا القانونية."},
   {t:"Informed consent", en:"Clients have the freedom to choose whether to enter into or remain in a counseling relationship and need adequate information about the counseling process and the counselor.", ar:"حرية العميل يبدأ أو يكمّل الإرشاد، بعد ما ياخد معلومات كافية."},
   {t:"Boundaries of competence", en:"Providing services, teaching and research only within the boundaries of one's education, training, supervised experience, consultation, study, or professional experience.", ar:"الشغل بس في حدود التعليم والتدريب والخبرة."},
-  {t:"Multiple relationships", en:"When a psychologist in a professional role with a person is also in another role with that person or a close associate, or promises to enter one.", ar:"لما يكون عندك دور مهني ودور تاني مع نفس الشخص أو زول قريب منو."},
+  {t:"Multiple relationships", en:"When a psychologist in a professional role with a person is also in another role with that person or a close associate, or promises to enter one.", ar:"لما يكون عندك دور مهني ودور تاني مع نفس الشخص أو زول قريب منه."},
   {t:"Records and documentation", en:"Sufficient and timely documentation that accurately reflects client progress and services provided, to facilitate delivery and continuity of services.", ar:"توثيق كافي ودقيق وفي وقته، عشان الخدمة تستمر."}
  ],
  questions:[
@@ -919,16 +934,16 @@ const LECTURES = [
   {q:"Rights and responsibilities in informed consent are reviewed with clients:", opts:["Verbally only","In writing only","In writing and verbally","Not at all"], a:2, ex:"المرشد بيراجعها كتابةً وشفهياً."},
   {q:"When selecting assessment instruments, counselors consider:", opts:["Price and colour","Validity, reliability, psychometric limitations and appropriateness","Only the length of the test","What other clinics use"], a:1, ex:"لازم يراعي الصدق والثبات والحدود السيكومترية ومناسبة الاختبار."},
   {q:"A client does not understand the counselor's language. The counselor should:", opts:["Continue anyway","End the counseling","Arrange a qualified interpreter or translator","Ask the client's child to translate"], a:2, ex:"المرشد بيوفر مترجم مؤهل، وبيستخدم لغة سهلة وواضحة."},
-  {q:"If amendments are made to records, counselors:", opts:["Delete the old version","Properly note the amendments according to policy","Hide the changes","Ask the client to rewrite them"], a:1, ex:"التعديل لازم يتسجّل إنو حصل، حسب سياسة المؤسسة."},
+  {q:"If amendments are made to records, counselors:", opts:["Delete the old version","Properly note the amendments according to policy","Hide the changes","Ask the client to rewrite them"], a:1, ex:"التعديل لازم يتسجّل إنه حصل، حسب سياسة المؤسسة."},
   {q:"When referring a client to a third party for assessment, the counselor provides:", opts:["Specific referral questions and objective data","Only the client's name","The client's payment history","Nothing"], a:0, ex:"المرشد بيرسل أسئلة تحويل محددة وبيانات موضوعية كافية."},
   {q:"Counselors are trained in supervision methods:", opts:["After supervising for a year","Before offering supervision services","Never","Only if asked"], a:1, ex:"لازم يتدرب على الإشراف قبل ما يبدأ يشرف."},
   {q:"A psychologist treats a client and is also their landlord. This is:", opts:["Boundaries of competence","A multiple relationship","Informed consent","Advertising"], a:1, ex:"لما يكون عندك دور مهني ودور تاني مع نفس الشخص، دي علاقة متعددة، وممكن تأثر على موضوعيتك."},
-  {q:"When giving advice on social media, a psychologist must make sure the statements:", opts:["Suggest a therapy relationship with the reader","Are based on professional knowledge and consistent with the Ethics Code","Promote their own clinic only","Use clients' stories with names"], a:1, ex:"كلامه لازم يكون مبني على معرفته ومتوافق مع الميثاق، وما يوحي إنو في علاقة علاجية."},
+  {q:"When giving advice on social media, a psychologist must make sure the statements:", opts:["Suggest a therapy relationship with the reader","Are based on professional knowledge and consistent with the Ethics Code","Promote their own clinic only","Use clients' stories with names"], a:1, ex:"كلامه لازم يكون مبني على معرفته ومتوافق مع الميثاق، وما يوحي إنه في علاقة علاجية."},
   {q:"Name the three situations in which a multiple-relationship conflict occurs.", ans:"When the psychologist, while in a professional role with a person, (1) is in another role with the same person, (2) is in a relationship with a close associate of that person, or (3) promises to enter into another role with the person or their associate."}
  ]},
 { title:"إدارة الأزمات في خدمات الصحة النفسية", en:"Crisis Management in Mental Health Services", slides:[
  {en:["What is a mental health crisis?","A mental health crisis occurs when an individual experiences a significant deterioration in their emotional, psychological or behavioural wellbeing that creates increased risk or reduces their ability to cope safely.","It occurs when a person's ability to cope becomes overwhelmed by internal or external stressors, leading to emotional dysregulation, impaired functioning, or increased risk (e.g., suicidal thoughts, psychosis, severe anxiety, aggression)."],
-  ar:["الأزمة النفسية بتحصل لما حالة الشخص العاطفية أو النفسية أو سلوكه تسوء بشكل كبير، لدرجة إنو الخطر يزيد، أو ما يقدر يتعامل مع الوضع بأمان.","يعني الضغوط البيواجهها، من جواهو أو من برّا، بتكون أكبر من قدرته على التحمّل. فبيفقد السيطرة على مشاعره، وما بيقدر يمارس حياته عادي، والخطر بيزيد. مثلاً أفكار انتحارية، أو ذهان، أو قلق شديد، أو عدوانية."]},
+  ar:["الأزمة النفسية بتحصل لما حالة الشخص العاطفية أو النفسية أو سلوكه تسوء بشكل كبير، لدرجة إنه الخطر يزيد، أو ما يقدر يتعامل مع الوضع بأمان.","يعني الضغوط البيواجهها، من جواه أو من برّا، بتكون أكبر من قدرته على التحمّل. فبيفقد السيطرة على مشاعره، وما بيقدر يمارس حياته عادي، والخطر بيزيد. مثلاً أفكار انتحارية، أو ذهان، أو قلق شديد، أو عدوانية."]},
  {en:["Crisis management","Crisis management in mental health refers to short-term, immediate interventions designed to stabilise individuals experiencing acute psychological distress, prevent harm, and restore coping abilities, often delivered through crisis teams, emergency services, or specialised stabilisation units."],
   ar:["إدارة الأزمات هي تدخلات <b>سريعة وقصيرة المدى</b>، وليها 3 أهداف:","1. تثبيت حالة الشخص البيمر بضيق نفسي حاد.","2. منع الأذى.","3. ترجيع قدرته على التحمّل.","وبيقدموها فرق الأزمات، أو خدمات الطوارئ، أو وحدات تثبيت متخصصة."]},
  {en:["Common crisis situations include:","- Suicidal ideation or self-harm","- Acute psychosis","- Escalating aggression or violence","- Severe emotional distress or panic","- Substance-related deterioration","- Sudden loss of support or protective factors","Importantly, crisis thresholds are highly individual. What represents a crisis for one person may differ significantly from another. Effective providers therefore ensure crisis indicators are identified within individual care and support planning."],
@@ -938,7 +953,7 @@ const LECTURES = [
  {en:["Four key elements (continued)","2. Planning: Develop an individualised crisis response plan that outlines practical actions to reduce risk and promote safety. This should include preferred support approaches, escalation thresholds, emergency contacts, out-of-hours arrangements and clear guidance for staff on how to respond.","3. Intervention: Implement appropriate, person-centred interventions to manage the crisis and prevent further escalation. These may include de-escalation techniques, active listening, maintaining a calm presence, clear communication and, where clinically indicated, medication or brief therapeutic interventions."],
   ar:["2. <b>التخطيط</b>: نعمل خطة أزمة خاصة بالشخص، فيها خطوات عملية تقلل الخطر وتحافظ على سلامته. الخطة فيها: طريقة الدعم البيفضلها، والحد البيعتبر عنده الوضع اتصاعد، وأرقام الطوارئ، والترتيبات برّا ساعات الدوام، وتعليمات واضحة للموظفين.","3. <b>التدخل</b>: ننفذ تدخلات مناسبة ومتمركزة حول الشخص، عشان الأزمة ما تتصاعد. زي التهدئة، والاستماع الفعّال، والهدوء، والتواصل الواضح، والدواء أو العلاج القصير لو الحالة محتاجة."]},
  {en:["Four key elements (continued)","4. Follow-up and Recovery: Arrange ongoing support, referrals, monitoring and post-crisis recovery planning to promote stability, evaluate the effectiveness of interventions and reduce the likelihood of future crises.","The main purpose: healthcare organisations prepare for potential crises and ensure that staff are ready to respond effectively before a crisis occurs."],
-  ar:["4. <b>المتابعة والتعافي</b>: بعد الأزمة نرتب دعم مستمر، وتحويل لجهات تانية، ومتابعة، وخطة تعافي. الهدف إنو الحالة تستقر، ونقيّم التدخلات نفعت ولا لا، ونقلل احتمال تحصل أزمة تانية.","والغرض من الجزء ده كله: المؤسسات الصحية تكون جاهزة، وموظفينها مستعدين، <b>قبل</b> ما الأزمة تحصل."]},
+  ar:["4. <b>المتابعة والتعافي</b>: بعد الأزمة نرتب دعم مستمر، وتحويل لجهات تانية، ومتابعة، وخطة تعافي. الهدف إنه الحالة تستقر، ونقيّم التدخلات نفعت ولا لا، ونقلل احتمال تحصل أزمة تانية.","والغرض من الجزء ده كله: المؤسسات الصحية تكون جاهزة، وموظفينها مستعدين، <b>قبل</b> ما الأزمة تحصل."]},
  {en:["Staff confidence and decision-making during crisis","During periods of heightened risk, staff rely on confidence, competence and clear guidance. Uncertainty often results in delayed responses, inconsistent practice or unnecessary escalation.","Providers should ensure staff have access to:","- Accessible crisis response protocols","- Role-specific crisis training","- Scenario-based learning opportunities","- Clinical supervision","- Management support","- Debrief arrangements following incidents"],
   ar:["وقت الخطر، الموظفين بيعتمدوا على ثقتهم في نفسهم، وكفاءتهم، والتعليمات الواضحة. ولو كانوا متلخبطين، بيتأخروا في الاستجابة، أو كل واحد يتصرف بطريقة، أو يصعّدوا الموقف بدون داعي.","عشان كده المؤسسة لازم توفر ليهم 6 حاجات: بروتوكولات أزمات سهلة الوصول، وتدريب على الأزمات حسب دور كل واحد، وتعلّم بالسيناريوهات، وإشراف إكلينيكي، ودعم من الإدارة، وجلسات مراجعة بعد أي حادثة."]},
  {en:["Immediate crisis response and stabilisation","Crisis stabilisation services provide rapid, short-term, intensive support to individuals experiencing an acute mental health or behavioural health crisis. They aim to reduce immediate risks, stabilise the individual's condition, prevent unnecessary hospital admission where appropriate and facilitate a safe transition to ongoing care."],
@@ -948,7 +963,7 @@ const LECTURES = [
  {en:["Core characteristics of effective crisis stabilisation services","- 24-hour direct access: Ensuring individuals can access crisis support at any time, including outside normal service hours.","- Rapid response: Providing timely assessment and intervention to address immediate needs and prevent further escalation.","- Multidisciplinary working: Bringing together professionals from different disciplines to provide coordinated, comprehensive and person-centred care.","- Medication and clinical interventions: Providing appropriate medication management and other evidence-based interventions when clinically indicated."],
   ar:["خدمة التثبيت الكويسة ليها 7 صفات. الأربعة الأولى:","1. <b>متاحة 24 ساعة</b>، حتى برّا ساعات الدوام.","2. <b>استجابة سريعة</b>: تقييم وتدخل في الوقت المناسب.","3. <b>فريق متعدد التخصصات</b>: مختصين من مجالات مختلفة بيشتغلوا مع بعض.","4. <b>الدواء والتدخلات الإكلينيكية</b> المبنية على الأدلة، لو الحالة محتاجة."]},
  {en:["Core characteristics (continued)","- Psychological and resilience-building support: Strengthening coping strategies, emotional resilience and relapse prevention.","- Family and carer support: Supporting families and carers and involving them appropriately, with the individual's consent.","- Practical and social support: Addressing everyday living needs, including housing, daily activities and connections with community services.","The main purpose is to explain how healthcare services provide immediate clinical, psychological and practical support to stabilise individuals during an acute crisis."],
-  ar:["5. <b>دعم نفسي وبناء المرونة</b>: نقوّي طرق التكيّف، والصلابة النفسية، ونمنع الانتكاس.","6. <b>دعم الأسرة ومقدمي الرعاية</b>: ندعمهم ونشركهم، لكن <b>بموافقة الشخص</b>.","7. <b>دعم عملي واجتماعي</b>: احتياجات الحياة اليومية زي السكن، والأنشطة اليومية، والربط بخدمات المجتمع.","يعني التثبيت فيهو 3 أنواع دعم مع بعض: إكلينيكي، ونفسي، وعملي."]},
+  ar:["5. <b>دعم نفسي وبناء المرونة</b>: نقوّي طرق التكيّف، والصلابة النفسية، ونمنع الانتكاس.","6. <b>دعم الأسرة ومقدمي الرعاية</b>: ندعمهم ونشركهم، لكن <b>بموافقة الشخص</b>.","7. <b>دعم عملي واجتماعي</b>: احتياجات الحياة اليومية زي السكن، والأنشطة اليومية، والربط بخدمات المجتمع.","يعني التثبيت فيه 3 أنواع دعم مع بعض: إكلينيكي، ونفسي، وعملي."]},
  {en:["Why crisis management matters","Effective crisis management:","- Reduces the likelihood of harm","- Avoids unnecessary hospitalisation","- Improves recovery outcomes","- Strengthens trust in mental health services","It is a critical component of modern mental health care and safeguarding systems."],
   ar:["إدارة الأزمات المهمة ليها 4 فوائد: بتقلل احتمال الأذى، وبتمنع دخول المستشفى بدون داعي، وبتحسّن نتايج التعافي، وبتقوّي ثقة الناس في خدمات الصحة النفسية.","وهي جزء أساسي من الرعاية النفسية الحديثة وأنظمة الحماية."]}
  ],
@@ -980,11 +995,11 @@ const LECTURES = [
  ]},
 { title:"إرشادات الإشراف الإكلينيكي", en:"Supervision Guidelines", slides:[
  {en:["Introduction","Supervision is a formal mutually agreed arrangement within which the Trainee discusses work regularly with the Supervisor."],
-  ar:["الإشراف اتفاق <b>رسمي</b> متفق عليه من الطرفين، المتدربة بتناقش فيهو شغلها مع المشرفة <b>بانتظام</b>."]},
+  ar:["الإشراف اتفاق <b>رسمي</b> متفق عليه من الطرفين، المتدربة بتناقش فيه شغلها مع المشرفة <b>بانتظام</b>."]},
  {en:["Clinical supervision","Clinical supervision will be available to all clinicians in mental health and all clinicians are expected to participate.","Clinical Supervision is the process of two or more professionals formally meeting to reflect and review clinical situations with the aim of supporting the clinician in their professional environment."],
-  ar:["الإشراف الإكلينيكي متاح لكل العاملين في الصحة النفسية، والمتوقع إنو الكل يشارك فيهو.","تعريفه: اتنين أو أكتر من المختصين بيتقابلوا بشكل رسمي، عشان يتأملوا ويراجعوا مواقف إكلينيكية، والهدف دعم المختصة في بيئة شغلها."]},
+  ar:["الإشراف الإكلينيكي متاح لكل العاملين في الصحة النفسية، والمتوقع إنه الكل يشارك فيه.","تعريفه: اتنين أو أكتر من المختصين بيتقابلوا بشكل رسمي، عشان يتأملوا ويراجعوا مواقف إكلينيكية، والهدف دعم المختصة في بيئة شغلها."]},
  {en:["Objectives","1. To provide staff with a confidential, safe and supportive environment, to critically reflect on professional practice.","2. To improve quality patient services by improving mental health practice, by encouraging reflection on attitudes towards people with mental health problems and disorders, their family members and carers.","3. Clinicians will do this by improving their self awareness and taking responsibility for their clinical practice by adhering to a framework for clinical supervision. Clinical supervision is essential for quality management."],
-  ar:["أهداف الإشراف 3:","1. يوفّر للموظفين بيئة <b>سرية وآمنة وداعمة</b>، يتأملوا فيها ممارستهم المهنية بعين ناقدة.","2. يحسّن جودة الخدمة للمرضى، عن طريق إنو المختصين يراجعوا نظرتهم للناس العندهم مشاكل نفسية، ولأسرهم والبيرعوهم.","3. المختصين بيعملوا كده بإنهم يزيدوا <b>وعيهم بنفسهم</b>، ويتحملوا مسؤولية شغلهم، ويلتزموا بإطار الإشراف. والإشراف أساسي لإدارة الجودة."]},
+  ar:["أهداف الإشراف 3:","1. يوفّر للموظفين بيئة <b>سرية وآمنة وداعمة</b>، يتأملوا فيها ممارستهم المهنية بعين ناقدة.","2. يحسّن جودة الخدمة للمرضى، عن طريق إنه المختصين يراجعوا نظرتهم للناس العندهم مشاكل نفسية، ولأسرهم والبيرعوهم.","3. المختصين بيعملوا كده بإنهم يزيدوا <b>وعيهم بنفسهم</b>، ويتحملوا مسؤولية شغلهم، ويلتزموا بإطار الإشراف. والإشراف أساسي لإدارة الجودة."]},
  {en:["Issues of competence","Supervisors should continually be increasing their own professional development, including, wherever possible, specific training in the development of Supervision skills.","Supervisors are expected to make arrangements for their own consultancy and support to help them monitor and evaluate their Supervision.","This includes having supervision of their supervision work (WHO + intercollegial consultation). Supervisors have a responsibility to monitor and maintain their own effectiveness. There may be a need to seek help.","All Supervisors should maintain a practice in Counselling / Psychotherapy."],
   ar:["المشرفة نفسها لازم تتطور باستمرار، وتاخد تدريب خاص بمهارات الإشراف لو أمكن.","ولازم يكون عندها زول بتستشيره، يساعدها تراقب وتقيّم إشرافها. يعني <b>المشرفة كمان عندها مشرف على إشرافها</b>، زي إرشادات منظمة الصحة العالمية والاستشارة بين الزملاء.","المشرفة مسؤولة إنها تتابع فعاليتها، ولو احتاجت مساعدة تطلبها.","وكل المشرفات لازم يكونوا لسه بيمارسوا الإرشاد أو العلاج النفسي."]},
  {en:["Qualities of a clinical supervisor","Motivated, open, honest, aware of own strengths and weaknesses, self-reflecting, able to give and receive constructive feedback, empathize, support, challenge and has internal review skills.","Agreement is the formal written arrangement to participate in clinical supervision with another person. A copy of the agreement should be forwarded to supervisees/supervisors line manager for inclusion in personnel file."],
@@ -1002,7 +1017,7 @@ const LECTURES = [
  {en:["Supervisee","The supervisee is any professional working within mental health in a clinical area."],
   ar:["المتدربة أو الشخص تحت الإشراف (Supervisee): أي مختص بيشتغل في الصحة النفسية في مجال إكلينيكي."]},
  {en:["Forms of supervision: (a) One to one supervision","- Sitting in on the counselling session followed by a review of the session.","- Viewing the Counsellor/Psychotherapist through a window or by video, followed by a review of the session.","- Using case-notes, or tape-recording of the session."],
-  ar:["الإشراف ليهو شكلين. الأول <b>فردي (One to one)</b>، وليهو 3 طرق:","1. المشرفة تقعد في الجلسة، وبعدها يراجعوها.","2. تتفرج على الجلسة من شباك أو فيديو، وبعدها يراجعوها.","3. يستخدموا ملاحظات الحالة، أو تسجيل صوتي للجلسة."]},
+  ar:["الإشراف ليه شكلين. الأول <b>فردي (One to one)</b>، وليه 3 طرق:","1. المشرفة تقعد في الجلسة، وبعدها يراجعوها.","2. تتفرج على الجلسة من شباك أو فيديو، وبعدها يراجعوها.","3. يستخدموا ملاحظات الحالة، أو تسجيل صوتي للجلسة."]},
  {en:["(b) Group supervision","Supervisor takes responsibility for the supervision of two or more Counsellors/Psychotherapists. The minimum requirement of one hour of supervision for each 8 client contact hours must be met in individual supervision.","The maximum number of supervisees in the supervision group is 6 (not including the group supervisor)."],
   ar:["الشكل التاني <b>جماعي (Group)</b>: مشرفة واحدة مسؤولة عن اتنين أو أكتر.","لكن لازم كل واحدة تاخد <b>ساعة إشراف فردي على الأقل لكل 8 ساعات</b> مع العملاء.","وأكبر عدد في المجموعة <b>6</b>، من غير المشرفة."]},
  {en:["Supervision of students","Supervisors must ensure, when working with Student Counsellors / Psychotherapists, that Supervision includes assessment of the Client work. Such assessment is in the interests of Clients, the profession and those responsible for the training of the Trainee."],
@@ -1013,7 +1028,7 @@ const LECTURES = [
   ar:["مسؤوليات المشرفة:","1. توفّر المكان وطريقة الإشراف.","2. تكون متاحة.","3. تحفظ السجلات.","4. تحافظ على السرية.","5. تعرف حدود معرفتها.","6. تلتزم بعملية الإشراف.","7. تكون مسؤولة قدام المؤسسة البتشتغل فيها، عن طريق إنها تدعم الممارسة الآمنة.","8. تتحمل مسؤولية تطورها المهني، وتدوّر على تدريب وموارد إضافية لو احتاجت."]}
  ],
  defs:[
-  {t:"Supervision", en:"A formal mutually agreed arrangement within which the Trainee discusses work regularly with the Supervisor.", ar:"اتفاق رسمي من الطرفين، المتدربة بتناقش فيهو شغلها مع المشرفة بانتظام."},
+  {t:"Supervision", en:"A formal mutually agreed arrangement within which the Trainee discusses work regularly with the Supervisor.", ar:"اتفاق رسمي من الطرفين، المتدربة بتناقش فيه شغلها مع المشرفة بانتظام."},
   {t:"Clinical supervision", en:"The process of two or more professionals formally meeting to reflect and review clinical situations with the aim of supporting the clinician in their professional environment.", ar:"مقابلة رسمية بين مختصين للتأمل ومراجعة المواقف الإكلينيكية، لدعم المختصة في شغلها."},
   {t:"Agreement", en:"The formal written arrangement to participate in clinical supervision with another person.", ar:"ورقة رسمية مكتوبة للمشاركة في الإشراف، ونسختها بتتحفظ في ملف الموظفة."},
   {t:"Supervisee", en:"Any professional working within mental health in a clinical area.", ar:"أي مختص بيشتغل في الصحة النفسية في مجال إكلينيكي."},
@@ -1021,9 +1036,9 @@ const LECTURES = [
   {t:"Group supervision", en:"The supervisor takes responsibility for the supervision of two or more Counsellors/Psychotherapists; maximum 6 supervisees.", ar:"مشرفة واحدة مع اتنين أو أكتر، وأكبر عدد 6."}
  ],
  questions:[
-  {q:"Supervision is best described as:", opts:["An informal chat between friends","A formal mutually agreed arrangement","A punishment for mistakes","A one-time evaluation"], a:1, ex:"الإشراف اتفاق رسمي متفق عليه من الطرفين، والمتدربة بتناقش فيهو شغلها بانتظام."},
-  {q:"Clinical supervision is available to:", opts:["New staff only","Students only","All clinicians in mental health","Managers only"], a:2, ex:"الإشراف الإكلينيكي متاح لكل العاملين في الصحة النفسية، والمتوقع إنو الكل يشارك."},
-  {q:"Clinical supervision is essential for:", opts:["Quality management","Budget planning","Hiring","Building design"], a:0, ex:"المحاضرة قالت إنو الإشراف أساسي لإدارة الجودة."},
+  {q:"Supervision is best described as:", opts:["An informal chat between friends","A formal mutually agreed arrangement","A punishment for mistakes","A one-time evaluation"], a:1, ex:"الإشراف اتفاق رسمي متفق عليه من الطرفين، والمتدربة بتناقش فيه شغلها بانتظام."},
+  {q:"Clinical supervision is available to:", opts:["New staff only","Students only","All clinicians in mental health","Managers only"], a:2, ex:"الإشراف الإكلينيكي متاح لكل العاملين في الصحة النفسية، والمتوقع إنه الكل يشارك."},
+  {q:"Clinical supervision is essential for:", opts:["Quality management","Budget planning","Hiring","Building design"], a:0, ex:"المحاضرة قالت إنه الإشراف أساسي لإدارة الجودة."},
   {q:"\"Supervision of their supervision work\" means that supervisors:", opts:["Do not need any support","Also need someone to consult and support them","Supervise themselves only","Stop practising counselling"], a:1, ex:"المشرفة كمان محتاجة زول تستشيره، يساعدها تراقب وتقيّم إشرافها."},
   {q:"The minimum experience for a clinical supervisor in the mental health field is:", opts:["Six months","One year","Two years","Five years"], a:2, ex:"المشرفة لازم يكون عندها سنتين على الأقل في مجال الصحة النفسية."},
   {q:"Is it absolutely necessary that the supervisor has a higher level of practice skills?", opts:["Yes, always","No, it is preferred but not absolutely necessary","Only in group supervision","Only with students"], a:1, ex:"الأحسن تكون مهاراتها زي المتدربة أو أعلى، لكن ده ما شرط أساسي."},
@@ -1041,7 +1056,7 @@ const LECTURES = [
  ]},
 { title:"إدارة التغيير وقيادته", en:"Managing and Leading Change", slides:[
  {en:["Managing and leading change","When you lead you take a stand to create a better future. Your actions demonstrate what you care about, who you are, and what you are committed to accomplishing.","You need to be clear about what is important to you: what you are willing to risk to achieve lasting results."],
-  ar:["لما تقودي، إنتي بتاخدي موقف عشان تصنعي مستقبل أحسن.","تصرفاتك بتوري الناس إنتي مهتمة بشنو، وإنتي منو، وملتزمة تحققي شنو.","فلازم تكوني واضحة مع نفسك: شنو المهم بالنسبة ليك؟ وشنو المستعدة تخاطري بيهو عشان توصلي لنتايج بتدوم؟"]},
+  ar:["لما تقودي، إنتي بتاخدي موقف عشان تصنعي مستقبل أحسن.","تصرفاتك بتوري الناس إنتي مهتمة بشنو، وإنتي منو، وملتزمة تحققي شنو.","فلازم تكوني واضحة مع نفسك: شنو المهم بالنسبة ليك؟ وشنو المستعدة تخاطري بيه عشان توصلي لنتايج بتدوم؟"]},
  {en:["Kotter: management vs. leadership","According to Kotter, the processes that form the core of modern management include:","- Planning and budgeting: setting targets or goals for the future, establishing steps, guidelines and timetables for meeting them, and allocating the resources needed.","- Organizing and staffing: establishing an organizational structure and jobs, staffing them with qualified workers, delegating responsibilities, and setting up systems to monitor implementation.","- Controlling and problem solving: monitoring results, identifying problems, and planning and organizing to solve them.","By contrast, leadership produces something very different: movement. Leadership is effective if it moves people to a place in which both they and those who depend upon them are genuinely better off, without trampling on the rights of others.","Leadership practices include:","- Establishing direction: developing a vision for the future and strategies for realizing the changes needed.","- Aligning people: communicating the direction to key actors to create coalitions that grasp the vision and are committed to achieving it.","- Motivating and inspiring: keeping people moving in the right direction despite political, bureaucratic, and resource barriers, by appealing to basic human needs, values, and emotions."],
   ar:["الكلام ده من ملاحظات الدكتورة على السلايد، وهو عن العالم <b>Kotter</b>.","حسب Kotter، الإدارة (Management) ليها <b>3 عمليات</b>:","1. <b>التخطيط والميزانية</b>: نحدد الأهداف، والخطوات والمواعيد، ونوزع الموارد.","2. <b>التنظيم والتوظيف</b>: نعمل الهيكل والوظائف، ونجيب ناس مؤهلين، ونفوض المسؤوليات، ونعمل أنظمة للمتابعة.","3. <b>الرقابة وحل المشاكل</b>: نتابع النتايج، ونلقى المشاكل، ونخطط عشان نحلها.","أما القيادة (Leadership) فبتنتج حاجة مختلفة تماماً: <b>الحركة</b> (movement). القيادة الكويسة بتنقل الناس لمكان أحسن ليهم وللبيعتمدوا عليهم، من غير ما تدوس على حقوق زول.","وممارسات القيادة <b>3</b>:","1. <b>تحديد الاتجاه</b>: رؤية للمستقبل وخطط للتغيير.","2. <b>توحيد الناس</b>: نوصّل الاتجاه للناس المهمين عشان يفهموا الرؤية ويلتزموا بيها.","3. <b>التحفيز والإلهام</b>: نخلي الناس ماشين في الاتجاه الصاح رغم العقبات، عن طريق احتياجاتهم وقيمهم ومشاعرهم."]},
  {en:["Leading and managing contribute different things","Leading","Leadership is about creating a vision for the future, inspiring people, driving change, and helping others achieve a better outcome. Leaders focus on innovation, meaning, and long-term possibilities.","Managing","Management is about planning, organizing, coordinating, and efficiently using resources to achieve specific goals. Managers focus on stability, productivity, and day-to-day operations."],
@@ -1049,13 +1064,13 @@ const LECTURES = [
  {en:["Why managers need to lead","Health workers in rural as well as urban areas badly need good managers and supervisors who can enable them to succeed in protecting their communities from the dangers of poor health.","Health sector development, changing donor priorities, shifting client needs, and new technologies require that managers at all levels take on responsibilities previously held by people at higher levels."],
   ar:["العاملين في الصحة، في الأرياف والمدن، محتاجين جداً لمديرين ومشرفين كويسين يساعدوهم ينجحوا في حماية مجتمعاتهم من سوء الصحة.","وفي حاجات كتيرة بتتغير: تطور القطاع الصحي، وأولويات المانحين، واحتياجات العملاء، والتكنولوجيا الجديدة.","عشان كده المديرين في <b>كل المستويات</b> بقوا محتاجين يشيلوا مسؤوليات كانت زمان عند الناس الفوقهم."]},
  {en:["To lead you should:","Focus on health outcomes:","- Good management and leadership result in measurable improvements in health services and outcomes.","You can learn to lead:","- Leadership practices improve through a process of facing challenges and receiving feedback and support. By using this process, managers develop the leadership abilities of their staff."],
-  ar:["عشان تقودي لازم:","1. <b>تركزي على النتايج الصحية</b>: الإدارة والقيادة الكويسة بيعملوا تحسّن ممكن نقيسو في الخدمات وفي صحة الناس.","2. <b>تعرفي إنو القيادة بتتعلّم</b>: ما حاجة بيتولد بيها الزول. بتتحسن لما تواجهي تحديات وتلقي <b>feedback</b> ودعم. وبنفس الطريقة المديرين بيطوروا القيادة عند موظفينهم."]},
+  ar:["عشان تقودي لازم:","1. <b>تركزي على النتايج الصحية</b>: الإدارة والقيادة الكويسة بيعملوا تحسّن ممكن نقيسه في الخدمات وفي صحة الناس.","2. <b>تعرفي إنه القيادة بتتعلّم</b>: ما حاجة بيتولد بيها الزول. بتتحسن لما تواجهي تحديات وتلقي <b>feedback</b> ودعم. وبنفس الطريقة المديرين بيطوروا القيادة عند موظفينهم."]},
  {en:["Reflect on personal values","Your personal values are the foundation of effective leadership.","They guide how you serve your staff, clients, and partners, shape your decisions, and influence how you lead, especially when facing difficult choices."],
   ar:["قيمك الشخصية هي <b>الأساس</b> بتاع القيادة الناجحة.","هي البتوجّه طريقتك في خدمة موظفينك وعملائك وشركائك، وبتشكّل قراراتك، وبتأثر في قيادتك، خصوصاً لما تكوني قدام اختيار صعب."]},
  {en:["To improve your abilities to lead, as well as manage for results, you need to:","- Empower yourself and others to face challenges.","- Link leading and managing to positive outcomes.","- Strengthen your leading and managing practices.","- Become skilled in using the leading and managing practices in Figure 1 and integrating them into your daily work."],
   ar:["عشان تحسّني قدرتك على القيادة وعلى الإدارة البتجيب نتايج، محتاجة <b>4 حاجات</b>:","1. تقوّي نفسك والناس الحواليك عشان تواجهوا التحديات.","2. تربطي القيادة والإدارة بنتايج إيجابية.","3. تقوّي ممارساتك في القيادة والإدارة.","4. تتقني ممارسات الشكل 1، وتدخليها في شغلك اليومي."]},
  {en:["Leading and managing practices (Figure 1)","- Leading practices: Scan, Focus, Align/Mobilize, Inspire.","- Managing practices: Plan, Organize, Implement, Monitor and evaluate.","These lead to: improved work climate, improved management systems, and improved capacity to respond to change.","Then: improved services, and improved health outcomes.","When applied consistently, good leading and managing practices strengthen organizational capacity and result in higher-quality services and sustained improvements in health.","Source: Managers Who Lead: A Handbook for Improving Health Services. Cambridge, MA: Management Sciences for Health, 2005."],
-  ar:["ده أهم سلايد في المحاضرة، لأنو بيجمعها كلها في شكل واحد.","ممارسات <b>القيادة</b> أربعة: <b>Scan</b> (المسح)، <b>Focus</b> (التركيز)، <b>Align/Mobilize</b> (التوحيد والحشد)، <b>Inspire</b> (الإلهام).","وممارسات <b>الإدارة</b> أربعة: <b>Plan</b> (التخطيط)، <b>Organize</b> (التنظيم)، <b>Implement</b> (التنفيذ)، <b>Monitor and evaluate</b> (المتابعة والتقييم).","التمانية ديل بيحسّنوا <b>3 حاجات</b> جوه المؤسسة: بيئة العمل، وأنظمة الإدارة، والقدرة على التعامل مع التغيير.","والتلاتة ديل بيحسّنوا <b>الخدمات</b>، والخدمات بتحسّن <b>صحة الناس</b>.","ولو استخدمناهم باستمرار، المؤسسة بتقوى، والخدمة بتبقى أحسن، والتحسّن في الصحة بيدوم."]},
+  ar:["ده أهم سلايد في المحاضرة، لأنه بيجمعها كلها في شكل واحد.","ممارسات <b>القيادة</b> أربعة: <b>Scan</b> (المسح)، <b>Focus</b> (التركيز)، <b>Align/Mobilize</b> (التوحيد والحشد)، <b>Inspire</b> (الإلهام).","وممارسات <b>الإدارة</b> أربعة: <b>Plan</b> (التخطيط)، <b>Organize</b> (التنظيم)، <b>Implement</b> (التنفيذ)، <b>Monitor and evaluate</b> (المتابعة والتقييم).","التمانية ديل بيحسّنوا <b>3 حاجات</b> جوه المؤسسة: بيئة العمل، وأنظمة الإدارة، والقدرة على التعامل مع التغيير.","والتلاتة ديل بيحسّنوا <b>الخدمات</b>، والخدمات بتحسّن <b>صحة الناس</b>.","ولو استخدمناهم باستمرار، المؤسسة بتقوى، والخدمة بتبقى أحسن، والتحسّن في الصحة بيدوم."]},
  {en:["Core component of a well-functioning organization: Work climate","- Climate is the arrangement of conditions related to staff motivation.","- A positive work climate promotes staff motivation.","\"Improving Work Climate to Strengthen Performance\": you will learn how you can create a positive work climate that boosts staff self-confidence and motivation."],
   ar:["أول مكوّن في المؤسسة الناجحة: <b>بيئة العمل (Work climate)</b>.","بيئة العمل هي الظروف المرتبطة بـ<b>تحفيز الموظفين</b>.","لو البيئة إيجابية، الموظفين بيتحفزوا أكتر، وثقتهم في نفسهم بتزيد."]},
  {en:["Management systems","Management systems are the structures, processes, and procedures that managers develop:","- to facilitate work","- to help staff to do their work","- to organize tasks and track progress in performing these tasks.","Your leading and managing practices can create these systems and encourage staff to commit themselves to using them. As your organization matures, you can improve these systems to strengthen the performance of your organization."],
@@ -1067,13 +1082,13 @@ const LECTURES = [
  {en:["Focusing","- Define a clear organization's mission and strategy","- Identify critical challenges","- Link goals with the overall organizational strategy","- Determine key priorities for action","- Create a common picture of desired results","Organizational outcome: Organization's work is directed by a well-defined mission, strategy, and priorities."],
   ar:["تاني ممارسة قيادة: <b>التركيز (Focusing)</b>.","بتعملي فيها: تحددي رسالة المؤسسة واستراتيجيتها بوضوح، وتعرفي التحديات المهمة، وتربطي الأهداف بالاستراتيجية، وتحددي الأولويات، وتعملي صورة مشتركة للنتايج الدايرنها.","<b>النتيجة</b>: شغل المؤسسة ماشي برسالة واستراتيجية وأولويات واضحة."]},
  {en:["Aligning / mobilizing","- Ensure congruence of values, mission, strategy, structure, systems, and daily actions","- Facilitate teamwork","- Link goals with rewards","Organizational outcome: Internal and external stakeholders understand and support the organization's goals and have mobilized resources to reach these goals.","- Align and mobilize stakeholders' and staff's time and energies as well as the material and financial resources to support organizational goals and priorities.","- Inspire your staff to be committed and to continuously learn how to adapt and do things better."],
-  ar:["تالت ممارسة قيادة: <b>التوحيد والحشد (Aligning/Mobilizing)</b>. ملاحظة الدكتورة: يعني <b>حشد أصحاب المصلحة لتخصيص الموارد</b>.","بتعملي فيها: تتأكدي إنو القيم والرسالة والاستراتيجية والهيكل والأنظمة والشغل اليومي كلهم ماشين في اتجاه واحد، وتسهّلي الشغل الجماعي، وتربطي الأهداف بالمكافآت.","<b>النتيجة</b>: أصحاب المصلحة من جوه المؤسسة ومن براها فاهمين أهدافها وداعمنها، وجمعوا الموارد عشان يحققوها.","وبتوجّهي وقت وطاقة الموظفين وأصحاب المصلحة، والموارد المادية والمالية، لأهداف المؤسسة.","ورابع ممارسة قيادة: <b>الإلهام (Inspire)</b>: تلهمي موظفينك يلتزموا، ويتعلموا باستمرار كيف يتكيفوا ويعملوا الحاجات أحسن."]},
+  ar:["تالت ممارسة قيادة: <b>التوحيد والحشد (Aligning/Mobilizing)</b>. ملاحظة الدكتورة: يعني <b>حشد أصحاب المصلحة لتخصيص الموارد</b>.","بتعملي فيها: تتأكدي إنه القيم والرسالة والاستراتيجية والهيكل والأنظمة والشغل اليومي كلهم ماشين في اتجاه واحد، وتسهّلي الشغل الجماعي، وتربطي الأهداف بالمكافآت.","<b>النتيجة</b>: أصحاب المصلحة من جوه المؤسسة ومن براها فاهمين أهدافها وداعمنها، وجمعوا الموارد عشان يحققوها.","وبتوجّهي وقت وطاقة الموظفين وأصحاب المصلحة، والموارد المادية والمالية، لأهداف المؤسسة.","ورابع ممارسة قيادة: <b>الإلهام (Inspire)</b>: تلهمي موظفينك يلتزموا، ويتعلموا باستمرار كيف يتكيفوا ويعملوا الحاجات أحسن."]},
  {en:["Planning","- Set short-term organizational goals and performance objectives","- Develop multi-year and annual plans","- Allocate adequate resources (money, people, and materials)","- Anticipate and reduce risks"],
-  ar:["أول ممارسة إدارة: <b>التخطيط (Planning)</b>.","بتعملي فيهو: تحددي أهداف قصيرة المدى وأهداف للأداء، وتعملي خطط لسنين قدام وخطط سنوية، وتوزعي موارد كافية (قروش وناس ومواد)، وتتوقعي المخاطر وتقلليها."]},
+  ar:["أول ممارسة إدارة: <b>التخطيط (Planning)</b>.","بتعملي فيه: تحددي أهداف قصيرة المدى وأهداف للأداء، وتعملي خطط لسنين قدام وخطط سنوية، وتوزعي موارد كافية (قروش وناس ومواد)، وتتوقعي المخاطر وتقلليها."]},
  {en:["Implementing","- Integrate systems and coordinate work flow","- Coordinate activities with other programs and sectors","- Adjust plans and resources as circumstances change","Organizational outcome: Activities are carried out efficiently, effectively, and quickly."],
-  ar:["ممارسة إدارة: <b>التنفيذ (Implementing)</b>.","بتعملي فيهو: تربطي الأنظمة ببعض وتنسقي سير الشغل، وتنسقي مع برامج وقطاعات تانية، وتعدّلي الخطط والموارد لما الظروف تتغير.","<b>النتيجة</b>: الأنشطة بتتعمل بكفاءة (efficiently)، وبفعالية (effectively)، وبسرعة."]},
+  ar:["ممارسة إدارة: <b>التنفيذ (Implementing)</b>.","بتعملي فيه: تربطي الأنظمة ببعض وتنسقي سير الشغل، وتنسقي مع برامج وقطاعات تانية، وتعدّلي الخطط والموارد لما الظروف تتغير.","<b>النتيجة</b>: الأنشطة بتتعمل بكفاءة (efficiently)، وبفعالية (effectively)، وبسرعة."]},
  {en:["Monitoring and evaluating","- Monitor and reflect on progress against plans","- Provide feedback","- Identify needed changes","- Improve work processes, procedures, and tools","Organizational outcome: Organization continuously updates information about the status of achievements and results, and applies ongoing learning and knowledge."],
-  ar:["آخر ممارسة إدارة: <b>المتابعة والتقييم (Monitoring and evaluating)</b>.","بتعملي فيها: تتابعي التقدم وتقارنيهو بالخطة، وتدّي feedback، وتعرفي شنو المحتاج يتغير، وتحسّني طرق الشغل والإجراءات والأدوات.","<b>النتيجة</b>: المؤسسة دايماً بتحدّث معلوماتها عن الإنجازات والنتايج، وبتستفيد من التعلم المستمر."]}
+  ar:["آخر ممارسة إدارة: <b>المتابعة والتقييم (Monitoring and evaluating)</b>.","بتعملي فيها: تتابعي التقدم وتقارني بينه وبين الخطة، وتدّي feedback، وتعرفي شنو المحتاج يتغير، وتحسّني طرق الشغل والإجراءات والأدوات.","<b>النتيجة</b>: المؤسسة دايماً بتحدّث معلوماتها عن الإنجازات والنتايج، وبتستفيد من التعلم المستمر."]}
  ],
  defs:[
   {t:"Leadership (Kotter)", en:"Leadership produces movement: it is effective if it moves people to a place in which both they and those who depend upon them are genuinely better off, without trampling on the rights of others.", ar:"القيادة بتنتج حركة: بتنقل الناس لمكان أحسن ليهم وللبيعتمدوا عليهم، من غير ما تدوس على حقوق زول."},
@@ -1229,15 +1244,15 @@ const EXPLAIN = [
   "تصوير العملاء التانيين خرق للسرية وما مسموح أبداً.",
   "في السلوك العدواني: خلي نفسك بين العميل والباب، عشان تقدري تطلعي لو الوضع اتطور.",
   null,
-  "غلط. ما في زول يقعد براهو في العيادة مع عميل، مهما كان الموعد قصير.",
+  "غلط. ما في زول يقعد براه في العيادة مع عميل، مهما كان الموعد قصير.",
   "السياسات (Policies) بتدي إرشادات واضحة عشان الكل يفهم القواعد والمتوقع منه.",
   "الهدف من السياسات والإجراءات توصيل النتائج المطلوبة من المؤسسة للموظفين.",
   "وظيفة مدير المكتب دعم إداري بس، ما فيها إرشاد ولا إشراف.",
-  "مدير المكتب ما بيدي معلومات. بيقول للعميل إنو المرشد بيتصل عليه.",
+  "مدير المكتب ما بيدي معلومات. بيقول للعميل إنه المرشد بيتصل عليه.",
   "أي حادثة بيتعامل معاها المرشد المسؤول ومشرفه المباشر بس.",
   "أي تغيير في ساعات العمل لازم المشرف الأكاديمي يوافق عليه مقدماً.",
   "سياسة رعاية الأطفال هدفها سلامة العملاء والموظفين.",
-  "ساعات العمل الثابتة بتضمن إنو الناس والجهات يقدروا يوصلوا لخدمات العيادة.",
+  "ساعات العمل الثابتة بتضمن إنه الناس والجهات يقدروا يوصلوا لخدمات العيادة.",
   "مدير المكتب بيتبع إجراءات الفرز والاستقبال لما يتصل عميل جديد.",
   "تنظيم جدول المناوبات الطارئة من مهام مدير المكتب، أما الباقي فممنوع عليه."
  ],
@@ -1257,7 +1272,7 @@ const EXPLAIN = [
   "شيل المعلومات المعرّفة من السجلات جزء من مبدأ الخصوصية.",
   "لو حصل للمشاركين رد فعل سلبي، وقّفي جمع البيانات وراجعي الطريقة.",
   "الموافقة المستنيرة مطلوبة كمان لاستخدام صور أو فيديو المشاركين.",
-  "قبل التفويض، اتأكدي إنو الشخص كفء حسب تعليمه أو تدريبه أو خبرته.",
+  "قبل التفويض، اتأكدي إنه الشخص كفء حسب تعليمه أو تدريبه أو خبرته.",
   "الطرف التالت جهة بتطلب الخدمة لزول تاني، زي معلم أو جهة عمل."
  ],
  [], [], [], // lectures 5-7 in data order have their extra questions/explanations inline
@@ -1268,7 +1283,7 @@ const EXPLAIN = [
   "المدير بيركز على الاستقرار والإنتاجية والشغل اليومي، والقائد بيركز على التجديد والمدى البعيد.",
   "دي بيئة العمل (Work climate): الظروف المرتبطة بتحفيز الموظفين.",
   null,
-  "Kotter هو البقول إنو القيادة الكويسة بتنقل الناس لمكان أحسن من غير ما تدوس على حقوق زول.",
+  "Kotter هو البقول إنه القيادة الكويسة بتنقل الناس لمكان أحسن من غير ما تدوس على حقوق زول.",
   "عند Kotter: التخطيط والميزانية، والتنظيم والتوظيف، والرقابة وحل المشاكل، كلها عمليات <b>إدارة</b>.",
   "القائد بيركز على التجديد والمعنى والمدى البعيد.",
   "القيادة بتتعلّم: بتواجهي تحديات، وبتلقي feedback ودعم.",
@@ -1491,7 +1506,7 @@ const MSG_DAILY = [
   "لما تفكري تستسلمي، اتذكري ليه بديتي؟!",
   "الناجحات يحققن الأهداف، والفاشلات يختلقن الأعذار.",
   "توت توت توت، شدي حيلك يا كتكوتة 🐥",
-  "انتي قادرة تصلي لاي مكان دايرا تصلي ليهو انتي بس محتاجه تركزي 💜",
+  "انتي قادرة تصلي لاي مكان دايرا تصلي ليه انتي بس محتاجه تركزي 💜",
   "يوماً ما ستقولين لم يكن الأمر سهلا لكنني فعلتها.",
   "صاحبة الهمة لا تتوقف حتى تتم المهمة.",
   "لن تنالي الراحة بالراحة.",
@@ -1619,15 +1634,15 @@ const EXTRAS = [
  tips:{
   0:`<b>الفكرة ببساطة:</b> الـ Administration بتقرر <b>شنو</b> نعمل، والـ Management بتقرر <b>كيف</b> ننفّذه.`,
   2:`<b>مثال من الواقع:</b> وزارة الصحة قررت تفتح عيادة صحة نفسية في كل ولاية، وتكون الخدمة مجانية للنازحين. ده <b>Administration</b>: قرار كبير وسياسة عامة.`,
-  4:`<b>مثال من الواقع:</b> مديرة العيادة بتوزع شفتات الأخصائيات، وتتابع الأدوية والميزانية، وتتأكد إنو المريض ما ينتظر كتير. ده <b>Management</b>: شغل يومي وتنفيذ.<br><b>ليه مهم ليك؟</b> لأنك حتشتغلي جوه مؤسسة، ولمن تفهمي منو بيقرر ومنو بينفّذ، بتعرفي توصلي اقتراحك للشخص الصاح.`,
-  5:`<b>مثال:</b> العيادة متوقعة زيادة في حالات الصدمة بعد موجة نزوح جديدة. فبتخطط من بدري: كم أخصائية محتاجين؟ كم جلسة في الأسبوع؟ دي هي Planning: تتوقعي المستقبل وتجهزي ليهو.`,
-  6:`<b>مثال:</b> العيادة قسّمت الشغل: قسم استقبال، وقسم جلسات فردية، وقسم جلسات جماعية، وكل قسم ليهو مسؤولة عندها صلاحية. ده Organizing.`,
+  4:`<b>مثال من الواقع:</b> مديرة العيادة بتوزع شفتات الأخصائيات، وتتابع الأدوية والميزانية، وتتأكد إنه المريض ما ينتظر كتير. ده <b>Management</b>: شغل يومي وتنفيذ.<br><b>ليه مهم ليك؟</b> لأنك حتشتغلي جوه مؤسسة، ولمن تفهمي مين بيقرر ومين بينفّذ، بتعرفي توصلي اقتراحك للشخص الصاح.`,
+  5:`<b>مثال:</b> العيادة متوقعة زيادة في حالات الصدمة بعد موجة نزوح جديدة. فبتخطط من بدري: كم أخصائية محتاجين؟ كم جلسة في الأسبوع؟ دي هي Planning: تتوقعي المستقبل وتجهزي ليه.`,
+  6:`<b>مثال:</b> العيادة قسّمت الشغل: قسم استقبال، وقسم جلسات فردية، وقسم جلسات جماعية، وكل قسم ليه مسؤولة عندها صلاحية. ده Organizing.`,
   8:`عناصر الـ Directing تلاتة: Motivation (التحفيز)، وCommunication (التواصل)، وLeadership (القيادة).`,
-  9:`<b>طريقة حفظ:</b> خطوات الـ Controlling: <b>معيار ← قياس ← تصحيح</b> (Standards ← Measure ← Correct).<br><b>مثال:</b> المعيار إنو المريض ما ينتظر أكتر من أسبوع لموعدو. قسنا ولقينا الانتظار أسبوعين، فصحّحنا وزدنا المواعيد.`
+  9:`<b>طريقة حفظ:</b> خطوات الـ Controlling: <b>معيار ← قياس ← تصحيح</b> (Standards ← Measure ← Correct).<br><b>مثال:</b> المعيار إنه المريض ما ينتظر أكتر من أسبوع لموعده. قسنا ولقينا الانتظار أسبوعين، فصحّحنا وزدنا المواعيد.`
  },
  tables:[{"title": "Administration vs Management", "head": ["", "Administration (الإدارة العليا)", "Management (الإدارة التنفيذية)"], "rows": [["Question (السؤال)", "What? (شنو؟)", "How? (كيف؟)"], ["Type (النوع)", "Determinative (تحديدية)", "Executive (تنفيذية)"], ["Level (المستوى)", "Top level (عليا)", "Middle &amp; operational (وسطى وتشغيلية)"], ["Focus (الشغل)", "Policies &amp; objectives (سياسات وأهداف)", "Day-to-day coordination (تنسيق وتنفيذ يومي)"]]}],
  lists:[{title:"وظائف الـ Management السبعة", items:["Planning","Organizing","Staffing","Directing","Controlling","Communication","Decision-making"]}],
- summary:["الـ Administration بتحدد الهدف العام والسياسات والأهداف الكبيرة.","الـ Management بتنفّذ وبتنسّق الشغل اليومي، وهي علم وفن ومهنة.","للـ Management سبع وظائف، وهي القائمة الفوق.","الـ Staffing اسمه التاني Human Resource Management، وخطواتو خمسة.","الـ Directing عناصرو تلاتة: Motivation, Communication, Leadership.","الـ Controlling يعني: معيار، بعدو قياس، بعدو تصحيح، وهو مسؤولية كل مدير."]
+ summary:["الـ Administration بتحدد الهدف العام والسياسات والأهداف الكبيرة.","الـ Management بتنفّذ وبتنسّق الشغل اليومي، وهي علم وفن ومهنة.","للـ Management سبع وظائف، وهي القائمة الفوق.","الـ Staffing اسمه التاني Human Resource Management، وخطواته خمسة.","الـ Directing عناصره تلاتة: Motivation, Communication, Leadership.","الـ Controlling يعني: معيار، بعده قياس، بعده تصحيح، وهو مسؤولية كل مدير."]
 },
 { // Lecture 2
  tips:{
@@ -1644,7 +1659,7 @@ const EXTRAS = [
 },
 { // Lecture 3
  tips:{
-  1:`<b>الفكرة ببساطة:</b> الـ Policy بتقول ليك <b>شنو القاعدة</b>، والـ Procedure بتقول ليك <b>كيف تطبقيها خطوة بخطوة</b>.<br><b>مثال:</b> Policy: "ممنوع التصوير جوه العيادة". Procedure: "1. نبلّغ العميل أول ما يجي. 2. لو صوّر، نوضح ليهو إنو ده خرق للسرية."`,
+  1:`<b>الفكرة ببساطة:</b> الـ Policy بتقول ليك <b>شنو القاعدة</b>، والـ Procedure بتقول ليك <b>كيف تطبقيها خطوة بخطوة</b>.<br><b>مثال:</b> Policy: "ممنوع التصوير جوه العيادة". Procedure: "1. نبلّغ العميل أول ما يجي. 2. لو صوّر، نوضح ليه إنه ده خرق للسرية."`,
   3:`<b>انتبهي:</b> مديرة مكتب العيادة شغلها <b>إداري بس</b>: تلفونات، ومواعيد، وملفات، وبريد. ما عندها أي دور في الإرشاد أو الإشراف.`,
   4:`<b>طريقة حفظ:</b> مديرة المكتب <b>ما</b> بتعمل إرشاد، و<b>ما</b> بتوزع العملاء على المرشدين، و<b>ما</b> بتحل مشاكل العملاء، و<b>ما</b> بتطلع على الجلسات ولا الملفات.<br><b>ليه؟</b> عشان سرية العميل.`,
   5:`<b>ركّزي:</b> كل سياسة في المحاضرة دي ليها نفس الشكل: <b>Policy (السياسة) ← Purpose (الغرض) ← Procedure (الإجراء)</b>. لو جاك سؤال عن سياسة، رتّبي إجابتك بالشكل ده.`,
@@ -1652,7 +1667,7 @@ const EXTRAS = [
  },
  tables:[{"title": "Policy vs Procedure", "head": ["", "Policy (السياسة)", "Procedure (الإجراء)"], "rows": [["Answers (بتجاوب على)", "What is the rule? (شنو القاعدة؟)", "How to apply it? (كيف نطبقها؟)"], ["Form (الشكل)", "General guideline (توجيه عام)", "Step-by-step (خطوات مرقّمة)"], ["Aim (الهدف)", "Clarify expectations (توضيح المسموح والممنوع)", "Consistency (توحيد طريقة الشغل)"]]}],
  memo:[`السياسات الخمسة في المحاضرة: ساعات العمل · رعاية الأطفال · التلفون · السلوك العدواني · حدود مديرة المكتب.`],
- summary:["الـ Policy قاعدة عامة بتوضح المتوقع، والـ Procedure خطوات محددة للتطبيق.","السياسات بتوضح المقبول والمرفوض، وبتساعد في إدارة الموظفين.","مديرة مكتب العيادة شغلها إداري بس، وما ليها علاقة بالإرشاد ولا بملفات العملاء.","ما في زول يقعد براهو في العيادة مع عميل.","مع العميل العدواني: سلامتك أولاً، وdo not be a hero."]
+ summary:["الـ Policy قاعدة عامة بتوضح المتوقع، والـ Procedure خطوات محددة للتطبيق.","السياسات بتوضح المقبول والمرفوض، وبتساعد في إدارة الموظفين.","مديرة مكتب العيادة شغلها إداري بس، وما ليها علاقة بالإرشاد ولا بملفات العملاء.","ما في زول يقعد براه في العيادة مع عميل.","مع العميل العدواني: سلامتك أولاً، وdo not be a hero."]
 },
 { // Lecture 4
  tips:{
@@ -1665,13 +1680,13 @@ const EXTRAS = [
  },
  tables:[{"title": "Meaning of the five principles (معنى المبادئ الخمسة)", "head": ["Principle (المبدأ)", "Meaning (المعنى)"], "rows": [["Beneficence &amp; Nonmaleficence (فعل الخير وعدم الأذى)", "Benefit others and do no harm (أفيدي وما تأذي)"], ["Fidelity &amp; Responsibility (الأمانة والمسؤولية)", "Build trust and own your work (ابني الثقة وتحمّلي مسؤولية شغلك)"], ["Integrity (النزاهة)", "Accuracy and honesty (الصدق والدقة، بلا غش ولا تزوير)"], ["Justice (العدالة)", "Equal quality of service for all (نفس جودة الخدمة للكل)"], ["Respect for Rights &amp; Dignity (احترام الحقوق والكرامة)", "Privacy, confidentiality and self-determination (الخصوصية والسرية وحق الاختيار)"]]}],
  lists:[{title:"المبادئ العامة الخمسة", items:["Beneficence & Nonmaleficence","Fidelity & Responsibility","Integrity","Justice","Respect for People's Rights & Dignity"]},{title:"مبادئ جمع البيانات السبعة", items:["Do No Harm","Privacy","Confidentiality","Informed Consent","Voluntary Participation","Act Professionally","Right to Service"]}],
- summary:["الأخلاقيات بتبني الثقة بين المرشدة والعميل، وبتخلي مصلحة العميل أولاً.","المبادئ العامة خمسة، وهي القائمة الفوق.","الـ Competence يعني ما تشتغلي برّا حدود تدريبك إلا في الطوارئ، وتحوّلي لمختصة لمن تحتاجي.","جمع البيانات ليهو سبعة مبادئ، أهمها: ما تأذي، والسرية، والموافقة المستنيرة، والمشاركة الطوعية.","مع الطرف التالت وضّحي الدور والاستخدام وحدود السرية، وسجّلي كل شي."]
+ summary:["الأخلاقيات بتبني الثقة بين المرشدة والعميل، وبتخلي مصلحة العميل أولاً.","المبادئ العامة خمسة، وهي القائمة الفوق.","الـ Competence يعني ما تشتغلي برّا حدود تدريبك إلا في الطوارئ، وتحوّلي لمختصة لمن تحتاجي.","جمع البيانات ليه سبعة مبادئ، أهمها: ما تأذي، والسرية، والموافقة المستنيرة، والمشاركة الطوعية.","مع الطرف التالت وضّحي الدور والاستخدام وحدود السرية، وسجّلي كل شي."]
 },
 { // Lecture: Professional values & ethics (ACA)
  tips:{
-  1:`<b>مثال على معضلة أخلاقية:</b> عميلة قالت ليك سر، وإنتي حاسة إنو في خطر عليها. تكسري السرية ولا لا؟ هنا ما بتقرري براك، بتستشيري مشرفتك وترجعي للميثاق.`,
+  1:`<b>مثال على معضلة أخلاقية:</b> عميلة قالت ليك سر، وإنتي حاسة إنه في خطر عليها. تكسري السرية ولا لا؟ هنا ما بتقرري براك، بتستشيري مشرفتك وترجعي للميثاق.`,
   4:`<b>انتبهي:</b> السرية ليها حدود. من أول جلسة قولي للعميل: "كلامك سري، إلا لو في خطر عليك أو على زول تاني".`,
-  7:`<b>الفرق بالمثال:</b> ميزان بيوري وزنك صاح، ده صدق. وكل مرة تقيفي عليهو بيوري نفس الرقم، ده ثبات.`,
+  7:`<b>الفرق بالمثال:</b> ميزان بيوري وزنك صاح، ده صدق. وكل مرة تقيفي عليه بيوري نفس الرقم، ده ثبات.`,
   8:`<b>مثال من السودان:</b> عميلة نازحة لغتها الأم ما عربي. ما تعتمدي على ولدها الصغير يترجم، جيبي مترجم مؤهل.`,
   14:`<b>مثال على العلاقة المتعددة:</b> تعالجي بت خالتك، أو جارتك البتأجري منها البيت. ده بيأثر على موضوعيتك، فالأحسن تحوّليها لزميلة.`,
   16:`<b>مثال:</b> لو نزلتي بوست توعية عن القلق في إنستغرام، ما تقولي للناس "أنا معالجتك"، ولا تشخّصي زول في الكومنتات.`
@@ -1684,7 +1699,7 @@ const EXTRAS = [
 { // Lecture: Crisis management
  tips:{
   0:`<b>مثال:</b> ست فقدت بيتها في الحرب ونزحت، وبقت ما بتنوم ولا بتاكل، وبتقول "ما قادرة أكمل". ضغوط برّاها أكبر من قدرتها على التحمّل، وده بداية أزمة نفسية.`,
-  2:`<b>ليه "الأزمة بتختلف من زول لزول"؟</b> فقدان الشغل ممكن يكون أزمة لزول هو العائل الوحيد لأسرته، وما يكون أزمة لزول تاني عنده دعم. عشان كده كل شخص ليهو خطة خاصة.`,
+  2:`<b>ليه "الأزمة بتختلف من زول لزول"؟</b> فقدان الشغل ممكن يكون أزمة لزول هو العائل الوحيد لأسرته، وما يكون أزمة لزول تاني عنده دعم. عشان كده كل شخص ليه خطة خاصة.`,
   3:`<b>الفكرة:</b> زي الدفاع المدني، بيتدربوا ويجهزوا معداتهم قبل الحريق، مش وقته.`,
   4:`<b>مثال على التهدئة:</b> اتكلمي بصوت هادي، واقعدي في مستوى الشخص، وادّيه مساحة، وما تجادليه، واسمعيه.`,
   6:`<b>ليه الـ Debrief مهم؟</b> بعد الحادثة الفريق بيقعد يراجع: شنو اشتغل كويس؟ شنو كان ممكن نعمله أحسن؟ وكمان بيدعم الموظفين نفسياً لأن الحوادث بتأثر فيهم.`,
@@ -1693,13 +1708,13 @@ const EXTRAS = [
  tables:[{"title":"The 4 key elements (العناصر الأربعة)","head":["Element (العنصر)","What we do (بنعمل شنو)"],"rows":[["Assessment (التقييم)","Risk, warning signs, triggers, protective factors (الخطر، العلامات، المحفزات، عوامل الحماية)"],["Planning (التخطيط)","Individual crisis plan, emergency contacts, out-of-hours (خطة خاصة، أرقام طوارئ، برّا الدوام)"],["Intervention (التدخل)","De-escalation, active listening, calm, medication if needed (تهدئة، استماع، هدوء، دواء لو محتاج)"],["Follow-up &amp; Recovery (المتابعة والتعافي)","Ongoing support, referrals, monitoring (دعم مستمر، تحويل، متابعة)"]]}],
  lists:[{title:"أماكن خدمات التثبيت الأربعة", items:["Emergency departments","Crisis observation units (24–48 hours)","Community crisis centres","Mobile crisis teams"]},{title:"صفات خدمة التثبيت السبعة", items:["24-hour direct access","Rapid response","Multidisciplinary working","Medication and clinical interventions","Psychological and resilience-building support","Family and carer support","Practical and social support"]}],
  memo:[`العناصر الأربعة بالترتيب: <b>A-P-I-F</b>. قيّمي (Assess)، خططي (Plan)، اتدخلي (Intervene)، تابعي (Follow-up).`,`وحدات الملاحظة: <b>24–48</b> ساعة، يعني يوم أو يومين.`],
- summary:["الأزمة النفسية لما الضغوط تكون أكبر من قدرة الشخص على التحمّل، والخطر يزيد.","حدود الأزمة بتختلف من شخص لشخص، فكل شخص ليهو خطة.","إدارة الأزمة بتبدأ قبل الأزمة، بالاستعداد.","العناصر الأربعة: Assessment، Planning، Intervention، Follow-up and Recovery.","الموظفين محتاجين بروتوكولات وتدريب وإشراف ودعم وجلسات مراجعة.","خدمات التثبيت سريعة وقصيرة ومكثفة، وبتمنع دخول المستشفى بدون داعي."]
+ summary:["الأزمة النفسية لما الضغوط تكون أكبر من قدرة الشخص على التحمّل، والخطر يزيد.","حدود الأزمة بتختلف من شخص لشخص، فكل شخص ليه خطة.","إدارة الأزمة بتبدأ قبل الأزمة، بالاستعداد.","العناصر الأربعة: Assessment، Planning، Intervention، Follow-up and Recovery.","الموظفين محتاجين بروتوكولات وتدريب وإشراف ودعم وجلسات مراجعة.","خدمات التثبيت سريعة وقصيرة ومكثفة، وبتمنع دخول المستشفى بدون داعي."]
 },
 { // Lecture: Supervision guidelines
  tips:{
   0:`<b>مثال:</b> إنتي بعد التخرج حتشتغلي في عيادة، وحيكون عندك مشرفة بتقعدي معاها كل أسبوع تراجعي حالاتك. ده الإشراف.`,
   2:`<b>ليه "بيئة آمنة"؟</b> عشان تقدري تقولي "أنا غلطت في الجلسة دي" من غير ما تخافي. لو خفتي، ما حتتعلمي.`,
-  3:`<b>الفكرة:</b> حتى المشرفة ما بتشتغل براها. هي كمان عندها زول بتراجع معاهو شغلها.`,
+  3:`<b>الفكرة:</b> حتى المشرفة ما بتشتغل براها. هي كمان عندها زول بتراجع معاه شغلها.`,
   8:`<b>مثال:</b> بعد 3 شهور، إنتي ومشرفتك بتقعدوا تشوفوا: الأهداف اتحققت؟ المواعيد مناسبة؟ والأحسن ما تستني المراجعة لو في حاجة مضايقاك، قوليها طوالي.`,
   9:`<b>انتبهي للفرق:</b> الطلب من المدير <b>شفهي</b>، لكن الاتفاق نفسه <b>مكتوب</b>.`,
   12:`<b>حساب سريع:</b> لو قابلتي 16 ساعة مع عملاء، محتاجة ساعتين إشراف فردي على الأقل، حتى لو بتحضري إشراف جماعي.`
@@ -1707,7 +1722,7 @@ const EXTRAS = [
  tables:[{"title":"One to one vs Group (فردي وجماعي)","head":["","One to one (فردي)","Group (جماعي)"],"rows":[["Number (العدد)","1 supervisee","2 to 6 supervisees"],["Methods (الطرق)","Sit in, window/video, case-notes or tape","Supervisor responsible for all members"],["Rule (القاعدة)","—","1 h individual supervision per 8 client contact hours"]]}],
  lists:[{title:"خطوات بداية الإشراف", items:["Verbal request to line managers","Formal written agreement (copy to personnel file)","Set short, medium and long-term goals","Arrange meetings (face-to-face, telephone, video)","Review after three months"]}],
  memo:[`أرقام المحاضرة: <b>2</b> سنين خبرة للمشرفة، والمراجعة بعد <b>3</b> شهور، و<b>6</b> أكبر عدد في المجموعة، وساعة لكل <b>8</b> ساعات. يعني <b>2-3-6-8</b>.`],
- summary:["الإشراف اتفاق رسمي، والمتدربة بتناقش فيهو شغلها بانتظام.","أهدافه: بيئة آمنة وسرية، وخدمة أحسن للمرضى، ووعي ذاتي.","المشرفة محتاجة سنتين خبرة، وعندها هي كمان مشرف على إشرافها.","الطلب من المدير شفهي، والاتفاق مكتوب ونسخته في ملف الموظفة.","الإشراف بيتراجع بعد 3 شهور، والعلاقة مهنية دائماً.","الإشراف فردي أو جماعي، والمجموعة أقصاها 6."]
+ summary:["الإشراف اتفاق رسمي، والمتدربة بتناقش فيه شغلها بانتظام.","أهدافه: بيئة آمنة وسرية، وخدمة أحسن للمرضى، ووعي ذاتي.","المشرفة محتاجة سنتين خبرة، وعندها هي كمان مشرف على إشرافها.","الطلب من المدير شفهي، والاتفاق مكتوب ونسخته في ملف الموظفة.","الإشراف بيتراجع بعد 3 شهور، والعلاقة مهنية دائماً.","الإشراف فردي أو جماعي، والمجموعة أقصاها 6."]
 },
 { // Lecture 8: Managing and leading change
  tips:{
@@ -1738,7 +1753,7 @@ const CLINIC_INTRO = {
  1: "<b>عيادة السلام</b> عيادة صحة نفسية صغيرة بتخدم الناس، وكتير منهم نازحين. فيها إدارة بتاخد القرارات الكبيرة، ومديرة بتدير الشغل اليومي، وأخصائيات بيقدموا الجلسات. في المحاضرة دي حنشوف كيف العيادة بتخطط وبتنظم وبتوظف وبتتابع شغلها.",
  2: "<b>عيادة السلام</b> عيادة صحة نفسية صغيرة جوه النظام الصحي في السودان. في المحاضرة دي حنشوف القوانين والسياسات البتشتغل تحتها العيادة، وليه ناس كتار بيمشوا للمعالجين الشعبيين قبل ما يجوا ليها.",
  3: "<b>عيادة السلام</b> عندها <b>مديرة مكتب</b> بترد على التلفونات وبتعمل المواعيد، وأخصائيات بيقدموا الجلسات. في المحاضرة دي حنشوف القواعد المكتوبة البتنظم شغلهم، وكيف بيتعاملوا مع المواقف الصعبة.",
- 4: "في <b>عيادة السلام</b> الأخصائيات بيتعاملوا مع عملاء جداد كل يوم. في المحاضرة دي حنشوف القيم المهنية، وحقوق العميل، والحاجات الأخصائية لازم تشرحها ليهو من أول جلسة.",
+ 4: "في <b>عيادة السلام</b> الأخصائيات بيتعاملوا مع عملاء جداد كل يوم. في المحاضرة دي حنشوف القيم المهنية، وحقوق العميل، والحاجات الأخصائية لازم تشرحها ليه من أول جلسة.",
  5: "<b>عيادة السلام</b> بتقدم جلسات للعملاء، وكمان عاملة بحث مع النازحات. في المحاضرة دي حنشوف المبادئ الأخلاقية البتلتزم بيها الأخصائيات في الحالتين.",
  6: "<b>هبة</b> أخصائية جديدة لسه بادية شغلها في <b>عيادة السلام</b>، وعندها <b>مشرفة</b> بتراجع معاها حالاتها. في المحاضرة دي حنمشي مع هبة ونشوف الإشراف الإكلينيكي بيتعمل كيف.",
  7: "<b>آمنة</b> عميلة في <b>عيادة السلام</b>. نزحت وفقدت بيتها في الحرب، وبقت في أزمة نفسية. في المحاضرة دي حنمشي مع آمنة ونشوف العيادة اتعاملت مع أزمتها كيف.",
@@ -1747,39 +1762,39 @@ const CLINIC_INTRO = {
 const CK = "<b>🏥 في العيادة:</b> ";
 const CLINIC_TIPS = {
  1: {
-  2: CK + "إدارة عيادة السلام قررت إنو العيادة تقدّم جلسات مجانية للنازحين، وتفتح فرع في ولاية تانية. ده <b>Administration</b>: قرار كبير وسياسة عامة.",
-  4: CK + "مديرة العيادة بتوزع شفتات الأخصائيات، وتتابع الأدوية والميزانية، وتتأكد إنو العميل ما ينتظر كتير. ده <b>Management</b>: شغل يومي وتنفيذ.<br><b>ليه مهم ليك؟</b> لأنك حتشتغلي جوه مؤسسة، ولمن تفهمي منو بيقرر ومنو بينفّذ، بتعرفي توصلي اقتراحك للشخص الصاح.",
-  5: CK + "متوقعين زيادة في حالات الصدمة بعد موجة نزوح جديدة. فالعيادة بتخطط من بدري: كم أخصائية محتاجين؟ كم جلسة في الأسبوع؟ دي هي <b>Planning</b>: تتوقعي المستقبل وتجهزي ليهو.",
-  6: CK + "الشغل اتقسّم: استقبال، وجلسات فردية، وجلسات جماعية، وكل قسم ليهو مسؤولة عندها صلاحية. ده <b>Organizing</b>.",
+  2: CK + "إدارة عيادة السلام قررت إنه العيادة تقدّم جلسات مجانية للنازحين، وتفتح فرع في ولاية تانية. ده <b>Administration</b>: قرار كبير وسياسة عامة.",
+  4: CK + "مديرة العيادة بتوزع شفتات الأخصائيات، وتتابع الأدوية والميزانية، وتتأكد إنه العميل ما ينتظر كتير. ده <b>Management</b>: شغل يومي وتنفيذ.<br><b>ليه مهم ليك؟</b> لأنك حتشتغلي جوه مؤسسة، ولمن تفهمي مين بيقرر ومين بينفّذ، بتعرفي توصلي اقتراحك للشخص الصاح.",
+  5: CK + "متوقعين زيادة في حالات الصدمة بعد موجة نزوح جديدة. فالعيادة بتخطط من بدري: كم أخصائية محتاجين؟ كم جلسة في الأسبوع؟ دي هي <b>Planning</b>: تتوقعي المستقبل وتجهزي ليه.",
+  6: CK + "الشغل اتقسّم: استقبال، وجلسات فردية، وجلسات جماعية، وكل قسم ليه مسؤولة عندها صلاحية. ده <b>Organizing</b>.",
   7: CK + "العيادة محتاجة أخصائية جديدة لحالات الصدمة. بتحدد الوظيفة، وتختار الأنسب بالمقابلات، وتدرّبها، وتقيّمها بعد فترة. دي خطوات <b>Staffing</b>.",
-  9: "<b>طريقة حفظ:</b> خطوات الـ Controlling: <b>معيار ← قياس ← تصحيح</b> (Standards ← Measure ← Correct).<br>" + CK + "المعيار إنو العميل ما ينتظر أكتر من أسبوع لموعدو. قاسوا ولقوا الانتظار أسبوعين، فصحّحوا وزادوا المواعيد.",
+  9: "<b>طريقة حفظ:</b> خطوات الـ Controlling: <b>معيار ← قياس ← تصحيح</b> (Standards ← Measure ← Correct).<br>" + CK + "المعيار إنه العميل ما ينتظر أكتر من أسبوع لموعده. قاسوا ولقوا الانتظار أسبوعين، فصحّحوا وزادوا المواعيد.",
   10: CK + "اجتماع الفريق الأسبوعي هو <b>Communication</b>: كل أخصائية بتقول الحاصل معاها. ولمن الانتظار طوّل، المديرة حدّدت المشكلة، ودرست الحلول، واختارت تزيد المواعيد. ده <b>Decision-making</b>."
  },
  2: {
   2: "<b>ليه مهم؟</b> الخدمات متركزة في العاصمة وما في كوادر كفاية.<br>" + CK + "عشان كده عيادة زي عيادة السلام بيجيها ناس من ولايات بعيدة، وناس كتار تانيين بيمشوا للمعالجين الشعبيين والدينيين لأنهم أقرب ليهم.",
-  3: "<b>الفكرة:</b> بدل ما نحارب المعالجين الشعبيين، بنفتح حوار معاهم ونتعاون.<br>" + CK + "عميلة قالت إنها مشت لشيخ قبل ما تجي. الأخصائية ما بتستهزأ بكلامها، بتسمعها، وبتشرح ليها إنو العلاج النفسي ممكن يمشي جنب جنب مع قناعاتها.",
+  3: "<b>الفكرة:</b> بدل ما نحارب المعالجين الشعبيين، بنفتح حوار معاهم ونتعاون.<br>" + CK + "عميلة قالت إنها مشت لشيخ قبل ما تجي. الأخصائية ما بتستهزأ بكلامها، بتسمعها، وبتشرح ليها إنه العلاج النفسي ممكن يمشي جنب جنب مع قناعاتها.",
   6: CK + "المحلية البتتبع ليها العيادة هي البتنظم جمع النفايات وتراقب مياه الشرب عشان تمنع الكوليرا، أو بتعمل حملة توعية عن الملاريا. يعني ده المستوى الأقرب للناس."
  },
  3: {
-  1: "<b>الفكرة ببساطة:</b> الـ Policy بتقول ليك <b>شنو القاعدة</b>، والـ Procedure بتقول ليك <b>كيف تطبقيها خطوة بخطوة</b>.<br>" + CK + "Policy: \"ممنوع التصوير جوه العيادة\". Procedure: \"1. نبلّغ العميل أول ما يجي. 2. لو صوّر، نوضح ليهو إنو ده خرق للسرية.\"",
+  1: "<b>الفكرة ببساطة:</b> الـ Policy بتقول ليك <b>شنو القاعدة</b>، والـ Procedure بتقول ليك <b>كيف تطبقيها خطوة بخطوة</b>.<br>" + CK + "Policy: \"ممنوع التصوير جوه العيادة\". Procedure: \"1. نبلّغ العميل أول ما يجي. 2. لو صوّر، نوضح ليه إنه ده خرق للسرية.\"",
   4: "<b>طريقة حفظ:</b> مديرة المكتب <b>ما</b> بتعمل إرشاد، و<b>ما</b> بتوزع العملاء على المرشدين، و<b>ما</b> بتحل مشاكل العملاء، و<b>ما</b> بتطلع على الجلسات ولا الملفات.<br>" + CK + "عميلة اتصلت تسأل عن أخصائيتها. المديرة ما بتدّيها أي معلومة، بتقول ليها: \"الأخصائية حترجع ليك\". <b>ليه؟</b> عشان سرية العميل.",
   6: CK + "عميلة جات للجلسة ومعاها طفلها. ما في موظفة بتمسكو، عشان كده المديرة بتبلّغ العملاء الجداد من أول اتصال إنهم يرتّبوا لأطفالهم قبل الجلسة.",
-  7: CK + "عميل في صالة الانتظار رفع تلفونو عشان يصوّر. المديرة بتوقفو بهدوء، وبتشرح ليهو إنو تصوير العملاء التانيين خرق للسرية.",
-  8: "<b>أهم جملة:</b> \"do not be a hero\".<br>" + CK + "عميل معروف إنو عدواني عندو موعد. الأخصائية بتبلّغ زميلاتها بالمكتب والزمن، وبتقعد بينها وبين الباب، ولو الموقف اتصاعد بتطلع أو تصرخ طالبة مساعدة."
+  7: CK + "عميل في صالة الانتظار رفع تلفونه عشان يصوّر. المديرة بتوقفه بهدوء، وبتشرح ليه إنه تصوير العملاء التانيين خرق للسرية.",
+  8: "<b>أهم جملة:</b> \"do not be a hero\".<br>" + CK + "عميل معروف إنه عدواني عنده موعد. الأخصائية بتبلّغ زميلاتها بالمكتب والزمن، وبتقعد بينها وبين الباب، ولو الموقف اتصاعد بتطلع أو تصرخ طالبة مساعدة."
  },
  4: {
-  1: CK + "عميلة قالت للأخصائية سر، والأخصائية حاسة إنو في خطر عليها. تكسر السرية ولا لا؟ هنا ما بتقرر براها: بتستشير مشرفتها وترجع للميثاق.",
+  1: CK + "عميلة قالت للأخصائية سر، والأخصائية حاسة إنه في خطر عليها. تكسر السرية ولا لا؟ هنا ما بتقرر براها: بتستشير مشرفتها وترجع للميثاق.",
   4: "<b>انتبهي:</b> السرية ليها حدود.<br>" + CK + "من أول جلسة الأخصائية بتقول للعميلة: \"كلامك سري، إلا لو في خطر عليك أو على زول تاني\".",
   6: CK + "قبل الجلسة الأولى، العميلة بتلقى ورقة فيها حقوقها ومسؤولياتها، والأخصائية بتشرحها ليها بالكلام كمان. وبتقول ليها: \"إنتي حرة توقفي في أي وقت\".",
-  7: "<b>الفرق بالمثال:</b> ميزان بيوري وزنك صاح، ده <b>صدق</b>. وكل مرة تقيفي عليهو بيوري نفس الرقم، ده <b>ثبات</b>.<br>" + CK + "نفس الحاجة في اختبارات القلق البتستخدمها العيادة: لازم تقيس القلق ذاتو، وتدّي نفس النتيجة لو اتعادت.",
+  7: "<b>الفرق بالمثال:</b> ميزان بيوري وزنك صاح، ده <b>صدق</b>. وكل مرة تقيفي عليه بيوري نفس الرقم، ده <b>ثبات</b>.<br>" + CK + "نفس الحاجة في اختبارات القلق البتستخدمها العيادة: لازم تقيس القلق ذاتو، وتدّي نفس النتيجة لو اتعادت.",
   8: CK + "عميلة نازحة لغتها الأم ما عربي. الأخصائية ما بتعتمد على ولدها الصغير يترجم، بتجيب مترجم مؤهل.",
-  9: CK + "بعد كل جلسة، الأخصائية بتكتب في الملف الحصل وتقدّم العميلة في نفس اليوم. ولو صحّحت حاجة بعدين، بتكتب إنو في تعديل.",
+  9: CK + "بعد كل جلسة، الأخصائية بتكتب في الملف الحصل وتقدّم العميلة في نفس اليوم. ولو صحّحت حاجة بعدين، بتكتب إنه في تعديل.",
   10: CK + "لمن الأخصائية حوّلت عميلة لطبيب نفسي، رسلت معاها أسئلة واضحة: \"هل في اكتئاب محتاج دوا؟\"، ومعاها ملخص بالأعراض والتواريخ.",
   14: CK + "أخصائية اتطلب منها تعالج بت خالتها، أو جارتها البتأجر منها البيت. ده بيأثر على موضوعيتها، فالأحسن تحوّلها لزميلة.",
   16: CK + "أخصائية نزلت بوست توعية عن القلق في إنستغرام. ما بتقول للناس \"أنا معالجتك\"، ولا بتشخّص زول في الكومنتات."
  },
  5: {
-  1: "<b>الفكرة:</b> الأخلاقيات هي الأساس البيبني الثقة.<br>" + CK + "العميلة لو ما حست إنو الأخصائية حتحافظ على سرها، ما حتتكلم بصراحة، والعلاج ما حينجح.",
+  1: "<b>الفكرة:</b> الأخلاقيات هي الأساس البيبني الثقة.<br>" + CK + "العميلة لو ما حست إنه الأخصائية حتحافظ على سرها، ما حتتكلم بصراحة، والعلاج ما حينجح.",
   3: CK + "عميلة كبيرة في السن، قدرتها على القرار ضعيفة. الأخصائية بتحميها أكتر، وبتشرح ليها بهدوء، وبتحترم عاداتها وثقافتها.",
   6: CK + "لو الأخصائية قالت للعميلة \"حنتقابل الأسبوع الجاي\"، لازم توفي. والـ <b>Integrity</b> كمان يعني ما تبالغ في نتايج بحث العيادة ولا تزوّرها.",
   7: CK + "العميلة الجات من معسكر النزوح، والعميلة الجات من حي غني، بيلقوا نفس الاهتمام ونفس جودة الخدمة. ده <b>Justice</b>.",
@@ -1797,24 +1812,24 @@ const CLINIC_TIPS = {
  7: {
   0: CK + "آمنة فقدت بيتها في الحرب ونزحت، وبقت ما بتنوم ولا بتاكل، وبتقول \"ما قادرة أكمل\". ضغوط برّاها أكبر من قدرتها على التحمّل، وده بداية أزمة نفسية.",
   1: CK + "أول ما آمنة جات، الهدف ما كان علاج طويل. الهدف كان نثبّت حالتها، ونمنع أي أذى، ونرجّع ليها قدرتها على التحمّل.",
-  2: "<b>ليه \"الأزمة بتختلف من زول لزول\"؟</b><br>" + CK + "فقدان البيت كان أزمة لآمنة لأنها براها، ولزول تاني عندو أسرة تسندو ممكن ما يكون أزمة. عشان كده كل شخص ليهو خطة خاصة.",
+  2: "<b>ليه \"الأزمة بتختلف من زول لزول\"؟</b><br>" + CK + "فقدان البيت كان أزمة لآمنة لأنها براها، ولزول تاني عنده أسرة تسنده ممكن ما يكون أزمة. عشان كده كل شخص ليه خطة خاصة.",
   4: CK + "الأخصائية اتكلمت مع آمنة بصوت هادي، وقعدت في مستواها، وادّتها مساحة، وما جادلتها، وسمعتها. دي التهدئة.",
   6: "<b>ليه الـ Debrief مهم؟</b><br>" + CK + "بعد حالة آمنة، الفريق قعد يراجع: شنو اشتغل كويس؟ شنو كان ممكن نعمله أحسن؟ وكمان بيدعموا بعض نفسياً لأن الحوادث بتأثر فيهم.",
-  8: CK + "فريق من العيادة مشى لآمنة في معسكر النزوح. ده مثال على <b>mobile crisis team</b>: الخدمة بتمشي للشخص في مكانو.",
+  8: CK + "فريق من العيادة مشى لآمنة في معسكر النزوح. ده مثال على <b>mobile crisis team</b>: الخدمة بتمشي للشخص في مكانه.",
   10: "<b>انتبهي:</b> دعم الأسرة بيكون بموافقة الشخص، وده بيربط مع مبدأ السرية في المحاضرة الخامسة (Ethics).<br>" + CK + "الأخصائية ما بتشرك أخت آمنة إلا لمن آمنة توافق."
  },
  8: {
   2: CK + "المديرة لمن قالت للفريق: \"بعد سنة دايرين نكون أول عيادة بتقدم دعم نفسي في المعسكرات\"، دي <b>قيادة</b>. ولمن عملت جدول الشفتات ووزعت الميزانية، دي <b>إدارة</b>. العيادة محتاجة الاتنين.",
   3: CK + "المانح الأساسي بقى دايرة تقارير شهرية، والعملاء بقوا أغلبهم نازحين. المديرة ما بتستنى الإدارة الفوقها، بتقود التغيير ده بنفسها.",
-  4: CK + "المديرة ما بتقيس نجاحها بعدد الاجتماعات، بتقيسو بنتايج زي: كم عميلة اتحسنت؟ وكم يوم بتنتظر العميلة لموعدها؟ وبتدّي الأخصائيات feedback ودعم عشان يتعلموا يقودوا هم كمان.",
-  5: CK + "المانح عرض تمويل كبير لو العيادة شاركت معلومات العملاء. المديرة رفضت، لأنو قيمتها في السرية أهم. دي قيادة مبنية على القيم الشخصية.",
+  4: CK + "المديرة ما بتقيس نجاحها بعدد الاجتماعات، بتقيسه بنتايج زي: كم عميلة اتحسنت؟ وكم يوم بتنتظر العميلة لموعدها؟ وبتدّي الأخصائيات feedback ودعم عشان يتعلموا يقودوا هم كمان.",
+  5: CK + "المانح عرض تمويل كبير لو العيادة شاركت معلومات العملاء. المديرة رفضت، لأنه قيمتها في السرية أهم. دي قيادة مبنية على القيم الشخصية.",
   8: CK + "المديرة بقت تشكر الأخصائيات قدام الفريق، وتسمع مشاكلهم في اجتماع أسبوعي. بيئة العمل اتحسنت، والأخصائيات بقوا متحمسين أكتر.",
-  9: CK + "العيادة عملت نظام مواعيد إلكتروني، وملف موحد لكل عميلة. الأنظمة دي سهّلت الشغل، وبقت المديرة تعرف تتابع منو اتأخر ومنو اتحسن.",
+  9: CK + "العيادة عملت نظام مواعيد إلكتروني، وملف موحد لكل عميلة. الأنظمة دي سهّلت الشغل، وبقت المديرة تعرف تتابع مين اتأخر ومين اتحسن.",
   10: CK + "لمن جات موجة نزوح جديدة فجأة، الفريق ما اتلخبط: اتدربوا قبل كده على الطوارئ، وعندهم علاقات مع منظمات في المعسكرات. دي القدرة على التعامل مع التغيير.",
   11: CK + "قبل ما تغيّر أي حاجة، المديرة سألت العميلات عن احتياجاتهم، وشافت المخاطر والفرص، وعرفت أخصائياتها شاطرين في شنو وناقصهم شنو. ده <b>Scanning</b>.",
-  12: CK + "بعد المسح، المديرة حددت أولوية واحدة واضحة للسنة دي: الدعم النفسي للنازحين. والفريق كلو بقى عارف الهدف ده.",
+  12: CK + "بعد المسح، المديرة حددت أولوية واحدة واضحة للسنة دي: الدعم النفسي للنازحين. والفريق كله بقى عارف الهدف ده.",
   13: CK + "المديرة اتكلمت مع المانحين والوزارة ومنظمات المعسكرات، وجمعت دعم وقروش للهدف. وربطت الأهداف بمكافآت للفريق، وبقت تلهم الأخصائيات يتعلموا طرق جديدة.",
-  14: CK + "عملت خطة سنوية: كم جلسة في الشهر، وكم أخصائية محتاجين، والميزانية كم. وتوقعت المخاطر، زي إنو التمويل يتأخر، وجهزت حل.",
+  14: CK + "عملت خطة سنوية: كم جلسة في الشهر، وكم أخصائية محتاجين، والميزانية كم. وتوقعت المخاطر، زي إنه التمويل يتأخر، وجهزت حل.",
   15: CK + "في التنفيذ نسّقت مع مستشفى قريب للتحويلات. ولمن الطلب زاد في الصيف، عدّلت الجدول وزادت الجلسات الجماعية.",
   16: CK + "كل شهر المديرة بتقارن الأرقام بالخطة، وبتدّي الفريق feedback، وبتحسّن الاستمارات والإجراءات حسب الحصل."
  }
@@ -1859,10 +1874,11 @@ function lectureView(c, n){
     ${l.map ? `<a class="lt-b" href="#${c.id}-map-${n}"><span>🗺️</span>خريطة ذهنية</a>` : ""}
     <a class="lt-b" href="#${c.id}-cards-${n}"><span>🎯</span>بطاقات تركيز</a>
     <a class="lt-b" href="#${c.id}-sum-${n}"><span>📄</span>ملخص PDF</a>
+    <button type="button" class="lt-b" data-hidear><span>🙈</span><span class="hl-t">أخفي الشرح</span></button>
   </nav>
-  <p class="annhint" dir="rtl" lang="ar">✍️ ظللي أي كلام في السلايدات عشان تلوّنيهو. وفي كل سلايد: ☆ تعلّميهو، 📝 تكتبي ملاحظة، ✏️ ترسمي بالقلم. وكل تعليقاتك بتلقيها في <a href="#${c.id}-notes">📒 My notes</a>.</p>
+  <p class="annhint" dir="rtl" lang="ar">✍️ ظللي أي كلام في السلايدات عشان تلوّني الكلام. وفي كل سلايد: ☆ تعلّمي السلايد، 📝 تكتبي ملاحظة، ✏️ ترسمي بالقلم. وكل تعليقاتك بتلقيها في <a href="#${c.id}-notes">📒 My notes</a>.</p>
   ${VIDEOS[n-1] ? `<section id="lec-vid"><span class="eyebrow">Video</span><video class="lvid" controls preload="metadata" playsinline src="${VIDEOS[n-1]}"></video>
-  <div class="audbox" dir="rtl" lang="ar"><b>🎧 استمعي بس (صوت من غير فيديو)</b><button type="button" class="btn go aplay" data-aplay="${n}" data-src="${VIDEOS[n-1].replace(/\.mp4$/, ".m4a")}">▶ شغّلي الصوت</button><small>حجمو صغير، مناسب لو النت ضعيف. بعد ما تشغليهو بيظهر مشغّل صغير تحت الشاشة، تقدري توقفيهو وتشغليهو وإنتي بتقري أو بتمشي في الصفحات.</small></div></section>` : ""}
+  <div class="audbox" dir="rtl" lang="ar"><b>🎧 استمعي بس (صوت من غير فيديو)</b><button type="button" class="btn go aplay" data-aplay="${n}" data-src="${VIDEOS[n-1].replace(/\.mp4$/, ".m4a")}">▶ شغّلي الصوت</button><small>حجمه صغير، مناسب لو النت ضعيف. بعد ما تشغّلي الصوت بيظهر مشغّل صغير تحت الشاشة، تقدري توقفي الصوت وتشغّلي من تاني وإنتي بتقري أو بتمشي في الصفحات.</small></div></section>` : ""}
   ${l.slides.map((s,i) => slideHTML(s, i+1, l.slides.length, (EXTRAS[n-1]||{tips:{}}).tips[i])).join("")}
   ${recapHTML(EXTRAS[n-1])}
   <div class="actions">
@@ -1938,7 +1954,7 @@ function mapView(c, n){
   const l = c.lectures[n-1], m = l.map;
   return `<a class="back" href="#${c.id}-lec-${n}">← Back to lecture ${n}</a>
   <div class="lhead"><p class="muted">${esc(c.name)} · Lecture ${n}</p><h2>Mind map</h2></div>
-  <section class="mmr-wrap"><div class="mmr-top"><b>${esc(m.root)}</b><span dir="rtl" lang="ar">${esc(m.ar)}</span></div>${mmRadial(m)}<p class="muted mm-hint" dir="rtl" lang="ar">المسي أي فرع عشان تشوفي تفاصيلو تحت.</p></section>
+  <section class="mmr-wrap"><div class="mmr-top"><b>${esc(m.root)}</b><span dir="rtl" lang="ar">${esc(m.ar)}</span></div>${mmRadial(m)}<p class="muted mm-hint" dir="rtl" lang="ar">المسي أي فرع عشان تشوفي تفاصيله تحت.</p></section>
   <section id="mm-detail"><div class="mmt-bar" dir="rtl" lang="ar"><button type="button" class="btn" id="mm-recall">🧠 اختبري نفسك</button><button type="button" class="btn" id="mm-open">افتحي الكل</button></div>
   <div class="mmt-note" id="mm-note" dir="rtl" lang="ar" hidden>النقاط مخفية. حاولي تتذكريها، وبعدها المسي كل نقطة عشان تتأكدي.<span><button type="button" class="btn" id="mm-reveal">اكشفي الكل</button><button type="button" class="btn" id="mm-again">من جديد</button></span></div>
   ${mmTree(m)}</section>
@@ -2034,7 +2050,7 @@ function qById(c, id){
 const missList = c => Object.keys(missGet()).map(id => ({id, ...(qById(c,id)||{})})).filter(x => x.q && x.q.opts);
 function missView(c){
   const items = missList(c);
-  const intro = `<p class="muted" dir="rtl" lang="ar">هنا بتتجمع كل الأسئلة الغلطتي فيها. أعيدي حلها، وأي سؤال تجاوبيهو صاح بيختفي من القائمة في المرة الجاية.</p>`;
+  const intro = `<p class="muted" dir="rtl" lang="ar">هنا بتتجمع كل الأسئلة الغلطتي فيها. أعيدي حلها، وأي سؤال تجاوبي عليه صاح بيختفي من القائمة في المرة الجاية.</p>`;
   if (!items.length) return courseTabs(c,"-miss") + `<section>${intro}<div class="empty" dir="rtl" lang="ar">ما في أسئلة غلطانة هسه 🎉 لمن تغلطي في سؤال في أي محاضرة، حيظهر هنا.</div></section>`;
   return courseTabs(c,"-miss") + `<section>${intro}<p class="muted" id="miss-n">${items.length} question${items.length===1?"":"s"} to fix</p><div class="list">${items.map(x => `<div class="mi"><span class="eyebrow">${x.from}</span>${qHTML(x.q, x.id)}</div>`).join("")}</div></section>`;
 }
@@ -2252,7 +2268,7 @@ function leaderboardHTML(){
   const table = rows.length ? `<ol class="lb">${rows.map((r,i) => `<li class="${r.name.trim().toLowerCase() === me ? "me" : ""}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="sc">${r.points ?? r.best}<small> pts</small></span></li>`).join("")}</ol>
       <p class="muted" dir="rtl" lang="ar">أول 10 الأسبوع ده، والنقاط بتتصفّر كل أحد. آخر تحديث: ${esc(LEADERBOARD.updated || "يومياً")}.${myName() ? ` إنتي ظاهرة باسم <b>${esc(myName())}</b>. <button type="button" class="reveal" data-editname="1">غيّري الاسم</button>` : ""}</p>`
     : `<div class="empty" dir="rtl" lang="ar">الترتيب بيبدأ أول ما توصل أول نقاط. اكسبي نقاط بحل الأسئلة، وبعدها اضغطي Update my points.${myName() ? ` إنتي مسجلة باسم <b>${esc(myName())}</b>. <button type="button" class="reveal" data-editname="1">غيّري الاسم</button>` : ""}</div>`;
-  return join + stars + batchGoalHTML() + table + `<div id="nm-edit" hidden>${nameBox("nm-edit-in")}</div><a class="howlink" href="#how" dir="rtl" lang="ar">كيف أجمع نقاط، وكيف أتأكد إنو اسمي اتضاف؟</a>`;
+  return join + stars + batchGoalHTML() + table + `<div id="nm-edit" hidden>${nameBox("nm-edit-in")}</div><a class="howlink" href="#how" dir="rtl" lang="ar">كيف أجمع نقاط، وكيف أتأكد إنه اسمي اتضاف؟</a>`;
 }
 function lbClick(e){
   const sv = e.target.closest("[data-savename]");
@@ -2288,7 +2304,7 @@ function howView(){
     <li>اضغطي <b>إرسال</b> أو <b>Submit</b> في آخر الفورم.</li>
     <li>انتظري لحدي ما تظهر رسالة <b>"تم تسجيل ردك"</b> أو <b>"Your response has been recorded"</b>. كده الإرسال تم.</li></ol>
     <p>بتقدري ترسلي أي عدد من المرات. آخر إرسال ليك في الأسبوع هو البيتحسب، فأرسلي تاني كل ما تكسبي نقاط أكتر.</p></section>
-  <section class="howsec" dir="rtl" lang="ar"><h3>٤. اتأكدي إنو اسمك اتضاف</h3>
+  <section class="howsec" dir="rtl" lang="ar"><h3>٤. اتأكدي إنه اسمك اتضاف</h3>
     <p>الترتيب بيتحدث مرة في اليوم، الساعة <b>12:05 بالليل بتوقيت السودان</b>. تاني يوم:</p>
     <ul><li>في كرت <b>Your week</b> في الصفحة الرئيسية بيظهر ليك <b>"ترتيبك … من …"</b>.</li>
     <li>لو كنتي من أول 10، اسمك بيظهر ملوّن بالذهبي في الترتيب.</li></ul>
@@ -2388,7 +2404,7 @@ async function loadLiveBoard(){
 const ANN = { key:"", data:{} };
 const annLoad = k => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch(e){ return {}; } };
 const annSave = () => { try { localStorage.setItem(ANN.key, JSON.stringify(ANN.data)); } catch(e){} };
-function annNodes(slide){ const out = []; const w = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(".sn,.annpen,.annnote") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); let n; while ((n = w.nextNode())) out.push(n); return out; }
+function annNodes(slide){ const out = []; const w = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(".sn,.annpen,.annnote,.anntxt") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); let n; while ((n = w.nextNode())) out.push(n); return out; }
 function annOffset(slide, node, off){ let t = 0; for (const n of annNodes(slide)){ if (n === node) return t + off; t += n.data.length; } return -1; }
 function annWrap(slide, a){
   let t = 0;
@@ -2407,6 +2423,8 @@ function annInit(c, n){
     sl.classList.toggle("starred", !!d.star);
     annNoteRender(sl);
   });
+  if (PEN_ID){ const sl = $(PEN_ID); if (sl){ sl.classList.add("penmode"); annInkDraw(sl); } else { PEN_ID = ""; } penBar(); }
+  hideArApply();
 }
 function annNoteRender(sl, edit){
   sl.querySelector(".annnote")?.remove();
@@ -2418,7 +2436,7 @@ function annNoteRender(sl, edit){
   if (edit) sl.querySelector(".annnote textarea").focus();
 }
 const bar = document.createElement("div"); bar.id = "annbar"; bar.hidden = true;
-bar.innerHTML = `<button data-ann-t="y" title="مهم"><i class="sw y"></i><small>مهم</small></button><button data-ann-t="g" title="فهمتو"><i class="sw g"></i><small>فهمتو</small></button><button data-ann-t="p" title="راجعيهو"><i class="sw p"></i><small>راجعيهو</small></button><button data-ann-t="u" title="خط تحت الكلام"><u>U</u><small>خط تحت</small></button><button data-ann-t="s" title="خط على الكلام"><s>S</s><small>شطب</small></button><button data-ann-t="x" title="امسحي">🧽<small>امسحي</small></button>`;
+bar.innerHTML = `<button data-ann-t="y" title="مهم"><i class="sw y"></i><small>مهم</small></button><button data-ann-t="g" title="فهمت"><i class="sw g"></i><small>فهمت</small></button><button data-ann-t="p" title="راجعي"><i class="sw p"></i><small>راجعي</small></button><button data-ann-t="u" title="خط تحت الكلام"><u>U</u><small>خط تحت</small></button><button data-ann-t="s" title="خط على الكلام"><s>S</s><small>شطب</small></button><button data-ann-t="x" title="امسحي">🧽<small>امسحي</small></button>`;
 document.body.appendChild(bar);
 let annSel = null, annUndo = null;
 const atoast = document.createElement("div"); atoast.id = "anntoast"; atoast.hidden = true; atoast.setAttribute("dir","rtl"); document.body.appendChild(atoast);
@@ -2450,11 +2468,11 @@ bar.addEventListener("click", e => {
   else d.marks.push({id: Date.now().toString(36), s:s0, e:e0, t});
   annSave(); window.getSelection().removeAllRanges(); bar.hidden = true;
   const keep = scrollY; route(); scrollTo(0, keep);
-  annToast(t === "x" ? "اتمسح التلوين ✓" : ({y:"🟡 اتعلّم مهم",g:"🟢 اتعلّم فهمتو",p:"🩷 اتعلّم راجعيهو",u:"اتخط تحتو",s:"اتشطب"})[t] + " ✓");
+  annToast(t === "x" ? "اتمسح التلوين ✓" : ({y:"🟡 اتعلّم: مهم",g:"🟢 اتعلّم: فهمت",p:"🩷 اتعلّم: راجعي",u:"اتخط تحته",s:"اتشطب"})[t] + " ✓");
 });
 /* pen */
 function annInkDraw(sl){
-  let cv = sl.querySelector("canvas.annpen"); const d = ANN.data[sl.id]; const has = d && d.ink && d.ink.length;
+  let cv = sl.querySelector("canvas.annpen"); const d = ANN.data[sl.id]; const has = d && ((d.ink && d.ink.length) || (d.txt && d.txt.length));
   if (!cv && !has && !sl.classList.contains("penmode")) return;
   if (!cv){ cv = document.createElement("canvas"); cv.className = "annpen"; sl.appendChild(cv); }
   const W = sl.clientWidth, H = sl.clientHeight, dpr = window.devicePixelRatio || 1;
@@ -2462,7 +2480,25 @@ function annInkDraw(sl){
   const g = cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H); g.lineCap = g.lineJoin = "round";
   ((d && d.ink) || []).forEach(st => { g.strokeStyle = st.c; g.lineWidth = st.w; g.globalAlpha = st.c === "#f2b632" ? .45 : 1; g.beginPath(); st.p.forEach(([x,y],i) => i ? g.lineTo(x*W, y*H) : g.moveTo(x*W, y*H)); g.stroke(); });
   g.globalAlpha = 1;
+  sl.querySelectorAll(".anntxt:not(.editing)").forEach(x => x.remove());
+  ((d && d.txt) || []).forEach((t, i) => { const el = document.createElement("div"); el.className = "anntxt"; el.dataset.i = i; el.dir = "auto"; el.style.left = (t.x*100) + "%"; el.style.top = (t.y*100) + "%"; el.style.color = t.c; el.textContent = t.t; sl.appendChild(el); });
 }
+function txtEdit(sl, t, i){
+  sl.querySelector(".anntxt.editing")?.remove();
+  const el = document.createElement("div"); el.className = "anntxt editing"; el.style.left = (t.x*100) + "%"; el.style.top = (t.y*100) + "%";
+  el.innerHTML = `<textarea rows="2" dir="auto" placeholder="اكتبي هنا…" style="color:${t.c}">${esc(t.t)}</textarea><div class="tbtns"><button type="button" data-tok>حفظ</button>${i >= 0 ? `<button type="button" data-tdel>مسح</button>` : ""}<button type="button" data-tno>✕</button></div>`;
+  sl.appendChild(el);
+  { const W = sl.clientWidth, w = el.offsetWidth, left = t.x * W; if (left + w > W - 8) el.style.left = Math.max(8, W - w - 8) + "px"; }
+  const ta = el.querySelector("textarea"); ta.focus();
+  const d = () => (ANN.data[sl.id] = ANN.data[sl.id] || {marks:[], ink:[]});
+  const done = save => { const v = ta.value.trim(); el.remove(); if (save){ annSnap(); const D = d(); D.txt = D.txt || []; if (i >= 0){ if (v) D.txt[i].t = v; else D.txt.splice(i,1); } else if (v) D.txt.push({...t, t:v}); annSave(); annToast("✍️ الكتابة اتحفظت ✓"); } annInkDraw(sl); };
+  el.querySelector("[data-tok]").onclick = () => done(true);
+  el.querySelector("[data-tno]").onclick = () => done(false);
+  const del = el.querySelector("[data-tdel]"); if (del) del.onclick = () => { ta.value = ""; done(true); };
+  ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); done(true); } if (e.key === "Escape") done(false); });
+  el.addEventListener("pointerdown", e => e.stopPropagation());
+}
+document.addEventListener("click", e => { const x = e.target.closest(".penmode .anntxt:not(.editing)"); if (!x) return; const sl = x.closest(".slide"), D = ANN.data[sl.id], i = +x.dataset.i; txtEdit(sl, D.txt[i], i); });
 let penCol = "#d63b3b", penW = 3;
 document.addEventListener("click", e => {
   const sb = e.target.closest(".starbtn"); if (sb){ const sl = sb.closest(".slide"), d = ANN.data[sl.id] = ANN.data[sl.id] || {marks:[], ink:[]}; annSnap(); d.star = !d.star; annSave(); annToast(d.star ? "⭐ اتعلّم السلايد" : "اتشالت النجمة"); sb.classList.toggle("on", d.star); sb.textContent = d.star ? "★" : "☆"; sl.classList.toggle("starred", d.star); return; }
@@ -2473,27 +2509,42 @@ document.addEventListener("click", e => {
     else if (na.hasAttribute("data-nedit")) annNoteRender(sl, true);
     else if (na.hasAttribute("data-ndel")){ annSnap(); delete d.note; annSave(); annNoteRender(sl); annToast("الملاحظة اتمسحت"); }
     return; }
-  const pb = e.target.closest(".penbtn"); if (pb){ const sl = pb.closest(".slide"); const on = !sl.classList.contains("penmode");
-    document.querySelectorAll(".slide.penmode").forEach(x => { x.classList.remove("penmode"); x.querySelector(".pentools")?.remove(); });
-    if (on){ sl.classList.add("penmode"); sl.insertAdjacentHTML("afterbegin", `<div class="pentools" dir="rtl" lang="ar"><b>✏️ القلم</b><button data-pc="#d63b3b" class="on"><i style="background:#d63b3b"></i></button><button data-pc="#2f6fe0"><i style="background:#2f6fe0"></i></button><button data-pc="#f2b632"><i style="background:#f2b632"></i></button><span class="psep"></span><button data-pw="3" class="on" title="رفيع"><b style="height:2px"></b></button><button data-pw="7" title="تخين"><b style="height:6px"></b></button><button data-pundo>↶ تراجعي</button><button data-pclear>🧽 امسحي</button><button data-pdone class="done">تم ✓</button></div>`); annInkDraw(sl); }
-    return; }
-  const pt = e.target.closest(".pentools button"); if (pt){ const sl = pt.closest(".slide"), d = ANN.data[sl.id] = ANN.data[sl.id] || {marks:[], ink:[]};
-    if (pt.dataset.pw){ penW = +pt.dataset.pw; pt.parentElement.querySelectorAll("[data-pw]").forEach(x => x.classList.toggle("on", x === pt)); }
-    if (pt.dataset.pc){ penCol = pt.dataset.pc; pt.parentElement.querySelectorAll("[data-pc]").forEach(x => x.classList.toggle("on", x === pt)); }
-    if (pt.hasAttribute("data-pundo")){ d.ink.pop(); annSave(); annInkDraw(sl); }
-    if (pt.hasAttribute("data-pclear")){ d.ink = []; annSave(); annInkDraw(sl); }
-    if (pt.hasAttribute("data-pdone")){ sl.classList.remove("penmode"); pt.parentElement.remove(); }
+  const pb = e.target.closest(".penbtn"); if (pb){ const sl = pb.closest(".slide"); penOpen(PEN_ID === sl.id ? null : sl.id); return; }
+  const pt = e.target.closest(".pentools button"); if (pt){ const sl = $(PEN_ID); if (!sl) return; const d = ANN.data[sl.id] = ANN.data[sl.id] || {marks:[], ink:[]};
+    if (pt.dataset.pw){ penW = +pt.dataset.pw; penMode = "draw"; }
+    if (pt.dataset.pc){ penCol = pt.dataset.pc; }
+    if (pt.hasAttribute("data-ptext")) penMode = penMode === "text" ? "draw" : "text";
+    if (pt.hasAttribute("data-pundo")){ annSnap(); d.ink.pop(); annSave(); annInkDraw(sl); }
+    if (pt.hasAttribute("data-pclear")){ annSnap(); d.ink = []; d.txt = []; annSave(); annInkDraw(sl); annToast("اتمسح الرسم والكتابة"); }
+    if (pt.hasAttribute("data-pdone")){ penOpen(null); return; }
+    penBar();
   }
 });
+let PEN_ID = "", penMode = "draw";
+function penBar(){
+  let tb = document.getElementById("pentools");
+  if (!PEN_ID){ tb && tb.remove(); return; }
+  if (!tb){ tb = document.createElement("div"); tb.id = "pentools"; tb.className = "pentools"; tb.dir = "rtl"; document.body.appendChild(tb); }
+  const c = (x) => `<button data-pc="${x}" class="${penCol === x ? "on" : ""}"><i style="background:${x}"></i></button>`;
+  tb.innerHTML = `<b>✏️ القلم</b>${c("#d63b3b")}${c("#2f6fe0")}${c("#f2b632")}<span class="psep"></span><button data-pw="3" class="${penMode === "draw" && penW === 3 ? "on" : ""}" title="رفيع"><b style="height:2px"></b></button><button data-pw="7" class="${penMode === "draw" && penW === 7 ? "on" : ""}" title="تخين"><b style="height:6px"></b></button><button data-ptext class="${penMode === "text" ? "on" : ""}" title="كتابة بالكيبورد"><span style="font-weight:800;font-family:Georgia,serif">T</span> كتابة</button><span class="psep"></span><button data-pundo>↶ تراجعي</button><button data-pclear>🧽 امسحي</button><button data-pdone class="done">تم ✓</button>${penMode === "text" ? `<small class="phint">اضغطي في أي مكان في السلايد عشان تكتبي هناك</small>` : ""}`;
+}
+function penOpen(id){
+  document.querySelectorAll(".slide.penmode").forEach(x => x.classList.remove("penmode"));
+  PEN_ID = id || ""; penMode = "draw";
+  if (PEN_ID){ const sl = $(PEN_ID); if (!sl){ PEN_ID = ""; } else { sl.classList.add("penmode"); annInkDraw(sl); } }
+  penBar();
+}
 let stroke = null;
-document.addEventListener("pointerdown", e => { const cv = e.target.closest(".penmode canvas.annpen"); if (!cv) return; e.preventDefault(); cv.setPointerCapture(e.pointerId);
+document.addEventListener("pointerdown", e => { const cv = e.target.closest(".penmode canvas.annpen"); if (!cv) return; e.preventDefault();
+  if (penMode === "text"){ const r = cv.getBoundingClientRect(); txtEdit(cv.parentElement, {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height, c:penCol, t:""}, -1); return; }
+  cv.setPointerCapture(e.pointerId);
   const sl = cv.parentElement, r = cv.getBoundingClientRect(); stroke = {sl, cv, st:{c:penCol, w: penCol === "#f2b632" ? 14 : penW, p:[[ (e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height ]]}}; });
 document.addEventListener("pointermove", e => { if (!stroke) return; const r = stroke.cv.getBoundingClientRect(); stroke.st.p.push([(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]);
   const d = ANN.data[stroke.sl.id] = ANN.data[stroke.sl.id] || {marks:[], ink:[]}; const tmp = d.ink.concat([stroke.st]); const keep = d.ink; d.ink = tmp; annInkDraw(stroke.sl); d.ink = keep; });
 document.addEventListener("pointerup", () => { if (!stroke) return; const d = ANN.data[stroke.sl.id] = ANN.data[stroke.sl.id] || {marks:[], ink:[]}; if (stroke.st.p.length > 1){ d.ink.push(stroke.st); annSave(); } annInkDraw(stroke.sl); stroke = null; });
 window.addEventListener("resize", () => document.querySelectorAll(".slide[id^='sl-']").forEach(annInkDraw));
 
-const ANN_LBL = {y:"🟡 مهم", g:"🟢 فهمتو", p:"🩷 راجعيهو", u:"خط تحت", s:"شطب"};
+const ANN_LBL = {y:"🟡 مهم", g:"🟢 فهمت", p:"🩷 راجعي", u:"خط تحت", s:"شطب"};
 let NOTES_F = "all";
 function myNotes(c){
   const out = [];
@@ -2509,6 +2560,7 @@ function myNotes(c){
         const sl = tmp.firstElementChild, txt = annNodes(sl).map(x => x.data).join("");
         d.marks.slice().sort((a,b) => a.s - b.s).forEach(a => out.push({...base, k:a.t, text:txt.slice(a.s, a.e)}));
       }
+      (d.txt || []).forEach(t => out.push({...base, k:"note", text:"✍️ " + t.t}));
       if (d.ink && d.ink.length) out.push({...base, k:"ink"});
     });
   });
@@ -2516,17 +2568,28 @@ function myNotes(c){
 }
 function notesView(c){
   const all = myNotes(c), cnt = k => all.filter(x => k === "all" || x.k === k).length;
-  const F = [["all","الكل"],["star","⭐ معلّمة"],["note","📝 ملاحظات"],["y","🟡 مهم"],["g","🟢 فهمتو"],["p","🩷 راجعيهو"],["u","خط تحت"],["s","شطب"],["ink","✏️ رسم"]];
+  const F = [["all","الكل"],["star","⭐ معلّمة"],["note","📝 ملاحظات"],["y","🟡 مهم"],["g","🟢 فهمت"],["p","🩷 راجعي"],["u","خط تحت"],["s","شطب"],["ink","✏️ رسم"]];
   const list = all.filter(x => NOTES_F === "all" || x.k === NOTES_F);
   const icon = {star:"⭐", note:"📝", ink:"✏️"};
-  const sum = [["y","🟡","مهم"],["p","🩷","راجعيهو"],["g","🟢","فهمتو"],["star","⭐","معلّمة"],["note","📝","ملاحظة"]].filter(([k]) => cnt(k)).map(([k,i,t]) => `<span class="nsum-i"><b>${i} ${cnt(k)}</b> ${t}</span>`).join("");
+  const sum = [["y","🟡","مهم"],["p","🩷","راجعي"],["g","🟢","فهمت"],["star","⭐","معلّمة"],["note","📝","ملاحظة"]].filter(([k]) => cnt(k)).map(([k,i,t]) => `<span class="nsum-i"><b>${i} ${cnt(k)}</b> ${t}</span>`).join("");
   const item = x => `<a class="nitem nk-${x.k}" href="${x.href}" data-goscroll="${x.scroll}"><span class="nmeta">Slide ${x.slide} · ${esc(x.title)}</span>${x.text ? `<span class="ntext ${/[\u0600-\u06FF]/.test(x.text) ? "rt " : ""}${"ygpus".includes(x.k) && x.k.length === 1 ? "ann ann-" + x.k : ""}" dir="auto">${icon[x.k] ? icon[x.k] + " " : ""}${esc(x.text)}</span>` : `<span class="ntext rt" dir="rtl" lang="ar">${x.k === "star" ? "⭐ علّمتي السلايد ده" : "✏️ رسمتي على السلايد ده"}</span>`}<span class="ntag" dir="rtl" lang="ar">${ANN_LBL[x.k] || ""}</span></a>`;
   const groups = c.lectures.map((l,i) => ({n:i+1, t:l.en, items:list.filter(x => x.lec === i+1)})).filter(g => g.items.length);
-  return courseTabs(c, "-notes") + `<section><p class="muted" dir="rtl" lang="ar">كل الكلام الظللتيهو، وملاحظاتك، والسلايدات العلّمتيها، من كل المحاضرات. اضغطي أي واحدة عشان تمشي للسلايد بتاعها. التعليقات محفوظة في جهازك ده بس.</p>
+  return courseTabs(c, "-notes") + `<section><p class="muted" dir="rtl" lang="ar">كل الكلام الإنتي ظللتي، وملاحظاتك، والسلايدات العلّمتيها، من كل المحاضرات. اضغطي أي واحدة عشان تمشي للسلايد بتاعها. التعليقات محفوظة في جهازك ده بس.</p>
   <div class="nfil" dir="rtl" lang="ar">${F.filter(([k]) => k === "all" || cnt(k)).map(([k,t]) => `<button type="button" class="chip ${NOTES_F === k ? "on" : ""}" data-nf="${k}">${t} <span>${cnt(k)}</span></button>`).join("")}</div>
   ${sum ? `<div class="nsum" dir="rtl" lang="ar">${sum}</div>` : ""}
   <div class="nlist">${groups.map(g => `<details class="ngroup" open><summary><span class="ng-n">${g.n}</span><span class="ng-t">${esc(g.t)}</span><span class="ng-c">${g.items.length}</span></summary><div class="ng-items">${g.items.map(item).join("")}</div></details>`).join("") || `<div class="empty" dir="rtl" lang="ar">${all.length ? "ما في تعليقات من النوع ده." : "لسه ما عندك تعليقات. افتحي أي محاضرة، وظللي كلام في السلايدات، أو اضغطي ☆ أو 📝 في أي سلايد."}</div>`}</div></section>`;
 }
+
+/* hide / show the Arabic explanation */
+function hideArApply(){ let on = false; try { on = localStorage.getItem("auw-hidear") === "1"; } catch(e){}
+  document.body.classList.toggle("hide-ar", on);
+  document.querySelectorAll("[data-hidear]").forEach(b => { b.querySelector("span").textContent = on ? "👁️" : "🙈"; b.querySelector(".hl-t").textContent = on ? "اعرضي الشرح" : "أخفي الشرح"; b.classList.toggle("on", on); });
+  document.querySelectorAll(".slide[id^='sl-']").forEach(sl => { if (!sl.querySelector(".peek") && sl.querySelector(".ar")) sl.querySelector(".ar").insertAdjacentHTML("beforebegin", `<button type="button" class="peek" dir="rtl" lang="ar">👁️ اعرضي الشرح للسلايد ده</button>`); sl.classList.remove("peeked"); });
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-hidear]")){ let on = false; try { on = localStorage.getItem("auw-hidear") === "1"; localStorage.setItem("auw-hidear", on ? "0" : "1"); } catch(err){} hideArApply(); return; }
+  const pk = e.target.closest(".peek"); if (pk){ const sl = pk.closest(".slide"); sl.classList.toggle("peeked"); pk.textContent = sl.classList.contains("peeked") ? "🙈 أخفي الشرح للسلايد ده" : "👁️ اعرضي الشرح للسلايد ده"; }
+});
 let PENDING_SCROLL = "";
 function route(){
   const h = location.hash.replace("#","");
