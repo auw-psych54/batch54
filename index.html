@@ -385,7 +385,7 @@ canvas.annpen{position:absolute;inset:0;pointer-events:none;z-index:3}
 .snbtns{gap:6px!important}
 .snbtns button{background:rgba(255,255,255,.12);border:0;font-size:1.05rem;cursor:pointer;width:34px;height:30px;border-radius:9px;line-height:1;color:var(--on-navy);display:grid;place-items:center}
 .snbtns button:hover{background:rgba(255,255,255,.22)}
-.slide .sn{padding:6px 10px 6px 16px}
+.slide .sn{padding:6px 10px 6px 16px;position:relative;z-index:7}
 .starbtn{font-size:1.1rem!important}.starbtn.on{color:var(--lamp)!important}
 .slide.starred{border-color:var(--lamp);box-shadow:0 0 0 2px var(--lamp)}
 .annnote{background:linear-gradient(180deg,#fff7b0,#ffef8a);color:#3a3000;margin:6px 18px 18px;padding:16px 18px 12px;display:grid;gap:8px;position:relative;z-index:4;border-radius:2px 2px 14px 2px;transform:rotate(-1.2deg);box-shadow:0 10px 18px -8px rgba(80,60,0,.45),0 1px 0 rgba(0,0,0,.05)}
@@ -419,6 +419,16 @@ canvas.annpen{position:absolute;inset:0;pointer-events:none;z-index:3}
 .ng-c{color:var(--muted);font-size:.8rem}.ng-c::after{content:" ▾";display:inline-block;transition:transform .2s}.ngroup:not([open]) .ng-c::after{transform:rotate(-90deg)}
 .ng-items{display:grid;gap:8px;padding:0 0 8px}
 @media print{#anntoast{display:none!important}}
+.hname{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--lamp);border-radius:12px;padding:12px 14px;font-family:var(--ar)}
+.hname label{font-weight:600;font-size:.92rem}
+.hname-row{display:flex;gap:8px;flex-wrap:wrap}.hname-row input{flex:1;min-width:140px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--ink)}
+.hname-row .btn{font-family:var(--ar)}
+.hname-edit{background:transparent;border:0;font-size:.8em;cursor:pointer;opacity:.6;vertical-align:middle}.hname-edit:hover{opacity:1}
+
+.hsrow{display:flex;gap:8px;align-items:stretch}.hsrow .hsearch{flex:1}
+.langsw{flex:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:var(--on-navy);border-radius:12px;padding:0 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;font-family:var(--ar)}
+.langsw:hover{border-color:var(--lamp)}
+.lang-en [data-endir]{text-align:left}
 #pentools{z-index:95;top:auto!important;bottom:12px;width:min(660px,calc(100% - 20px))!important}
 #ap{width:min(660px,calc(100% - 20px))}
 body.ap-on #pentools{bottom:94px}
@@ -439,6 +449,11 @@ body.hide-ar .slide.peeked .ar,body.hide-ar .slide.peeked .tip{display:block}
 @media print{.anntxt{box-shadow:none}}
 @media print{.snbtns{display:none!important}}
 .cintro{display:grid;gap:6px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:14px;padding:12px 16px;font-family:var(--ar)}
+.cintro summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer}
+.cintro summary::-webkit-details-marker{display:none}
+.cintro .ci-t{font-size:.8rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.cintro .ci-c{display:none}.cintro:not([open]) .ci-o{display:none}.cintro:not([open]) .ci-c{display:inline}
+.cintro:not([open]){padding-top:10px;padding-bottom:10px}
 .cintro .ci-k{font-weight:800;color:var(--accent);font-size:.9rem}.cintro p{margin:0;line-height:1.8}.cintro small{color:var(--muted)}
 .ltools{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px}
 .lt-b span.hl-t{font-size:inherit}
@@ -534,7 +549,7 @@ body.ap-on .sheet{padding-bottom:92px;z-index:65}
   <p class="sub">5th Year · Batch 54</p>
   <p class="tagline">A website helping Ahfad School of Psychology students, Batch 54, understand lectures, study, and prepare for exams step by step.</p>
   <p class="credit">Prepared and designed by Maab Abdalazeem</p></div></div>
-  <div class="hsearch" role="search"><span aria-hidden="true">🔍</span><input id="site-q" type="search" placeholder="ابحثي في كل المحاضرات…" aria-label="Search the site" autocomplete="off" dir="auto"></div>
+  <div class="hsrow"><div class="hsearch" role="search"><span aria-hidden="true">🔍</span><input id="site-q" type="search" placeholder="ابحثي في كل المحاضرات…" aria-label="Search the site" autocomplete="off" dir="auto"></div><button type="button" class="langsw" title="Language / اللغة">EN</button></div>
   <nav id="crumbs" aria-label="Breadcrumb"></nav>
 </div></header>
 
@@ -1607,7 +1622,9 @@ function homeView(){
     const done = c.lectures.filter((_,i) => (progress[pkey(c,i+1)]||{}).read).length;
     return `<a class="folder" href="#${c.id}"><span class="lbl">Course folder</span><b>${esc(c.name)}</b><small>${esc(c.teacher)} · ${c.lectures.length} lectures · ${done} read</small><span class="fbar"><i style="width:${done/c.lectures.length*100}%"></i></span></a>`;
   }).join("");
-  return `${countdownHTML()}<h2 class="hello" dir="rtl" lang="ar">${first ? `مرحباً ${esc(first)} 👋` : "مرحباً بيك 👋"}</h2>
+  return `${countdownHTML()}<h2 class="hello" dir="rtl" lang="ar">${first ? `مرحباً ${esc(first)} 👋 <button type="button" class="hname-edit" data-hname-edit title="غيّري الاسم">✏️</button>` : "مرحباً بيك 👋"}</h2>
+  ${!first && !(() => { try { return localStorage.getItem("auw-hname-skip"); } catch(e){ return null; } })() ? `<div class="hname" dir="rtl" lang="ar"><label for="hname-in">اكتبي اسمك عشان نرحب بيك باسمك</label><div class="hname-row"><input id="hname-in" type="text" maxlength="30" placeholder="اسمك" dir="auto"><button type="button" class="btn go" data-hname-save>حفظ</button><button type="button" class="btn" data-hname-skip>لاحقاً</button></div></div>` : ""}
+  <div class="hname" id="hname-edit" dir="rtl" lang="ar" hidden><label for="hname-in2">غيّري اسمك</label><div class="hname-row"><input id="hname-in2" type="text" maxlength="30" value="${esc(myName())}" dir="auto"><button type="button" class="btn go" data-hname-save="2">حفظ</button></div></div>
   <section>${cont}</section>
   ${motiHTML()}
   ${installHTML()}
@@ -1872,7 +1889,7 @@ function lectureView(c, n){
   const l = c.lectures[n-1], p = progress[pkey(c,n)] || {};
   return `<a class="back" href="#${c.id}">← All lectures</a>
   <div class="lhead"><p class="muted">${esc(c.name)} · Lecture ${n} of ${c.lectures.length}</p><h2>${esc(l.en)}</h2></div>
-  ${CLINIC_INTRO[n] ? `<div class="cintro" dir="rtl" lang="ar"><span class="ci-k">🏥 مثالنا في المحاضرة دي</span><p>${CLINIC_INTRO[n]}</p><small>تحت كل سلايد حتلقي مثال من العيادة مكتوب جنب "🏥 في العيادة"${VIDEOS[n-1] ? "، ونفس المثال ده في الفيديو" : ""}.</small></div>` : ""}
+  ${CLINIC_INTRO[n] ? `<details class="cintro" dir="rtl" lang="ar" ${(() => { try { return localStorage.getItem("auw-cintro") === "0" ? "" : "open"; } catch(e){ return "open"; } })()}><summary><span class="ci-k">🏥 مثالنا في المحاضرة دي</span><span class="ci-t"><span class="ci-o">إخفاء</span><span class="ci-c">إظهار</span> ▾</span></summary><p>${CLINIC_INTRO[n]}</p><small>تحت كل سلايد حتلقي مثال من العيادة مكتوب جنب "🏥 في العيادة"${VIDEOS[n-1] ? "، ونفس المثال ده في الفيديو" : ""}.</small></details>` : ""}
   <nav class="ltools" dir="rtl" lang="ar" aria-label="أدوات المحاضرة">
     ${VIDEOS[n-1] ? `<button type="button" class="lt-b" data-scroll="lec-vid"><span>🎬</span>فيديو</button>` : ""}
     ${l.map ? `<a class="lt-b" href="#${c.id}-map-${n}"><span>🗺️</span>خريطة ذهنية</a>` : ""}
@@ -2083,7 +2100,7 @@ function examView(c){
   const pool = examPool(c), best = examBest(c);
   if (!exam || exam.c !== c.id) return courseTabs(c,"-exam") + `<section class="xstart">
     <h3>Course exam</h3>
-    <p dir="rtl" lang="ar">الأسئلة بتجي عشوائية من كل المحاضرات (${c.lectures.length}) والأسئلة العامة، والاختيارات بتتلخبط، يعني كل امتحان مختلف. النتيجة والإجابات الصاح وشرحها بيظهروا بعد ما تضغطي Submit. أحسن امتحان ليك في الأسبوع بيدّيك نقاط: الدرجة ÷ 2.</p>
+    <p dir="rtl" lang="ar">الأسئلة بتجي عشوائية من كل المحاضرات (${c.lectures.length}) والأسئلة العامة، والاختيارات بتتلخبط، يعني كل امتحان مختلف. النتيجة والإجابات الصاح وشرحها بيظهروا بعد ما تضغطي Submit.</p>
     ${best ? `<p class="muted">Your best score: <b>${best.p}%</b> (${best.s} of ${best.n})</p>` : ""}
     <div class="actions">
       <button type="button" class="btn go" data-xn="20">20 questions</button>
@@ -2594,6 +2611,106 @@ document.addEventListener("click", e => {
   if (e.target.closest("[data-hidear]")){ let on = false; try { on = localStorage.getItem("auw-hidear") === "1"; localStorage.setItem("auw-hidear", on ? "0" : "1"); } catch(err){} hideArApply(); return; }
   const pk = e.target.closest(".peek"); if (pk){ const sl = pk.closest(".slide"); sl.classList.toggle("peeked"); pk.textContent = sl.classList.contains("peeked") ? "🙈 أخفي الشرح للسلايد ده" : "👁️ اعرضي الشرح للسلايد ده"; }
 });
+/* ---- EN / عربي interface switch (interface text only; lecture explanations stay Arabic) ---- */
+const I18N = {
+ "الشرح":"Explanation","📌 خلاصة المحاضرة":"📌 Lecture recap","🧠 طرق الحفظ":"🧠 Memory tricks","✅ أهم النقاط":"✅ Key points",
+ "🏥 مثالنا في المحاضرة دي":"🏥 Our example in this lecture","إظهار":"Show",
+ "أدوات المحاضرة":"Lecture tools","فيديو":"Video","خريطة ذهنية":"Mind map","بطاقات تركيز":"Focus cards","ملخص PDF":"PDF summary",
+ "أخفي الشرح":"Hide Arabic","اعرضي الشرح":"Show Arabic",
+ "👁️ اعرضي الشرح للسلايد ده":"👁️ Show the explanation for this slide","🙈 أخفي الشرح للسلايد ده":"🙈 Hide the explanation for this slide",
+ "🎧 استمعي بس (صوت من غير فيديو)":"🎧 Listen only (audio, no video)","▶ شغّلي الصوت":"▶ Play audio","❚❚ وقّفي الصوت":"❚❚ Pause audio","▶ كمّلي الصوت":"▶ Resume audio",
+ "حجمه صغير، مناسب لو النت ضعيف. بعد ما تشغّلي الصوت بيظهر مشغّل صغير تحت الشاشة، تقدري توقفي الصوت وتشغّلي من تاني وإنتي بتقري أو بتمشي في الصفحات.":"Small file, good for weak internet. Once it plays, a small player stays at the bottom of the screen so you can pause and play while you read or move between pages.",
+ "لقيتي غلط أو عندك اقتراح؟ أرسلي ملاحظتك":"Found a mistake or have a suggestion? Send feedback",
+ "عندك ملاحظة أو اقتراح للموقع؟ أرسليه هنا":"Have feedback or a suggestion for the site? Send it here",
+ "🖨️ حفظ PDF / طباعة":"🖨️ Save PDF / Print","اضغطي الزر، وبعدها اختاري":"Press the button, then choose","(حفظ كـ PDF) من قائمة الطابعة.":"from the printer menu.",
+ "اكتبي كلمة في خانة البحث فوق، بالإنجليزي أو العربي، زي":"Type a word in the search box above, in English or Arabic, like","أو":"or",
+ "ما لقينا حاجة. جربي كلمة تانية أو كلمة واحدة بس.":"Nothing found. Try another word, or just one word.",
+ "ابحثي في كل المحاضرات…":"Search all lectures…",
+ "المسي أي فرع عشان تشوفي تفاصيله تحت.":"Tap any branch to see its details below.","🧠 اختبري نفسك":"🧠 Test yourself","✓ وضع الاختبار شغال":"✓ Test mode on",
+ "افتحي الكل":"Open all","اقفلي الكل":"Close all","اكشفي الكل":"Reveal all","من جديد":"Start over",
+ "النقاط مخفية. حاولي تتذكريها، وبعدها المسي كل نقطة عشان تتأكدي.":"The points are hidden. Try to recall them, then tap each point to check.",
+ "خريطة ذهنية لكل محاضرة، بتلخص أهم النقاط في صفحة واحدة. مفيدة للمراجعة السريعة قبل الامتحان.":"A mind map for each lecture, summarizing the key points on one page. Useful for a quick review before the exam.",
+ "e.g. Planning or الخصوصية":"e.g. Planning or Privacy","e.g. Ethics or السرية":"e.g. Ethics or Confidentiality",
+ "🎯 بطاقات جا وقت مراجعتها النهارده":"🎯 Cards due for review today","اضغطي عشان تراجعيها":"Tap to review them",
+ "ما في بطاقات جا وقتها النهارده 👏 البطاقات البتراجعيها بترجع ليك براها في الوقت المناسب.":"No cards due today 👏 Cards you review come back on their own at the right time.",
+ "برافو عليك! خلصتي كل البطاقات. لخبطيها تاني عشان تثبت المعلومة أكتر.":"Well done! You finished all the cards. Shuffle them again to lock it in.",
+ "مستوى حفظك للبطاقة دي":"How well you know this card","قولي التعريف من راسك، وبعدها اضغطي عشان تتأكدي":"Say the definition from memory, then tap to check",
+ "ما حفظتها":"Didn't know it","ترجع بكرة":"Back tomorrow","حفظتها ✓":"Knew it ✓",
+ "هنا بتتجمع كل الأسئلة الغلطتي فيها. أعيدي حلها، وأي سؤال تجاوبي عليه صاح بيختفي من القائمة في المرة الجاية.":"All the questions you got wrong are collected here. Try them again; any you answer correctly disappear next time.",
+ "ما في أسئلة غلطانة هسه 🎉 لمن تغلطي في سؤال في أي محاضرة، حيظهر هنا.":"No wrong answers right now 🎉 When you miss a question in any lecture, it will show up here.",
+ "خلاصة المحاضرات كلها في صفحة واحدة: الجداول والقوائم وأهم النقاط. راجعيها قبل الامتحان، وبعدها جرّبي":"All lecture recaps on one page: tables, lists and key points. Review them before the exam, then try",
+ "الامتحان":"the exam","و":"and","البطاقات":"the cards","اقري المحاضرة كاملة ←":"Read the full lecture →",
+ "ممتازة! إنتي جاهزة للامتحان 🌟":"Excellent! You're ready for the exam 🌟","كويس جداً! راجعي الأسئلة الغلطتي فيها، والشرح تحت كل واحد.":"Very good! Review the questions you missed and the explanation under each one.",
+ "ولا يهمك، ده تدريب. راجعي المحاضرات الملونة بالأحمر وجربي تاني 💪":"No worries, this is practice. Review the lectures marked in red and try again 💪",
+ "المواعيد بتوقيت السودان.":"Times are in Sudan time.","رسالة اليوم":"Message of the day",
+ "خلّصي أي امتحان":"Finish any exam","جيبي 100% في امتحان":"Score 100% on an exam","ذاكري 7 أيام ورا بعض":"Study 7 days in a row","علّمي كل المحاضرات كـ قريت":"Mark all lectures as read","جاوبي كل أسئلة محاضرة واحدة صح من أول محاولة":"Answer all questions of one lecture right on the first try","جاوبي 5 أسئلة يوم صح":"Answer 5 questions of the day correctly",
+ "علّمي السلايد":"Star this slide","ملاحظة":"Note","قلم":"Pen","اكتبي ملاحظتك هنا…":"Write your note here…","حفظ":"Save","إلغاء":"Cancel","📝 ملاحظتي":"📝 My note","تعديل":"Edit","مسح":"Delete",
+ "مهم":"Important","فهمت":"Got it","راجعي":"Review","خط تحت الكلام":"Underline","خط تحت":"Underline","خط على الكلام":"Strikethrough","شطب":"Strike","امسحي":"Clear","↶ تراجعي":"↶ Undo",
+ "اتمسح التلوين ✓":"Highlight removed ✓","🟡 اتعلّم: مهم":"🟡 Marked: important","🟢 اتعلّم: فهمت":"🟢 Marked: got it","🩷 اتعلّم: راجعي":"🩷 Marked: review","اتخط تحته ✓":"Underlined ✓","اتشطب ✓":"Struck through ✓",
+ "🟡 اتعلّم: مهم ✓":"🟡 Marked: important ✓","🟢 اتعلّم: فهمت ✓":"🟢 Marked: got it ✓","🩷 اتعلّم: راجعي ✓":"🩷 Marked: review ✓",
+ "اكتبي هنا…":"Type here…","✍️ الكتابة اتحفظت ✓":"✍️ Text saved ✓","⭐ اتعلّم السلايد":"⭐ Slide starred","اتشالت النجمة":"Star removed","📝 الملاحظة اتحفظت ✓":"📝 Note saved ✓","الملاحظة اتمسحت":"Note deleted","اتمسح الرسم والكتابة":"Drawing and text cleared",
+ "✏️ القلم":"✏️ Pen","رفيع":"Thin","تخين":"Thick","كتابة بالكيبورد":"Type with keyboard","كتابة":"Text","🧽 امسحي":"🧽 Clear","تم ✓":"Done ✓","اضغطي في أي مكان في السلايد عشان تكتبي هناك":"Tap anywhere on the slide to type there",
+ "🟡 مهم":"🟡 Important","🟢 فهمت":"🟢 Got it","🩷 راجعي":"🩷 Review","الكل":"All","⭐ معلّمة":"⭐ Starred","📝 ملاحظات":"📝 Notes","✏️ رسم":"✏️ Drawings","معلّمة":"starred",
+ "⭐ علّمتي السلايد ده":"⭐ You starred this slide","✏️ رسمتي على السلايد ده":"✏️ You drew on this slide",
+ "كل الكلام الإنتي ظللتي، وملاحظاتك، والسلايدات العلّمتيها، من كل المحاضرات. اضغطي أي واحدة عشان تمشي للسلايد بتاعها. التعليقات محفوظة في جهازك ده بس.":"Everything you highlighted, your notes and starred slides, from all lectures. Tap any item to go to its slide. Notes are saved on this device only.",
+ "ما في تعليقات من النوع ده.":"No notes of this type.","لسه ما عندك تعليقات. افتحي أي محاضرة، وظللي كلام في السلايدات، أو اضغطي ☆ أو 📝 في أي سلايد.":"No notes yet. Open any lecture and highlight text on the slides, or tap ☆ or 📝 on any slide.",
+ "ملاحظة":"Note","اعرضي الإجابة والشرح":"Show answer and explanation","أحسنتِ! السؤال اتشال من أخطائك ✅":"Well done! The question was removed from your mistakes ✅","الإجابة الصاح ملوّنة بالأخضر.":"The correct answer is in green.",
+ "مرحباً بيك 👋":"Welcome 👋","اكتبي اسمك عشان نرحب بيك باسمك":"Type your name so we can greet you by name","لاحقاً":"Later","غيّري اسمك":"Change your name","اسمك":"Your name","غيّري الاسم":"Change name",
+ "📲 خلي الموقع في شاشة تلفونك":"📲 Add the site to your home screen","بيفتح زي التطبيق، وبيشتغل حتى لو النت قاطع.":"It opens like an app and works even when the internet is down.","أضيفي الموقع":"Add the site","لو الزر ما ظهر: من قائمة المتصفح":"If the button doesn't appear: from the browser menu","اختاري":"choose","إخفاء":"Hide",
+ "ما في امتحانات أو تسليمات قادمة حالياً.":"No upcoming exams or deadlines right now.",
+ "جوة المحاضرة، اضغطي على أي مصطلح ملوّن عشان تسمعي نطقه وتشوفي معناه.":"Inside a lecture, tap any colored term to hear it and see its meaning.",
+ "✍️ ظللي أي كلام في السلايدات عشان تلوّني الكلام. وفي كل سلايد: ☆ تعلّمي السلايد، 📝 تكتبي ملاحظة، ✏️ ترسمي بالقلم. وكل تعليقاتك بتلقيها في":"✍️ Select any text on the slides to highlight it. On each slide: ☆ star it, 📝 add a note, ✏️ draw with the pen. Find all your notes in",
+ "تحت كل سلايد حتلقي مثال من العيادة مكتوب جنب \"🏥 في العيادة\"، ونفس المثال ده في الفيديو.":"Under each slide you'll find a clinic example marked 🏥, the same example used in the video.",
+ "تحت كل سلايد حتلقي مثال من العيادة مكتوب جنب \"🏥 في العيادة\".":"Under each slide you'll find a clinic example marked 🏥.",
+ "هايلايت أصفر":"Yellow highlight","هايلايت أخضر":"Green highlight","هايلايت وردي":"Pink highlight","امسحي التلوين":"Remove highlight","كتابة":"Text"
+};
+const I18N_RX = [
+ [/^مرحباً (.+) 👋$/, "Hello $1 👋"],
+ [/^فاضل (\d+) بطاقة\. البطاقة الما حفظتيها بترجع ليك بعد شوية، وبكرة كمان\.$/, "$1 cards left. Cards you didn't know come back soon, and again tomorrow."],
+ [/^ترجع بعد (\d+) (يوم|أيام)$/, (m,n) => `Back in ${n} day${n === "1" ? "" : "s"}`],
+ [/^من المحاضرة (\d+) · سؤال جديد كل يوم$/, "From lecture $1 · a new question every day"],
+ [/^سؤال عام · سؤال جديد كل يوم$/, "General question · a new question every day"],
+ [/^أخدتي (\d+) من (\d+) أوسمة$/, "You've earned $1 of $2 badges"],
+ [/^الأسئلة بتجي عشوائية من كل المحاضرات \((\d+)\) والأسئلة العامة، والاختيارات بتتلخبط، يعني كل امتحان مختلف\. النتيجة والإجابات الصاح وشرحها بيظهروا بعد ما تضغطي Submit\.$/, "Questions come randomly from all $1 lectures plus general questions, and the options are shuffled, so every exam is different. Your score, the right answers and explanations appear after you press Submit."]
+];
+const I18N_SKIP = ".slide .ar p,.slide .ar li,.tip,.cintro p,.dar,.fcar,.gi,.fbk,.annnote p,.ntext,.anntxt,.recap li,.recap td,.recap p,.lar,.moti p,.sum-ar,.sd div,.mmt-h span,.mmr-top span,.mmt-c,.mm,.mmr,textarea,input,.qex,.ar-def,script,style";
+let LANG = (() => { try { return localStorage.getItem("auw-lang") || "ar"; } catch(e){ return "ar"; } })();
+const I18N_ORIG = new WeakMap();
+function i18nText(t){
+  const k = t.trim(); if (!k || !/[\u0600-\u06FF]/.test(k)) return null;
+  if (I18N[k] !== undefined) return t.replace(k, I18N[k]);
+  for (const [rx, to] of I18N_RX){ if (rx.test(k)) return t.replace(k, k.replace(rx, to)); }
+  return null;
+}
+function i18nApply(root){
+  if (LANG !== "en") return;
+  const w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT);
+  const fix = new Set(); let n;
+  while ((n = w.nextNode())){
+    const el = n.parentElement; if (!el || el.closest(I18N_SKIP)) continue;
+    const r = i18nText(n.data); if (r === null) continue;
+    I18N_ORIG.set(n, n.data); n.data = r;
+    if (!/[\u0600-\u06FF]/.test(el.textContent) && el.closest("[dir=rtl]")){ el.setAttribute("dir","ltr"); el.style.textAlign = "left"; }
+    const d = el.closest("[dir=rtl]"); if (d) fix.add(d);
+  }
+  fix.forEach(d => { if (!/[\u0600-\u06FF]/.test(d.textContent)){ d.setAttribute("dir","ltr"); d.dataset.endir = "1"; } });
+  (root && root.querySelectorAll ? [root, ...root.querySelectorAll("[placeholder],[title],[aria-label]")] : document.querySelectorAll("[placeholder],[title],[aria-label]")).forEach(e => {
+    if (!e.getAttribute) return;
+    ["placeholder","title","aria-label"].forEach(a => { const v = e.getAttribute(a); if (!v) return; const r = i18nText(v); if (r !== null){ e.setAttribute("data-ar-" + a, v); e.setAttribute(a, r); } });
+  });
+}
+let i18nBusy = false;
+const i18nObs = new MutationObserver(ms => { if (LANG !== "en" || i18nBusy) return; i18nBusy = true; try { ms.forEach(m => m.addedNodes.forEach(x => { if (x.nodeType === 1) i18nApply(x); else if (x.nodeType === 3 && x.parentElement) i18nApply(x.parentElement); })); ms.forEach(m => { if (m.type === "characterData" && m.target.parentElement) i18nApply(m.target.parentElement); }); } finally { i18nBusy = false; } });
+i18nObs.observe(document.body, {childList:true, subtree:true, characterData:true});
+function setLang(l){
+  LANG = l; try { localStorage.setItem("auw-lang", l); } catch(e){}
+  document.documentElement.classList.toggle("lang-en", l === "en");
+  document.querySelectorAll(".langsw").forEach(b => b.textContent = l === "en" ? "عربي" : "EN");
+  if (l === "en") i18nApply(document.body); else location.reload();
+}
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("cintro")){ try { localStorage.setItem("auw-cintro", e.target.open ? "1" : "0"); } catch(err){} } }, true);
+document.addEventListener("click", e => { if (e.target.closest(".langsw")) setLang(LANG === "en" ? "ar" : "en"); });
+
 let PENDING_SCROLL = "";
 function route(){
   const h = location.hash.replace("#","");
@@ -2625,6 +2742,7 @@ function route(){
   $("main").innerHTML = view;
   if (c && /-cards(-\d+)?$/.test(h)) wireCards(c);
   if (window.apSync) apSync();
+  if (typeof LANG !== "undefined" && LANG === "en") setTimeout(() => i18nApply(document.body), 0);
   { const m = h.match(/^(.+)-lec-(\d+)$/); const cc = m && COURSES.find(x => x.id === m[1]); if (cc) annInit(cc, +m[2]); }
   if (PENDING_SCROLL){ const el = $(PENDING_SCROLL); PENDING_SCROLL = ""; if (el) setTimeout(() => { el.scrollIntoView({block:"start"}); el.classList.add("flash2"); setTimeout(() => el.classList.remove("flash2"), 1600); }, 60); }
   document.querySelectorAll("details[data-fold]").forEach(d => d.addEventListener("toggle", () => { try { localStorage.setItem("auw-fold-" + d.dataset.fold, d.open ? "1" : "0"); } catch(e){} }));
@@ -2671,6 +2789,9 @@ $("sh-x").onclick = closeSheet;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 document.addEventListener("click", e => {
   const gs = e.target.closest("[data-goscroll]"); if (gs){ PENDING_SCROLL = gs.dataset.goscroll; if (location.hash === gs.getAttribute("href")){ e.preventDefault(); route(); } }
+  const hs = e.target.closest("[data-hname-save]"); if (hs){ const inp = $(hs.dataset.hnameSave === "2" ? "hname-in2" : "hname-in"), v = inp.value.trim(); if (!v){ inp.focus(); return; } setName(v); route(); return; }
+  if (e.target.closest("[data-hname-skip]")){ try { localStorage.setItem("auw-hname-skip","1"); } catch(err){} route(); return; }
+  if (e.target.closest("[data-hname-edit]")){ const b = $("hname-edit"); b.hidden = !b.hidden; if (!b.hidden) $("hname-in2").focus(); return; }
   const nfb = e.target.closest("[data-nf]"); if (nfb){ NOTES_F = nfb.dataset.nf; route(); return; }
   const apb = e.target.closest("[data-aplay]"); if (apb){ apPlay(+apb.dataset.aplay, apb.dataset.src); return; }
   const sc = e.target.closest("[data-scroll]"); if (sc){ const el = $(sc.dataset.scroll); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
@@ -2698,6 +2819,7 @@ document.addEventListener("click", e => {
   const r = e.target.closest(".reveal"); if (r){ const a = $("ans-"+r.dataset.r); a.hidden = !a.hidden; r.textContent = a.hidden ? "Show answer" : "Hide answer"; return; }
   if (!e.target.closest(".sheet")) closeSheet();
 });
+if (LANG === "en"){ document.documentElement.classList.add("lang-en"); document.querySelectorAll(".langsw").forEach(b => b.textContent = "عربي"); setTimeout(() => i18nApply(document.body), 0); }
 window.addEventListener("hashchange", () => { route(); if (!document.querySelector(".flash2")) window.scrollTo(0,0); });
 { const qi = document.getElementById("site-q"); let t;
   if (qi) qi.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { SEARCH_Q = qi.value; if (location.hash !== "#search"){ if (SEARCH_Q.trim().length >= 2) location.hash = "search"; } else { $("main").innerHTML = searchView(); } }, 200); }); }
