@@ -419,7 +419,11 @@ canvas.annpen{position:absolute;inset:0;pointer-events:none;z-index:3}
 .ng-c{color:var(--muted);font-size:.8rem}.ng-c::after{content:" ▾";display:inline-block;transition:transform .2s}.ngroup:not([open]) .ng-c::after{transform:rotate(-90deg)}
 .ng-items{display:grid;gap:8px;padding:0 0 8px}
 @media print{#anntoast{display:none!important}}
-#pentools{z-index:95}
+#pentools{z-index:95;top:auto!important;bottom:12px;width:min(660px,calc(100% - 20px))!important}
+#ap{width:min(660px,calc(100% - 20px))}
+body.ap-on #pentools{bottom:94px}
+body.ap-on #anntoast{bottom:auto;top:14px}
+body:has(#pentools) #anntoast{bottom:auto;top:14px}
 .peek{display:none;font:inherit;font-family:var(--ar);font-size:.85rem;width:100%;text-align:right;background:var(--note);color:var(--muted);border:0;border-top:1px dashed var(--line);padding:10px 20px;cursor:pointer}
 body.hide-ar .slide .ar,body.hide-ar .slide .tip{display:none}
 body.hide-ar .slide .peek{display:block}
