@@ -356,6 +356,70 @@ section{display:grid;gap:12px}
 .mm-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:14px;padding:14px 18px;font-family:var(--ar)}
 .mm-link>span:first-child{font-size:1.6rem}.mm-link>span:nth-child(2){display:grid;gap:2px;flex:1}.mm-link small{color:var(--muted)}.mm-link>span:last-child{color:var(--accent);font-weight:700}
 .mm-nav{display:flex;justify-content:space-between;gap:12px}
+.ann-y,.ann-g,.ann-p{--hc:#ffe066;background:linear-gradient(176deg,transparent 0 38%,var(--hc) 38% 90%,transparent 90%);border-radius:.6em .25em .7em .2em;padding:0 .12em;margin:0 -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ann-g{--hc:#9fe8bb}.ann-p{--hc:#ffb3d4}
+.ann-u{text-decoration:underline;text-decoration-color:#d63b3b;text-decoration-thickness:2px;text-underline-offset:3px}
+.ann-s{text-decoration:line-through;text-decoration-color:#d63b3b;text-decoration-thickness:2px}
+:root[data-theme="dark"] .ann-y,:root[data-theme="dark"] .ann-g,:root[data-theme="dark"] .ann-p{color:#111}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ann-y,:root:not([data-theme="light"]) .ann-g,:root:not([data-theme="light"]) .ann-p{color:#111}}
+#annbar{position:absolute;z-index:70;display:flex;gap:4px;background:var(--night);border-radius:12px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#annbar[hidden]{display:none}
+#annbar button{width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;display:grid;place-items:center}
+#annbar button:hover{background:rgba(255,255,255,.12)}
+#annbar .sw{width:20px;height:20px;border-radius:50%;display:block}.sw.y{background:#ffe066}.sw.g{background:#b4f0c8}.sw.p{background:#ffc2dd}
+.slide{position:relative}
+.penbtn{background:transparent;border:0;font-size:.95rem;cursor:pointer;padding:0 0 0 10px;line-height:1}
+.sn{align-items:center}
+canvas.annpen{position:absolute;inset:0;pointer-events:none;z-index:3}
+.penmode canvas.annpen{pointer-events:auto;touch-action:none;cursor:crosshair}
+.penmode{outline:3px solid var(--lamp);outline-offset:2px}
+.pentools{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 20px));border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:80;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--night);color:#fff;padding:8px 12px;font-family:var(--ar)}
+.pentools button{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:8px;padding:5px 9px;font:inherit;font-size:.85rem;cursor:pointer}
+.pentools button i{display:block;width:16px;height:16px;border-radius:50%}
+.pentools button.on{outline:2px solid #fff}.pentools .done{margin-inline-start:auto;background:var(--lamp);color:var(--night);border-color:var(--lamp);font-weight:700}
+.annhint{font-family:var(--ar);font-size:.85rem;color:var(--muted);margin:0}
+@media print{#annbar,.penbtn,.pentools,.annhint{display:none!important}}
+#annbar button{width:auto;min-width:44px;height:auto;padding:5px 6px;display:grid;gap:3px;justify-items:center}
+#annbar small{font-family:var(--ar);font-size:.62rem;font-weight:500;opacity:.85;white-space:nowrap}
+.snbtns{display:flex;gap:2px;align-items:center}
+.snbtns{gap:6px!important}
+.snbtns button{background:rgba(255,255,255,.12);border:0;font-size:1.05rem;cursor:pointer;width:34px;height:30px;border-radius:9px;line-height:1;color:var(--on-navy);display:grid;place-items:center}
+.snbtns button:hover{background:rgba(255,255,255,.22)}
+.slide .sn{padding:6px 10px 6px 16px}
+.starbtn{font-size:1.1rem!important}.starbtn.on{color:var(--lamp)!important}
+.slide.starred{border-color:var(--lamp);box-shadow:0 0 0 2px var(--lamp)}
+.annnote{background:linear-gradient(180deg,#fff7b0,#ffef8a);color:#3a3000;margin:6px 18px 18px;padding:16px 18px 12px;display:grid;gap:8px;position:relative;z-index:4;border-radius:2px 2px 14px 2px;transform:rotate(-1.2deg);box-shadow:0 10px 18px -8px rgba(80,60,0,.45),0 1px 0 rgba(0,0,0,.05)}
+.annnote::before{content:"📌";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(12deg);font-size:1.15rem}
+.annnote .nk{font-family:var(--ar);font-weight:700;font-size:.85rem}
+.annnote p{margin:0;line-height:1.7;font-family:var(--ar)}
+.annnote textarea{width:100%;font:inherit;font-family:var(--ar);border:1px solid #d9c25a;border-radius:10px;padding:10px;background:#fffdf0;color:#222}
+.nbtns{display:flex;gap:8px}.nbtns .btn{padding:5px 12px;font-family:var(--ar);font-size:.85rem}
+.nfil{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-family:var(--ar);font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:20px;padding:6px 12px;cursor:pointer}
+.chip span{color:var(--muted);font-size:.78rem}.chip.on{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}.chip.on span{color:inherit;opacity:.8}
+.nlist{display:grid;gap:10px}
+.nitem{display:grid;gap:5px;background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.nk-y{border-inline-start-color:#f2c200}.nk-g{border-inline-start-color:#3cbf75}.nk-p{border-inline-start-color:#e86aa5}.nk-note{border-inline-start-color:#d9c25a}.nk-star{border-inline-start-color:var(--lamp)}.nk-u,.nk-s,.nk-ink{border-inline-start-color:#d63b3b}
+.nmeta{font-size:.72rem;color:var(--muted);letter-spacing:.02em}
+.ntext{font-size:.95rem;line-height:1.6;justify-self:start}
+.ntag{font-size:.75rem;color:var(--muted);justify-self:end}
+.ntext.rt{justify-self:end;text-align:right}
+#anntoast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:90;display:flex;white-space:nowrap;width:max-content;max-width:calc(100% - 24px);gap:12px;align-items:center;background:var(--night);color:#fff;border-radius:12px;padding:10px 14px;font-family:var(--ar);font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#anntoast[hidden]{display:none}
+#anntoast button{background:transparent;border:1px solid rgba(255,255,255,.35);color:var(--lamp);border-radius:8px;padding:4px 10px;font:inherit;font-weight:700;cursor:pointer}
+.pentools .psep{width:1px;height:22px;background:rgba(255,255,255,.25)}
+.pentools [data-pw] b{display:block;width:20px;background:#fff;border-radius:3px}
+.nsum{display:flex;flex-wrap:wrap;gap:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-family:var(--ar);font-size:.9rem;color:var(--muted)}
+.nsum-i b{color:var(--ink)}
+.ngroup{background:var(--bg);border-radius:14px}
+.ngroup summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 2px}
+.ngroup summary::-webkit-details-marker{display:none}
+.ng-n{background:var(--navy);color:var(--on-navy);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:.8rem;flex:none}
+.ng-t{flex:1;font-weight:700;font-size:.95rem}
+.ng-c{color:var(--muted);font-size:.8rem}.ng-c::after{content:" ▾";display:inline-block;transition:transform .2s}.ngroup:not([open]) .ng-c::after{transform:rotate(-90deg)}
+.ng-items{display:grid;gap:8px;padding:0 0 8px}
+@media print{#anntoast{display:none!important}}
+@media print{.snbtns{display:none!important}}
 .cintro{display:grid;gap:6px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:14px;padding:12px 16px;font-family:var(--ar)}
 .cintro .ci-k{font-weight:800;color:var(--accent);font-size:.9rem}.cintro p{margin:0;line-height:1.8}.cintro small{color:var(--muted)}
 .ltools{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
@@ -1535,7 +1599,7 @@ function homeView(){
   <section class="badges-end"><span class="eyebrow">Your badges</span>${badgesHTML()}</section>`;
 }
 function courseTabs(c, cur){
-  const tabs = [["", "Lectures", c.lectures.length], ["-maps","Mind maps", c.lectures.filter(l => l.map).length], ["-defs","Definitions", c.lectures.reduce((n,l)=>n+l.defs.length,0)], ["-terms","Terms", c.terms.length], ["-quiz","General questions", c.general.length], ["-exam","Exam", examPool(c).length], ["-review","Exam-night review", c.lectures.length], ["-miss","My mistakes", missList(c).length]];
+  const tabs = [["", "Lectures", c.lectures.length], ["-maps","Mind maps", c.lectures.filter(l => l.map).length], ["-defs","Definitions", c.lectures.reduce((n,l)=>n+l.defs.length,0)], ["-terms","Terms", c.terms.length], ["-quiz","General questions", c.general.length], ["-exam","Exam", examPool(c).length], ["-review","Exam-night review", c.lectures.length], ["-miss","My mistakes", missList(c).length], ["-notes","📒 My notes", myNotes(c).length]];
   return `<div class="chead"><span class="eyebrow">Course folder</span><h2>${esc(c.name)}</h2><p class="muted">${esc(c.teacher)}</p></div>
   <nav class="ctabs" aria-label="Course sections">${tabs.map(([h,l,n]) => `<a href="#${c.id}${h}" ${cur===h?'aria-current="page"':""}>${l}<span class="c">${n}</span></a>`).join("")}</nav>`;
 }
@@ -1795,6 +1859,7 @@ function lectureView(c, n){
     <a class="lt-b" href="#${c.id}-cards-${n}"><span>🎯</span>بطاقات تركيز</a>
     <a class="lt-b" href="#${c.id}-sum-${n}"><span>📄</span>ملخص PDF</a>
   </nav>
+  <p class="annhint" dir="rtl" lang="ar">✍️ ظللي أي كلام في السلايدات عشان تلوّنيهو. وفي كل سلايد: ☆ تعلّميهو، 📝 تكتبي ملاحظة، ✏️ ترسمي بالقلم. وكل تعليقاتك بتلقيها في <a href="#${c.id}-notes">📒 My notes</a>.</p>
   ${VIDEOS[n-1] ? `<section id="lec-vid"><span class="eyebrow">Video</span><video class="lvid" controls preload="metadata" playsinline src="${VIDEOS[n-1]}"></video>
   <div class="audbox" dir="rtl" lang="ar"><b>🎧 استمعي بس (صوت من غير فيديو)</b><button type="button" class="btn go aplay" data-aplay="${n}" data-src="${VIDEOS[n-1].replace(/\.mp4$/, ".m4a")}">▶ شغّلي الصوت</button><small>حجمو صغير، مناسب لو النت ضعيف. بعد ما تشغليهو بيظهر مشغّل صغير تحت الشاشة، تقدري توقفيهو وتشغليهو وإنتي بتقري أو بتمشي في الصفحات.</small></div></section>` : ""}
   ${l.slides.map((s,i) => slideHTML(s, i+1, l.slides.length, (EXTRAS[n-1]||{tips:{}}).tips[i])).join("")}
@@ -2317,6 +2382,150 @@ async function loadLiveBoard(){
   document.addEventListener("play", e => { if (e.target.tagName === "VIDEO" && !a.paused) a.pause(); }, true);
   window.apSync = sync;
 }
+
+/* ---- annotations: highlight / underline / strike / pen, saved per student ---- */
+const ANN = { key:"", data:{} };
+const annLoad = k => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch(e){ return {}; } };
+const annSave = () => { try { localStorage.setItem(ANN.key, JSON.stringify(ANN.data)); } catch(e){} };
+function annNodes(slide){ const out = []; const w = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(".sn,.annpen,.annnote") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT }); let n; while ((n = w.nextNode())) out.push(n); return out; }
+function annOffset(slide, node, off){ let t = 0; for (const n of annNodes(slide)){ if (n === node) return t + off; t += n.data.length; } return -1; }
+function annWrap(slide, a){
+  let t = 0;
+  for (const n of annNodes(slide)){
+    const L = n.data.length, s0 = Math.max(a.s, t), e0 = Math.min(a.e, t + L);
+    if (s0 < e0){ const r = document.createRange(); r.setStart(n, s0 - t); r.setEnd(n, e0 - t); const m = document.createElement("span"); m.className = "ann ann-" + a.t; m.dataset.ann = a.id; try { r.surroundContents(m); } catch(e){} }
+    t += L;
+  }
+}
+function annApplyAll(){ document.querySelectorAll(".slide[id^='sl-']").forEach(sl => { const d = ANN.data[sl.id]; if (!d) return; (d.marks || []).forEach(a => annWrap(sl, a)); annInkDraw(sl); }); }
+function annInit(c, n){
+  ANN.key = "auw-ann-" + c.id + "-" + n; ANN.data = annLoad(ANN.key); annApplyAll();
+  document.querySelectorAll(".slide[id^='sl-']").forEach(sl => {
+    const sn = sl.querySelector(".sn"), d = ANN.data[sl.id] || {};
+    if (!sn.querySelector(".penbtn")) sn.insertAdjacentHTML("beforeend", `<span class="snbtns"><button type="button" class="starbtn ${d.star ? "on" : ""}" title="علّمي السلايد">${d.star ? "★" : "☆"}</button><button type="button" class="notebtn" title="ملاحظة">📝</button><button type="button" class="penbtn" title="قلم">✏️</button></span>`);
+    sl.classList.toggle("starred", !!d.star);
+    annNoteRender(sl);
+  });
+}
+function annNoteRender(sl, edit){
+  sl.querySelector(".annnote")?.remove();
+  const d = ANN.data[sl.id] || {};
+  if (!d.note && !edit) return;
+  sl.insertAdjacentHTML("beforeend", edit
+    ? `<div class="annnote" dir="auto"><textarea rows="3" placeholder="اكتبي ملاحظتك هنا…" dir="auto">${esc(d.note || "")}</textarea><div class="nbtns"><button type="button" class="btn go" data-nsave>حفظ</button><button type="button" class="btn" data-ncancel>إلغاء</button></div></div>`
+    : `<div class="annnote"><span class="nk" dir="rtl" lang="ar">📝 ملاحظتي</span><p dir="auto">${esc(d.note).replace(/\n/g,"<br>")}</p><div class="nbtns"><button type="button" class="btn" data-nedit>تعديل</button><button type="button" class="btn" data-ndel>مسح</button></div></div>`);
+  if (edit) sl.querySelector(".annnote textarea").focus();
+}
+const bar = document.createElement("div"); bar.id = "annbar"; bar.hidden = true;
+bar.innerHTML = `<button data-ann-t="y" title="مهم"><i class="sw y"></i><small>مهم</small></button><button data-ann-t="g" title="فهمتو"><i class="sw g"></i><small>فهمتو</small></button><button data-ann-t="p" title="راجعيهو"><i class="sw p"></i><small>راجعيهو</small></button><button data-ann-t="u" title="خط تحت الكلام"><u>U</u><small>خط تحت</small></button><button data-ann-t="s" title="خط على الكلام"><s>S</s><small>شطب</small></button><button data-ann-t="x" title="امسحي">🧽<small>امسحي</small></button>`;
+document.body.appendChild(bar);
+let annSel = null, annUndo = null;
+const atoast = document.createElement("div"); atoast.id = "anntoast"; atoast.hidden = true; atoast.setAttribute("dir","rtl"); document.body.appendChild(atoast);
+function annSnap(){ annUndo = {key: ANN.key, data: JSON.stringify(ANN.data)}; }
+function annToast(msg){ atoast.innerHTML = `<span>${msg}</span>${annUndo ? `<button type="button" data-aundo>↶ تراجعي</button>` : ""}`; atoast.hidden = false; clearTimeout(annToast.t); annToast.t = setTimeout(() => { atoast.hidden = true; annUndo = null; }, 4500); }
+atoast.addEventListener("click", e => { if (!e.target.closest("[data-aundo]") || !annUndo) return; if (annUndo.key === ANN.key){ ANN.data = JSON.parse(annUndo.data); annSave(); const keep = scrollY; route(); scrollTo(0, keep); } annUndo = null; atoast.hidden = true; });
+function annCheck(){
+  const sel = window.getSelection(); if (!sel.rangeCount || sel.isCollapsed){ bar.hidden = true; annSel = null; return; }
+  const r = sel.getRangeAt(0), sl = r.commonAncestorContainer.nodeType === 1 ? r.commonAncestorContainer.closest(".slide[id^='sl-']") : r.commonAncestorContainer.parentElement.closest(".slide[id^='sl-']");
+  if (!sl || sl.classList.contains("penmode")){ bar.hidden = true; annSel = null; return; }
+  const firstText = n => n.nodeType === 3 ? n : document.createTreeWalker(n, NodeFilter.SHOW_TEXT).nextNode();
+  let sN = r.startContainer, sO = r.startOffset, eN = r.endContainer, eO = r.endOffset;
+  if (sN.nodeType !== 3){ sN = firstText(sN.childNodes[sO] || sN); sO = 0; }
+  if (eN.nodeType !== 3){ const nodes = annNodes(sl); const before = eN.childNodes[eO]; let last = null; for (const x of nodes){ if (before && (before.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING)) break; last = x; } eN = last; eO = last ? last.data.length : 0; }
+  const s0 = annOffset(sl, sN, sO), e0 = annOffset(sl, eN, eO);
+  if (s0 < 0 || e0 <= s0){ bar.hidden = true; annSel = null; return; }
+  annSel = {sl, s:s0, e:e0};
+  const rc = r.getBoundingClientRect(); bar.hidden = false;
+  const bw = bar.offsetWidth; let x = rc.left + rc.width/2 - bw/2 + scrollX; x = Math.max(8 + scrollX, Math.min(x, scrollX + innerWidth - bw - 8));
+  bar.style.left = x + "px"; bar.style.top = (rc.bottom + scrollY + 10) + "px";
+}
+document.addEventListener("selectionchange", () => { clearTimeout(annCheck.t); annCheck.t = setTimeout(annCheck, 120); });
+bar.addEventListener("mousedown", e => e.preventDefault());
+bar.addEventListener("click", e => {
+  const b = e.target.closest("[data-ann-t]"); if (!b || !annSel) return;
+  annSnap();
+  const {sl, s:s0, e:e0} = annSel, t = b.dataset.annT, d = ANN.data[sl.id] = ANN.data[sl.id] || {marks:[], ink:[]};
+  if (t === "x") d.marks = d.marks.filter(a => a.e <= s0 || a.s >= e0);
+  else d.marks.push({id: Date.now().toString(36), s:s0, e:e0, t});
+  annSave(); window.getSelection().removeAllRanges(); bar.hidden = true;
+  const keep = scrollY; route(); scrollTo(0, keep);
+  annToast(t === "x" ? "اتمسح التلوين ✓" : ({y:"🟡 اتعلّم مهم",g:"🟢 اتعلّم فهمتو",p:"🩷 اتعلّم راجعيهو",u:"اتخط تحتو",s:"اتشطب"})[t] + " ✓");
+});
+/* pen */
+function annInkDraw(sl){
+  let cv = sl.querySelector("canvas.annpen"); const d = ANN.data[sl.id]; const has = d && d.ink && d.ink.length;
+  if (!cv && !has && !sl.classList.contains("penmode")) return;
+  if (!cv){ cv = document.createElement("canvas"); cv.className = "annpen"; sl.appendChild(cv); }
+  const W = sl.clientWidth, H = sl.clientHeight, dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const g = cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H); g.lineCap = g.lineJoin = "round";
+  ((d && d.ink) || []).forEach(st => { g.strokeStyle = st.c; g.lineWidth = st.w; g.globalAlpha = st.c === "#f2b632" ? .45 : 1; g.beginPath(); st.p.forEach(([x,y],i) => i ? g.lineTo(x*W, y*H) : g.moveTo(x*W, y*H)); g.stroke(); });
+  g.globalAlpha = 1;
+}
+let penCol = "#d63b3b", penW = 3;
+document.addEventListener("click", e => {
+  const sb = e.target.closest(".starbtn"); if (sb){ const sl = sb.closest(".slide"), d = ANN.data[sl.id] = ANN.data[sl.id] || {marks:[], ink:[]}; annSnap(); d.star = !d.star; annSave(); annToast(d.star ? "⭐ اتعلّم السلايد" : "اتشالت النجمة"); sb.classList.toggle("on", d.star); sb.textContent = d.star ? "★" : "☆"; sl.classList.toggle("starred", d.star); return; }
+  const nb = e.target.closest(".notebtn"); if (nb){ annNoteRender(nb.closest(".slide"), true); return; }
+  const na = e.target.closest(".annnote [data-nsave],.annnote [data-ncancel],.annnote [data-nedit],.annnote [data-ndel]"); if (na){ const sl = na.closest(".slide"), d = ANN.data[sl.id] = ANN.data[sl.id] || {marks:[], ink:[]};
+    if (na.hasAttribute("data-nsave")){ annSnap(); d.note = sl.querySelector(".annnote textarea").value.trim(); annSave(); annNoteRender(sl); annToast("📝 الملاحظة اتحفظت ✓"); }
+    else if (na.hasAttribute("data-ncancel")) annNoteRender(sl);
+    else if (na.hasAttribute("data-nedit")) annNoteRender(sl, true);
+    else if (na.hasAttribute("data-ndel")){ annSnap(); delete d.note; annSave(); annNoteRender(sl); annToast("الملاحظة اتمسحت"); }
+    return; }
+  const pb = e.target.closest(".penbtn"); if (pb){ const sl = pb.closest(".slide"); const on = !sl.classList.contains("penmode");
+    document.querySelectorAll(".slide.penmode").forEach(x => { x.classList.remove("penmode"); x.querySelector(".pentools")?.remove(); });
+    if (on){ sl.classList.add("penmode"); sl.insertAdjacentHTML("afterbegin", `<div class="pentools" dir="rtl" lang="ar"><b>✏️ القلم</b><button data-pc="#d63b3b" class="on"><i style="background:#d63b3b"></i></button><button data-pc="#2f6fe0"><i style="background:#2f6fe0"></i></button><button data-pc="#f2b632"><i style="background:#f2b632"></i></button><span class="psep"></span><button data-pw="3" class="on" title="رفيع"><b style="height:2px"></b></button><button data-pw="7" title="تخين"><b style="height:6px"></b></button><button data-pundo>↶ تراجعي</button><button data-pclear>🧽 امسحي</button><button data-pdone class="done">تم ✓</button></div>`); annInkDraw(sl); }
+    return; }
+  const pt = e.target.closest(".pentools button"); if (pt){ const sl = pt.closest(".slide"), d = ANN.data[sl.id] = ANN.data[sl.id] || {marks:[], ink:[]};
+    if (pt.dataset.pw){ penW = +pt.dataset.pw; pt.parentElement.querySelectorAll("[data-pw]").forEach(x => x.classList.toggle("on", x === pt)); }
+    if (pt.dataset.pc){ penCol = pt.dataset.pc; pt.parentElement.querySelectorAll("[data-pc]").forEach(x => x.classList.toggle("on", x === pt)); }
+    if (pt.hasAttribute("data-pundo")){ d.ink.pop(); annSave(); annInkDraw(sl); }
+    if (pt.hasAttribute("data-pclear")){ d.ink = []; annSave(); annInkDraw(sl); }
+    if (pt.hasAttribute("data-pdone")){ sl.classList.remove("penmode"); pt.parentElement.remove(); }
+  }
+});
+let stroke = null;
+document.addEventListener("pointerdown", e => { const cv = e.target.closest(".penmode canvas.annpen"); if (!cv) return; e.preventDefault(); cv.setPointerCapture(e.pointerId);
+  const sl = cv.parentElement, r = cv.getBoundingClientRect(); stroke = {sl, cv, st:{c:penCol, w: penCol === "#f2b632" ? 14 : penW, p:[[ (e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height ]]}}; });
+document.addEventListener("pointermove", e => { if (!stroke) return; const r = stroke.cv.getBoundingClientRect(); stroke.st.p.push([(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]);
+  const d = ANN.data[stroke.sl.id] = ANN.data[stroke.sl.id] || {marks:[], ink:[]}; const tmp = d.ink.concat([stroke.st]); const keep = d.ink; d.ink = tmp; annInkDraw(stroke.sl); d.ink = keep; });
+document.addEventListener("pointerup", () => { if (!stroke) return; const d = ANN.data[stroke.sl.id] = ANN.data[stroke.sl.id] || {marks:[], ink:[]}; if (stroke.st.p.length > 1){ d.ink.push(stroke.st); annSave(); } annInkDraw(stroke.sl); stroke = null; });
+window.addEventListener("resize", () => document.querySelectorAll(".slide[id^='sl-']").forEach(annInkDraw));
+
+const ANN_LBL = {y:"🟡 مهم", g:"🟢 فهمتو", p:"🩷 راجعيهو", u:"خط تحت", s:"شطب"};
+let NOTES_F = "all";
+function myNotes(c){
+  const out = [];
+  c.lectures.forEach((l, i) => {
+    const n = i+1, data = annLoad("auw-ann-" + c.id + "-" + n);
+    l.slides.forEach((sd, j) => {
+      const id = "sl-" + (j+1), d = data[id]; if (!d) return;
+      const base = {lec:n, slide:j+1, title:sd.en[0], href:`#${c.id}-lec-${n}`, scroll:id};
+      if (d.star) out.push({...base, k:"star"});
+      if (d.note) out.push({...base, k:"note", text:d.note});
+      if (d.marks && d.marks.length){
+        const tmp = document.createElement("div"); tmp.innerHTML = slideHTML(sd, j+1, l.slides.length, (EXTRAS[i]||{tips:{}}).tips[j]);
+        const sl = tmp.firstElementChild, txt = annNodes(sl).map(x => x.data).join("");
+        d.marks.slice().sort((a,b) => a.s - b.s).forEach(a => out.push({...base, k:a.t, text:txt.slice(a.s, a.e)}));
+      }
+      if (d.ink && d.ink.length) out.push({...base, k:"ink"});
+    });
+  });
+  return out;
+}
+function notesView(c){
+  const all = myNotes(c), cnt = k => all.filter(x => k === "all" || x.k === k).length;
+  const F = [["all","الكل"],["star","⭐ معلّمة"],["note","📝 ملاحظات"],["y","🟡 مهم"],["g","🟢 فهمتو"],["p","🩷 راجعيهو"],["u","خط تحت"],["s","شطب"],["ink","✏️ رسم"]];
+  const list = all.filter(x => NOTES_F === "all" || x.k === NOTES_F);
+  const icon = {star:"⭐", note:"📝", ink:"✏️"};
+  const sum = [["y","🟡","مهم"],["p","🩷","راجعيهو"],["g","🟢","فهمتو"],["star","⭐","معلّمة"],["note","📝","ملاحظة"]].filter(([k]) => cnt(k)).map(([k,i,t]) => `<span class="nsum-i"><b>${i} ${cnt(k)}</b> ${t}</span>`).join("");
+  const item = x => `<a class="nitem nk-${x.k}" href="${x.href}" data-goscroll="${x.scroll}"><span class="nmeta">Slide ${x.slide} · ${esc(x.title)}</span>${x.text ? `<span class="ntext ${/[\u0600-\u06FF]/.test(x.text) ? "rt " : ""}${"ygpus".includes(x.k) && x.k.length === 1 ? "ann ann-" + x.k : ""}" dir="auto">${icon[x.k] ? icon[x.k] + " " : ""}${esc(x.text)}</span>` : `<span class="ntext rt" dir="rtl" lang="ar">${x.k === "star" ? "⭐ علّمتي السلايد ده" : "✏️ رسمتي على السلايد ده"}</span>`}<span class="ntag" dir="rtl" lang="ar">${ANN_LBL[x.k] || ""}</span></a>`;
+  const groups = c.lectures.map((l,i) => ({n:i+1, t:l.en, items:list.filter(x => x.lec === i+1)})).filter(g => g.items.length);
+  return courseTabs(c, "-notes") + `<section><p class="muted" dir="rtl" lang="ar">كل الكلام الظللتيهو، وملاحظاتك، والسلايدات العلّمتيها، من كل المحاضرات. اضغطي أي واحدة عشان تمشي للسلايد بتاعها. التعليقات محفوظة في جهازك ده بس.</p>
+  <div class="nfil" dir="rtl" lang="ar">${F.filter(([k]) => k === "all" || cnt(k)).map(([k,t]) => `<button type="button" class="chip ${NOTES_F === k ? "on" : ""}" data-nf="${k}">${t} <span>${cnt(k)}</span></button>`).join("")}</div>
+  ${sum ? `<div class="nsum" dir="rtl" lang="ar">${sum}</div>` : ""}
+  <div class="nlist">${groups.map(g => `<details class="ngroup" open><summary><span class="ng-n">${g.n}</span><span class="ng-t">${esc(g.t)}</span><span class="ng-c">${g.items.length}</span></summary><div class="ng-items">${g.items.map(item).join("")}</div></details>`).join("") || `<div class="empty" dir="rtl" lang="ar">${all.length ? "ما في تعليقات من النوع ده." : "لسه ما عندك تعليقات. افتحي أي محاضرة، وظللي كلام في السلايدات، أو اضغطي ☆ أو 📝 في أي سلايد."}</div>`}</div></section>`;
+}
 let PENDING_SCROLL = "";
 function route(){
   const h = location.hash.replace("#","");
@@ -2332,6 +2541,7 @@ function route(){
     else if (/^-map-\d+$/.test(rest) && c.lectures[+rest.slice(5)-1] && c.lectures[+rest.slice(5)-1].map){ const k = +rest.slice(5); view = mapView(c, k); crumbs += ` <span>›</span> <a href="#${c.id}-lec-${k}">Lecture ${k}</a> <span>›</span> Mind map`; }
     else if (/^-sum-\d+$/.test(rest) && c.lectures[+rest.slice(5)-1]){ const k = +rest.slice(5); view = sumView(c, k); crumbs += ` <span>›</span> <a href="#${c.id}-lec-${k}">Lecture ${k}</a> <span>›</span> Summary`; }
     else if (/^-cards-\d+$/.test(rest) && c.lectures[+rest.slice(7)-1]){ newDeck(c, +rest.slice(7)); view = cardsView(c); }
+    else if (rest === "-notes") view = notesView(c);
     else if (rest === "-maps") view = mapsView(c);
     else if (rest === "-defs") view = defsView(c);
     else if (rest === "-cards") view = cardsView(c);
@@ -2347,6 +2557,7 @@ function route(){
   $("main").innerHTML = view;
   if (c && /-cards(-\d+)?$/.test(h)) wireCards(c);
   if (window.apSync) apSync();
+  { const m = h.match(/^(.+)-lec-(\d+)$/); const cc = m && COURSES.find(x => x.id === m[1]); if (cc) annInit(cc, +m[2]); }
   if (PENDING_SCROLL){ const el = $(PENDING_SCROLL); PENDING_SCROLL = ""; if (el) setTimeout(() => { el.scrollIntoView({block:"start"}); el.classList.add("flash2"); setTimeout(() => el.classList.remove("flash2"), 1600); }, 60); }
   document.querySelectorAll("details[data-fold]").forEach(d => d.addEventListener("toggle", () => { try { localStorage.setItem("auw-fold-" + d.dataset.fold, d.open ? "1" : "0"); } catch(e){} }));
   if (/-map-\d+$/.test(h)) wireMap();
@@ -2392,6 +2603,7 @@ $("sh-x").onclick = closeSheet;
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 document.addEventListener("click", e => {
   const gs = e.target.closest("[data-goscroll]"); if (gs){ PENDING_SCROLL = gs.dataset.goscroll; if (location.hash === gs.getAttribute("href")){ e.preventDefault(); route(); } }
+  const nfb = e.target.closest("[data-nf]"); if (nfb){ NOTES_F = nfb.dataset.nf; route(); return; }
   const apb = e.target.closest("[data-aplay]"); if (apb){ apPlay(+apb.dataset.aplay, apb.dataset.src); return; }
   const sc = e.target.closest("[data-scroll]"); if (sc){ const el = $(sc.dataset.scroll); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); return; }
   if (e.target.closest("[data-print]")){ window.print(); return; }
